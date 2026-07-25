@@ -14,7 +14,7 @@
   "screenshots": {
     "outputDir": "/Users/silvandiepen/Projects/Tiko/apps/radio",
     "configuration": "Debug",
-    "eraseBeforeCapture": false,
+    "eraseBeforeCapture": true,
     "defaultWaitSeconds": 2,
     "baseLaunchArgs": [
       "--screenshot-mode"
@@ -28,15 +28,15 @@
     },
     "devices": [
       {
-        "name": "iPhone 17 Pro Max",
-        "os": "26.2",
+        "name": "iPhone 16 Pro Max",
+        "os": "18.4",
         "displayType": "APP_IPHONE_67",
         "createIfMissing": true
       },
       {
-        "name": "iPad Pro 13-inch (M5)",
-        "os": "26.2",
-        "displayType": "APP_IPAD_PRO_13",
+        "name": "iPad Pro 13-inch (M4)",
+        "os": "18.4",
+        "displayType": "APP_IPAD_PRO_3GEN_129",
         "createIfMissing": true
       }
     ],
@@ -77,7 +77,7 @@
         "colorModes": [
           "light"
         ],
-        "waitSeconds": 2
+        "waitSeconds": 15
       },
       {
         "id": "library-dark",
@@ -95,7 +95,7 @@
         "colorModes": [
           "dark"
         ],
-        "waitSeconds": 2
+        "waitSeconds": 15
       },
       {
         "id": "now-playing-light",
@@ -113,7 +113,7 @@
         "colorModes": [
           "light"
         ],
-        "waitSeconds": 2
+        "waitSeconds": 25
       },
       {
         "id": "settings-light",
@@ -131,7 +131,7 @@
         "colorModes": [
           "light"
         ],
-        "waitSeconds": 3
+        "waitSeconds": 8
       }
     ],
     "scenarioBudgetPerDevice": 10

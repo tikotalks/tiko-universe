@@ -426,6 +426,17 @@ public struct TikoAppShell<Content: View, SettingsContent: View>: View {
             }
         }
         .task {
+            if TikoScreenshotMode.isActive {
+                // Deterministic, offline launch for screenshots/promo video: every
+                // call below is network-bound, and on a cold simulator they hang
+                // until URLSession times out — long past the capture window, so
+                // the splash is all that gets photographed. Drop straight to the
+                // app content instead.
+                splashVisible = false
+                // The "settings" scene is shell-level, so every app gets it here.
+                if TikoScreenshotMode.scene == "settings" { showingSettings = true }
+                return
+            }
             await fetchIconIfNeeded()
             // Load identity first so avatar is scoped to the correct user
             identityBundle = await refreshIdentityBundle()
