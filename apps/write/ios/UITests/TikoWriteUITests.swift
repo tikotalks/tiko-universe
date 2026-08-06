@@ -9,6 +9,65 @@ final class TikoWriteUITests: XCTestCase {
         return app
     }
 
+    /// Launches with the parent gate cleared. Child Mode is shell-level state
+    /// outside Write's key prefix, so a test that locks the app would otherwise
+    /// leak into every test that runs after it.
+    private func launchFresh() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitest-reset"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30))
+        return app
+    }
+
+    private func waitForChildMode(_ app: XCUIApplication) {
+        let hidden = expectation(description: "parent actions hidden in child mode")
+        let poll = Timer.scheduledTimer(withTimeInterval: 0.4, repeats: true) { timer in
+            if !app.buttons["Settings"].exists {
+                timer.invalidate()
+                hidden.fulfill()
+            }
+        }
+        wait(for: [hidden], timeout: 15)
+        poll.invalidate()
+    }
+
+    /// Build 1 refused Child Mode without a verified email, so App Review could
+    /// not find the parental control the age rating declares. A device that has
+    /// never signed in must reach the PIN sheet, not an email wall.
+    func testAGuestCanSetAParentPinAndEnterChildMode() {
+        let app = launchFresh()
+        XCTAssertTrue(app.buttons["Shapes"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["Settings"].exists, "starts in parent mode")
+
+        app.buttons["Account"].tap()
+        let childMode = app.buttons["Child mode"]
+        XCTAssertTrue(childMode.waitForExistence(timeout: 5), "the profile menu offers Child mode")
+        childMode.tap()
+
+        let newPin = app.textFields["tiko.parentPin.new"]
+        XCTAssertTrue(newPin.waitForExistence(timeout: 5), "a guest reaches the PIN sheet, not an email wall")
+        newPin.tap()
+        newPin.typeText("1234")
+        let confirmPin = app.textFields["tiko.parentPin.confirm"]
+        confirmPin.tap()
+        confirmPin.typeText("1234")
+        app.buttons["tiko.parentPin.save"].tap()
+
+        // Child Mode hides the parent-facing header actions.
+        waitForChildMode(app)
+
+        // And the PIN is what gets back out.
+        app.buttons["Account"].tap()
+        let entry = app.textFields["tiko.parentPin.entry"]
+        XCTAssertTrue(entry.waitForExistence(timeout: 5), "the account button asks for the PIN while in child mode")
+        entry.tap()
+        entry.typeText("1234")
+        app.buttons["tiko.parentPin.submit"].tap()
+
+        XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 15), "the correct PIN restores parent mode")
+    }
+
     /// Doctrine: apps open and work immediately. No account wall, no permission
     /// prompt — Write asks for nothing, because it needs nothing.
     func testOpensWithoutLoginAndShowsGlyphs() {
