@@ -1815,7 +1815,9 @@ public struct TikoProfileMenuSheet: View {
 
 public struct TikoParentCodeEntrySheet: View {
     private let appColor: TikoAppColor
-    private let onParentMode: (TikoIdentityBundle) -> Void
+    /// Nil when the device-local gate answered — a guest device may hold a PIN
+    /// without ever having an identity bundle to hand back.
+    private let onParentMode: (TikoIdentityBundle?) -> Void
     private let onClose: () -> Void
 
     @State private var enteredCode = ""
@@ -1826,12 +1828,14 @@ public struct TikoParentCodeEntrySheet: View {
     @State private var resetOtp = ""
     @State private var resetOtpSent = false
     @State private var resetError: String? = nil
+    /// Only used by the local gate, which has no address on file to mail.
+    @State private var resetEmail = ""
     @AppStorage("tiko.language") private var languageID = "en"
 
     private let identityClient = TikoIdentityClient()
     private let sessionStore = TikoDeviceSessionStore()
 
-    public init(appColor: TikoAppColor, onParentMode: @escaping (TikoIdentityBundle) -> Void, onClose: @escaping () -> Void) {
+    public init(appColor: TikoAppColor, onParentMode: @escaping (TikoIdentityBundle?) -> Void, onClose: @escaping () -> Void) {
         self.appColor = appColor
         self.onParentMode = onParentMode
         self.onClose = onClose
@@ -1842,7 +1846,7 @@ public struct TikoParentCodeEntrySheet: View {
 
         TikoPopupCard(
             title: showingResetFlow ? "Reset PIN" : labels.parentMode,
-            subtitle: showingResetFlow ? "Enter the code sent to your email." : labels.parentModeSubtitle,
+            subtitle: resetSubtitle(labels: labels),
             icon: showingResetFlow ? "envelope.fill" : "lock.fill",
             appColor: appColor,
             onClose: onClose
@@ -1853,6 +1857,14 @@ public struct TikoParentCodeEntrySheet: View {
                 pinEntryContent(labels: labels)
             }
         }
+    }
+
+    private func resetSubtitle(labels: TikoIdentityLabels) -> String {
+        guard showingResetFlow else { return labels.parentModeSubtitle }
+        if !resetOtpSent && TikoParentGate.isLocalChildModeActive {
+            return "Enter an email you can open. We will send a code that clears the PIN."
+        }
+        return "Enter the code sent to your email."
     }
 
     @ViewBuilder
@@ -1869,6 +1881,7 @@ public struct TikoParentCodeEntrySheet: View {
                     let filtered = String(new.filter { $0.isNumber }.prefix(4))
                     if filtered != new { enteredCode = filtered }
                 }
+                .accessibilityIdentifier("tiko.parentPin.entry")
 
             if let error {
                 Text(error)
@@ -1892,17 +1905,26 @@ public struct TikoParentCodeEntrySheet: View {
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("tiko.parentPin.submit")
             .disabled(enteredCode.count != 4 || isLoading)
 
             if failedAttempts >= 3 {
                 Button {
-                    Task { await sendResetOtp() }
+                    if TikoParentGate.isLocalChildModeActive {
+                        // No account, so there is no address on file yet — ask
+                        // for one rather than mailing nowhere.
+                        showingResetFlow = true
+                        resetOtpSent = false
+                    } else {
+                        Task { await sendResetOtp() }
+                    }
                 } label: {
                     Text("Forgot PIN? Reset via email")
                         .font(.system(size: 14, weight: .heavy, design: .rounded))
                         .foregroundStyle(appColor.palette.primary)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("tiko.parentPin.forgot")
                 .disabled(isLoading)
             }
         }
@@ -1911,7 +1933,45 @@ public struct TikoParentCodeEntrySheet: View {
     @ViewBuilder
     private func resetFlowContent(labels: TikoIdentityLabels) -> some View {
         VStack(spacing: 12) {
-            if !resetOtpSent {
+            if !resetOtpSent && TikoParentGate.isLocalChildModeActive {
+                // A local PIN was never mailed anywhere, so recovery starts by
+                // asking for an inbox the parent can open — something a child
+                // cannot do, which is the whole point of the gate.
+                TextField(labels.emailPlaceholder, text: $resetEmail)
+                    .font(.system(size: 17, weight: .semibold))
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .keyboardType(.emailAddress)
+                    .padding(15)
+                    .background(Color(.systemBackground))
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .accessibilityIdentifier("tiko.parentPin.resetEmail")
+
+                if let resetError {
+                    Text(resetError)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.red)
+                        .multilineTextAlignment(.center)
+                }
+
+                Button {
+                    Task { await sendLocalResetCode(labels: labels) }
+                } label: {
+                    Group {
+                        if isLoading { ProgressView().tint(.white) }
+                        else { Text(labels.sendSignInCode) }
+                    }
+                    .font(.system(size: 17, weight: .heavy, design: .rounded))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 15)
+                    .background(appColor.palette.primary)
+                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("tiko.parentPin.resetSend")
+                .disabled(isLoading)
+            } else if !resetOtpSent {
                 Text("Sending code to your email…")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(.secondary)
@@ -1956,6 +2016,26 @@ public struct TikoParentCodeEntrySheet: View {
         }
     }
 
+    /// Recovery for a PIN the server never held: mail a code to whatever inbox
+    /// the parent names. Verifying it also attaches the address, so the next
+    /// child-mode session is server-backed and recoverable by default.
+    private func sendLocalResetCode(labels: TikoIdentityLabels) async {
+        let email = resetEmail.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !email.isEmpty, email.contains("@") else {
+            resetError = labels.invalidEmail
+            return
+        }
+        isLoading = true
+        resetError = nil
+        do {
+            try await identityClient.requestRecoveryEmail(email: email, accessToken: (try? sessionStore.load())?.accessToken)
+            resetOtpSent = true
+        } catch {
+            resetError = labels.sendCodeError
+        }
+        isLoading = false
+    }
+
     private func sendResetOtp() async {
         isLoading = true
         error = nil
@@ -1983,6 +2063,10 @@ public struct TikoParentCodeEntrySheet: View {
             let token = (try? sessionStore.load())?.accessToken
             let bundle = try await identityClient.verifyOtp(otp: resetOtp, accessToken: token)
             try sessionStore.save(bundle)
+            // A verified inbox is proof enough for the local gate too: drop the
+            // PIN it was holding rather than leaving the parent locked out with
+            // a now-verified account.
+            TikoParentGate.clearLocalPin()
             // Server already reset to parent mode and cleared the PIN.
             // Refresh to get the clean bundle.
             let refreshed = try await identityClient.getSession(accessToken: bundle.accessToken ?? "")
@@ -2000,6 +2084,24 @@ public struct TikoParentCodeEntrySheet: View {
         guard enteredCode.count == 4 else { return }
         isLoading = true
         error = nil
+
+        // The device-local gate wins while it is active, even if the parent has
+        // since verified an email — the server holds no PIN that could unlock
+        // this session, so only the local one can.
+        if TikoParentGate.isLocalChildModeActive {
+            guard TikoParentGate.verifyLocalPin(enteredCode) else {
+                failedAttempts += 1
+                error = "Incorrect PIN. Please try again."
+                enteredCode = ""
+                isLoading = false
+                return
+            }
+            TikoParentGate.leaveLocalChildMode()
+            onParentMode(try? sessionStore.load())
+            isLoading = false
+            return
+        }
+
         do {
             let storedBundle = try sessionStore.load()
             var activeBundle = try await recoverParentModeSession(from: storedBundle)
@@ -2086,7 +2188,9 @@ public struct TikoParentCodeEntrySheet: View {
 
 public struct TikoCreateParentCodeSheet: View {
     private let appColor: TikoAppColor
-    private let onChildMode: (TikoIdentityBundle) -> Void
+    /// Nil when the device-local gate took the PIN — see
+    /// `TikoParentCodeEntrySheet.onParentMode`.
+    private let onChildMode: (TikoIdentityBundle?) -> Void
     private let onClose: () -> Void
 
     @State private var code = ""
@@ -2097,7 +2201,7 @@ public struct TikoCreateParentCodeSheet: View {
     private let identityClient = TikoIdentityClient()
     private let sessionStore = TikoDeviceSessionStore()
 
-    public init(appColor: TikoAppColor, onChildMode: @escaping (TikoIdentityBundle) -> Void, onClose: @escaping () -> Void) {
+    public init(appColor: TikoAppColor, onChildMode: @escaping (TikoIdentityBundle?) -> Void, onClose: @escaping () -> Void) {
         self.appColor = appColor
         self.onChildMode = onChildMode
         self.onClose = onClose
@@ -2127,6 +2231,7 @@ public struct TikoCreateParentCodeSheet: View {
                             let filtered = String(new.filter { $0.isNumber }.prefix(4))
                             if filtered != new { code = filtered }
                         }
+                        .accessibilityIdentifier("tiko.parentPin.new")
                 }
 
                 VStack(alignment: .leading, spacing: 7) {
@@ -2144,6 +2249,14 @@ public struct TikoCreateParentCodeSheet: View {
                             let filtered = String(new.filter { $0.isNumber }.prefix(4))
                             if filtered != new { confirmCode = filtered }
                         }
+                        .accessibilityIdentifier("tiko.parentPin.confirm")
+                }
+
+                if usesLocalGate {
+                    Text("This PIN is stored on this device. If you forget it, you can clear it with a code sent to any email you own.")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
                 }
 
                 if let error {
@@ -2168,9 +2281,14 @@ public struct TikoCreateParentCodeSheet: View {
                     .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("tiko.parentPin.save")
                 .disabled(code.count != 4 || confirmCode.count != 4 || isLoading)
             }
         }
+    }
+
+    private var usesLocalGate: Bool {
+        TikoParentGate.usesLocalGate(try? sessionStore.load())
     }
 
     private func saveCode() async {
@@ -2181,6 +2299,16 @@ public struct TikoCreateParentCodeSheet: View {
         }
         isLoading = true
         error = nil
+
+        // No verified email means the server will refuse the PIN, so keep it on
+        // the device instead of denying child mode altogether.
+        if usesLocalGate {
+            TikoParentGate.configureLocalPin(code)
+            onChildMode(try? sessionStore.load())
+            isLoading = false
+            return
+        }
+
         guard let initialBundle = (try? sessionStore.load()),
               let token = initialBundle.accessToken else {
             error = "No active session."
