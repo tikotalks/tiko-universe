@@ -2,6 +2,12 @@
 
 API-first clean rebuild of Tiko: child-facing web, iOS, and Android apps backed by a small Cloudflare platform.
 
+## Licensing
+
+Tiko’s original software uses the [MIT License](LICENSE). Tiko-owned artwork is
+available for noncommercial use with attribution under CC BY-NC 4.0. See
+[licensing and exclusions](LICENSING.md) for what each license covers.
+
 ## Mission
 
 Tiko helps children communicate, learn, and practice through calm, immediate, accessible tools. Apps must open and work immediately. Identity is device-first and invisible until a caregiver chooses recovery.
