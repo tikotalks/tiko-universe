@@ -11,6 +11,9 @@ struct GlobeCountryList: View {
     /// row per thing, so the list reaches everything a fingertip can.
     let entities: [GlobeEntity]
     let languageCode: String
+    /// What the globe is showing, so the card is titled after what is in it —
+    /// a list of landmarks headed "Countries" is simply wrong.
+    let mode: GlobeMode
     @ObservedObject var i18n: TikoI18n
     let onSelect: (GlobeCountry) -> Void
     let onSelectEntity: (GlobeEntity) -> Void
@@ -39,7 +42,7 @@ struct GlobeCountryList: View {
 
     var body: some View {
         TikoPopupCard(
-            title: i18n.t("globe.list.title"),
+            title: i18n.t(mode.labelKey),
             icon: "list.bullet",
             appColor: appColor,
             opaque: true,
@@ -78,7 +81,7 @@ struct GlobeCountryList: View {
     private var list: some View {
         List {
             if !sortedEntities.isEmpty {
-                Section(i18n.t("globe.list.onTheGlobe")) {
+                Section(i18n.t(mode.labelKey)) {
                     ForEach(sortedEntities, id: \.entity.id) { row in
                         Button {
                             onSelectEntity(row.entity)

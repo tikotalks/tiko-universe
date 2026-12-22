@@ -43,8 +43,8 @@ public final class TikoVoiceService: NSObject, AVAudioPlayerDelegate, AVSpeechSy
     ///
     /// Ends on `.unsupportedLanguage` when none of the three could produce
     /// speech — no cached audio, no network, and no system voice for the
-    /// language. That is the normal offline state for Maltese and Armenian,
-    /// and the UI has to say so rather than go quiet.
+    /// language. That is the normal offline state for Armenian, and the UI has
+    /// to say so rather than go quiet.
     public func speak(
         _ text: String,
         languageCode: String,
@@ -201,9 +201,11 @@ public final class TikoVoiceService: NSObject, AVAudioPlayerDelegate, AVSpeechSy
     }
 
     /// Returns `false` when this device has no voice for the language, which
-    /// is the truth for Maltese and Armenian on every iOS release to date.
-    /// Speaking anyway would read the text in whatever voice the synthesizer
-    /// defaults to, so the caller has to surface it instead.
+    /// is the truth for Armenian on every iOS release to date. Speaking anyway
+    /// would read the text in whatever voice the synthesizer defaults to, so
+    /// the caller has to surface it instead. Maltese does get spoken here: it
+    /// borrows Apple's Arabic voice, which is closer to it than the English
+    /// one the synthesizer would otherwise reach for.
     @discardableResult
     private func speakWithSynthesizer(_ text: String, locale: String) async -> Bool {
         guard let voice = TikoSpeech.systemVoice(for: locale) else { return false }

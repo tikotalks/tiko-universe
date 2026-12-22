@@ -10,7 +10,7 @@ struct GlobeWater: Sendable {
         let pointCount: Int
     }
 
-    static let formatVersion: UInt32 = 1
+    static let formatVersion: UInt32 = 2
     private static let magic = "TIKOWTR1"
     private static let headerBytes = 28
 
@@ -20,6 +20,11 @@ struct GlobeWater: Sendable {
     /// lon/lat pairs of the lake fills.
     let lakeVertices: [SIMD2<Float>]
     let lakeIndices: [UInt32]
+    /// Which country each river point and lake vertex sits in, or -1 for water
+    /// in none. Selection lifts a country's own water with it: the Netherlands
+    /// without its water is not a shape anybody recognises.
+    let riverCountries: [Int32]
+    let lakeCountries: [Int32]
 
     init(data: Data) throws {
         guard data.count >= Self.headerBytes else { throw GlobeGeographyError.truncated }
@@ -43,9 +48,11 @@ struct GlobeWater: Sendable {
         let pointsOffset = linesOffset + header.lines * 8
         let verticesOffset = pointsOffset + header.points * 8
         let indicesOffset = verticesOffset + header.vertices * 8
-        guard data.count >= indicesOffset + header.indices * 4 else { throw GlobeGeographyError.truncated }
+        let riverCountriesOffset = indicesOffset + header.indices * 4
+        let lakeCountriesOffset = riverCountriesOffset + header.points * 4
+        guard data.count >= lakeCountriesOffset + header.vertices * 4 else { throw GlobeGeographyError.truncated }
 
-        (rivers, riverPoints, lakeVertices, lakeIndices) = data.withUnsafeBytes { raw in
+        (rivers, riverPoints, lakeVertices, lakeIndices, riverCountries, lakeCountries) = data.withUnsafeBytes { raw in
             var lines: [Line] = []
             lines.reserveCapacity(header.lines)
             for index in 0..<header.lines {
@@ -65,7 +72,20 @@ struct GlobeWater: Sendable {
                 if header.indices > 0 { memcpy(buffer.baseAddress!, raw.baseAddress! + indicesOffset, header.indices * 4) }
                 initialized = header.indices
             }
-            return (lines, pairs(at: pointsOffset, count: header.points), pairs(at: verticesOffset, count: header.vertices), indices)
+            func countries(at offset: Int, count: Int) -> [Int32] {
+                Array(unsafeUninitializedCapacity: count) { buffer, initialized in
+                    if count > 0 { memcpy(buffer.baseAddress!, raw.baseAddress! + offset, count * 4) }
+                    initialized = count
+                }
+            }
+            return (
+                lines,
+                pairs(at: pointsOffset, count: header.points),
+                pairs(at: verticesOffset, count: header.vertices),
+                indices,
+                countries(at: riverCountriesOffset, count: header.points),
+                countries(at: lakeCountriesOffset, count: header.vertices)
+            )
         }
     }
 

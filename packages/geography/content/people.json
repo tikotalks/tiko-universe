@@ -45,11 +45,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "agojie",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/agojie.png"
     },
     {
       "id": "person.alexander",
@@ -101,11 +102,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "amazigh",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/amazigh.png"
     },
     {
       "id": "person.ancient-greek",
@@ -150,11 +152,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "apsara-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/apsara-dancer.png"
     },
     {
       "id": "person.asante",
@@ -174,11 +177,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "asante",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/asante.png"
     },
     {
       "id": "person.aztec",
@@ -223,11 +227,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "balinese-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/balinese-dancer.png"
     },
     {
       "id": "person.basotho-rider",
@@ -247,11 +252,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "basotho-rider",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/basotho-rider.png"
     },
     {
       "id": "person.bedouin",
@@ -278,11 +284,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "bedouin",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/bedouin.png"
     },
     {
       "id": "person.csikos",
@@ -302,11 +309,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "csikos",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/csikos.png"
     },
     {
       "id": "person.dogon",
@@ -326,11 +334,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "dogon",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/dogon.png"
     },
     {
       "id": "person.eagle-hunter",
@@ -350,11 +359,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "eagle-hunter",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/eagle-hunter.png"
     },
     {
       "id": "person.fado-singer",
@@ -374,11 +384,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "fado-singer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/fado-singer.png"
     },
     {
       "id": "person.genghis-khan",
@@ -423,11 +434,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "guna",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/guna.png"
     },
     {
       "id": "person.haenyeo",
@@ -447,11 +459,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "haenyeo",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/haenyeo.png"
     },
     {
       "id": "person.highland-piper",
@@ -471,11 +484,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "highland-piper",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/highland-piper.png"
     },
     {
       "id": "person.himba",
@@ -495,11 +509,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "himba",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/himba.png"
     },
     {
       "id": "person.huli-wigman",
@@ -519,11 +534,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "huli-wigman",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/huli-wigman.png"
     },
     {
       "id": "person.otea-dancer",
@@ -543,11 +559,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "otea-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/otea-dancer.png"
     },
     {
       "id": "person.ifugao",
@@ -567,11 +584,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "ifugao",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/ifugao.png"
     },
     {
       "id": "person.inca",
@@ -616,11 +634,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "leg-rower",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/leg-rower.png"
     },
     {
       "id": "person.inuit",
@@ -672,11 +691,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "irish-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/irish-dancer.png"
     },
     {
       "id": "person.joan-of-arc",
@@ -721,11 +741,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "kalash",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kalash.png"
     },
     {
       "id": "person.kayapo",
@@ -745,11 +766,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "kayapo",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kayapo.png"
     },
     {
       "id": "person.maasai",
@@ -826,11 +848,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "mapuche",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/mapuche.png"
     },
     {
       "id": "person.maroon",
@@ -850,11 +873,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "maroon",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/maroon.png"
     },
     {
       "id": "person.maya",
@@ -931,11 +955,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "land-diver",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/land-diver.png"
     },
     {
       "id": "person.native-american",
@@ -1005,11 +1030,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "phoenician",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/phoenician.png"
     },
     {
       "id": "person.pirate",
@@ -1054,11 +1080,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "polar-explorer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/polar-explorer.png"
     },
     {
       "id": "person.quechua",
@@ -1078,11 +1105,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "quechua",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/quechua.png"
     },
     {
       "id": "person.roman-legionary",
@@ -1152,11 +1180,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "san",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/san.png"
     },
     {
       "id": "person.sherpa",
@@ -1176,11 +1205,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "sherpa",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/sherpa.png"
     },
     {
       "id": "person.silk-road-merchant",
@@ -1200,11 +1230,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "silk-road-merchant",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/silk-road-merchant.png"
     },
     {
       "id": "person.steelpan-player",
@@ -1224,11 +1255,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "steelpan-player",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/steelpan-player.png"
     },
     {
       "id": "person.viking",
@@ -1287,11 +1319,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "water-puppeteer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/water-puppeteer.png"
     },
     {
       "id": "person.whirling-dervish",
@@ -1311,11 +1344,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "whirling-dervish",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/whirling-dervish.png"
     },
     {
       "id": "person.wodaabe",
@@ -1335,11 +1369,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "wodaabe",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/wodaabe.png"
     },
     {
       "id": "person.yoruba",
@@ -1359,11 +1394,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "yoruba",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/yoruba.png"
     },
     {
       "id": "person.zaporozhian-cossack",
@@ -1383,11 +1419,12 @@
           "importance": 2
         }
       ],
-      "mediaId": null,
+      "mediaId": "zaporozhian-cossack",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/zaporozhian-cossack.png"
     },
     {
       "id": "person.zulu",
@@ -1432,11 +1469,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "afar",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/afar.png"
     },
     {
       "id": "person.aka",
@@ -1456,11 +1494,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "aka",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/aka.png"
     },
     {
       "id": "person.akhal-teke-rider",
@@ -1480,11 +1519,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "akhal-teke-rider",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/akhal-teke-rider.png"
     },
     {
       "id": "person.alphorn-player",
@@ -1504,11 +1544,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "alphorn-player",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/alphorn-player.png"
     },
     {
       "id": "person.amis",
@@ -1528,11 +1569,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "amis",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/amis.png"
     },
     {
       "id": "person.aymara",
@@ -1552,11 +1594,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "aymara",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/aymara.png"
     },
     {
       "id": "person.baul",
@@ -1576,11 +1619,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "baul",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/baul.png"
     },
     {
       "id": "person.beqa-firewalker",
@@ -1600,11 +1644,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "beqa-firewalker",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/beqa-firewalker.png"
     },
     {
       "id": "person.bodu-beru",
@@ -1624,11 +1669,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "bodu-beru",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/bodu-beru.png"
     },
     {
       "id": "person.boyero",
@@ -1648,11 +1694,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "boyero",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/boyero.png"
     },
     {
       "id": "person.breton",
@@ -1672,11 +1719,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "breton",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/breton.png"
     },
     {
       "id": "person.buzkashi-rider",
@@ -1696,11 +1744,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "buzkashi-rider",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/buzkashi-rider.png"
     },
     {
       "id": "person.candombe-drummer",
@@ -1720,11 +1769,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "candombe-drummer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/candombe-drummer.png"
     },
     {
       "id": "person.celt",
@@ -1769,11 +1819,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "cham-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/cham-dancer.png"
     },
     {
       "id": "person.chamorro",
@@ -1793,11 +1844,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "chamorro",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/chamorro.png"
     },
     {
       "id": "person.cowboy",
@@ -1842,11 +1894,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "dinka",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/dinka.png"
     },
     {
       "id": "person.falconer",
@@ -1873,11 +1926,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "falconer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/falconer.png"
     },
     {
       "id": "person.flamenco-dancer",
@@ -1897,11 +1951,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "flamenco-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/flamenco-dancer.png"
     },
     {
       "id": "person.frankincense-harvester",
@@ -1921,11 +1976,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "frankincense-harvester",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/frankincense-harvester.png"
     },
     {
       "id": "person.frisians",
@@ -1945,11 +2001,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "frisians",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/frisians.png"
     },
     {
       "id": "person.fula",
@@ -1969,11 +2026,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "fula",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/fula.png"
     },
     {
       "id": "person.garifuna",
@@ -2000,11 +2058,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "garifuna",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/garifuna.png"
     },
     {
       "id": "person.gaucho",
@@ -2024,11 +2083,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "gaucho",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/gaucho.png"
     },
     {
       "id": "person.gilles-de-binche",
@@ -2048,11 +2108,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "gilles-de-binche",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/gilles-de-binche.png"
     },
     {
       "id": "person.gombey",
@@ -2072,11 +2133,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "gombey",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/gombey.png"
     },
     {
       "id": "person.gorale",
@@ -2096,11 +2158,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "gorale",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/gorale.png"
     },
     {
       "id": "person.griot",
@@ -2120,11 +2183,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "griot",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/griot.png"
     },
     {
       "id": "person.gule-wamkulu",
@@ -2144,11 +2208,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "gule-wamkulu",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/gule-wamkulu.png"
     },
     {
       "id": "person.hamar",
@@ -2168,11 +2233,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "hamar",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/hamar.png"
     },
     {
       "id": "person.hmong",
@@ -2192,11 +2258,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "hmong",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/hmong.png"
     },
     {
       "id": "person.iban",
@@ -2216,11 +2283,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "iban",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/iban.png"
     },
     {
       "id": "person.imraguen",
@@ -2240,11 +2308,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "imraguen",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/imraguen.png"
     },
     {
       "id": "person.intore",
@@ -2264,11 +2333,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "intore",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/intore.png"
     },
     {
       "id": "person.junkanoo",
@@ -2288,11 +2358,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "junkanoo",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/junkanoo.png"
     },
     {
       "id": "person.kabyle",
@@ -2312,11 +2383,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "kabyle",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kabyle.png"
     },
     {
       "id": "person.kalinago",
@@ -2336,11 +2408,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "kalinago",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kalinago.png"
     },
     {
       "id": "person.kanak",
@@ -2360,11 +2433,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "kanak",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kanak.png"
     },
     {
       "id": "person.kandyan-dancer",
@@ -2384,11 +2458,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "kandyan-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kandyan-dancer.png"
     },
     {
       "id": "person.khevsur",
@@ -2408,11 +2483,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "khevsur",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/khevsur.png"
     },
     {
       "id": "person.khon-dancer",
@@ -2432,11 +2508,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "khon-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/khon-dancer.png"
     },
     {
       "id": "person.kukeri",
@@ -2456,11 +2533,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "kukeri",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kukeri.png"
     },
     {
       "id": "person.lion-dancer",
@@ -2480,11 +2558,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "lion-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/lion-dancer.png"
     },
     {
       "id": "person.llanero",
@@ -2504,11 +2583,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "llanero",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/llanero.png"
     },
     {
       "id": "person.kuomboka",
@@ -2528,11 +2608,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "kuomboka",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kuomboka.png"
     },
     {
       "id": "person.makonde",
@@ -2552,11 +2633,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "makonde",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/makonde.png"
     },
     {
       "id": "person.suriname-maroon",
@@ -2576,11 +2658,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "suriname-maroon",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/suriname-maroon.png"
     },
     {
       "id": "person.marsh-arab",
@@ -2600,11 +2683,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "marsh-arab",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/marsh-arab.png"
     },
     {
       "id": "person.mbuti",
@@ -2624,11 +2708,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "mbuti",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/mbuti.png"
     },
     {
       "id": "person.merengue-dancer",
@@ -2648,11 +2733,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "merengue-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/merengue-dancer.png"
     },
     {
       "id": "person.nubian",
@@ -2672,11 +2758,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "nubian",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/nubian.png"
     },
     {
       "id": "person.otavalo-weaver",
@@ -2696,11 +2783,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "otavalo-weaver",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/otavalo-weaver.png"
     },
     {
       "id": "person.palmyrene",
@@ -2720,11 +2808,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "palmyrene",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/palmyrene.png"
     },
     {
       "id": "person.pearl-diver",
@@ -2744,11 +2833,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "pearl-diver",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/pearl-diver.png"
     },
     {
       "id": "person.peranakan",
@@ -2768,11 +2858,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "peranakan",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/peranakan.png"
     },
     {
       "id": "person.carpet-weaver",
@@ -2792,11 +2883,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "carpet-weaver",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/carpet-weaver.png"
     },
     {
       "id": "person.burundi-drummer",
@@ -2816,11 +2908,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "burundi-drummer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/burundi-drummer.png"
     },
     {
       "id": "person.sahrawi",
@@ -2840,11 +2933,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "sahrawi",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/sahrawi.png"
     },
     {
       "id": "person.sami",
@@ -2896,11 +2990,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "sega-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/sega-dancer.png"
     },
     {
       "id": "person.shona-carver",
@@ -2920,11 +3015,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "shona-carver",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/shona-carver.png"
     },
     {
       "id": "person.haitian-revolutionary",
@@ -2944,11 +3040,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "haitian-revolutionary",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/haitian-revolutionary.png"
     },
     {
       "id": "person.somali-herder",
@@ -2975,11 +3072,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "somali-herder",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/somali-herder.png"
     },
     {
       "id": "person.son-musician",
@@ -2999,11 +3097,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "son-musician",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/son-musician.png"
     },
     {
       "id": "person.stick-chart-navigator",
@@ -3023,11 +3122,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "stick-chart-navigator",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/stick-chart-navigator.png"
     },
     {
       "id": "person.swazi-reed-dance",
@@ -3047,11 +3147,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "swazi-reed-dance",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/swazi-reed-dance.png"
     },
     {
       "id": "person.swiss-guard",
@@ -3071,11 +3172,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "swiss-guard",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/swiss-guard.png"
     },
     {
       "id": "person.tatreez",
@@ -3095,11 +3197,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "tatreez",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/tatreez.png"
     },
     {
       "id": "person.terracotta-warrior",
@@ -3119,11 +3222,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "terracotta-warrior",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/terracotta-warrior.png"
     },
     {
       "id": "person.tuareg",
@@ -3143,11 +3247,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "tuareg",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/tuareg.png"
     },
     {
       "id": "person.tufuga-ta-tatau",
@@ -3167,11 +3272,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "tufuga-ta-tatau",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/tufuga-ta-tatau.png"
     },
     {
       "id": "person.vejigante",
@@ -3191,11 +3297,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "vejigante",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/vejigante.png"
     },
     {
       "id": "person.vezo",
@@ -3215,11 +3322,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "vezo",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/vezo.png"
     },
     {
       "id": "person.wayuu",
@@ -3239,11 +3347,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "wayuu",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/wayuu.png"
     },
     {
       "id": "person.wolof",
@@ -3263,11 +3372,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "wolof",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/wolof.png"
     },
     {
       "id": "person.yapese-stone-money",
@@ -3287,11 +3397,12 @@
           "importance": 3
         }
       ],
-      "mediaId": null,
+      "mediaId": "yapese-stone-money",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/yapese-stone-money.png"
     },
     {
       "id": "person.aland-sailor",
@@ -3342,11 +3453,12 @@
           "importance": 6
         }
       ],
-      "mediaId": null,
+      "mediaId": "alpine-cowherd",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/alpine-cowherd.png"
     },
     {
       "id": "person.ashik",
@@ -3366,11 +3478,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "ashik",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/ashik.png"
     },
     {
       "id": "person.baganda",
@@ -3390,11 +3503,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "baganda",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/baganda.png"
     },
     {
       "id": "person.bamileke",
@@ -3414,11 +3528,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "bamileke",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/bamileke.png"
     },
     {
       "id": "person.batammariba",
@@ -3438,11 +3553,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "batammariba",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/batammariba.png"
     },
     {
       "id": "person.bijago",
@@ -3462,11 +3578,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "bijago",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/bijago.png"
     },
     {
       "id": "person.bohemian-glassblower",
@@ -3486,11 +3603,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "bohemian-glassblower",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/bohemian-glassblower.png"
     },
     {
       "id": "person.bounty-descendant",
@@ -3517,11 +3635,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "bounty-descendant",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/bounty-descendant.png"
     },
     {
       "id": "person.bubi",
@@ -3541,11 +3660,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "bubi",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/bubi.png"
     },
     {
       "id": "person.carolinian-sailor",
@@ -3565,11 +3685,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "carolinian-sailor",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/carolinian-sailor.png"
     },
     {
       "id": "person.chagossian",
@@ -3589,11 +3710,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "chagossian",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/chagossian.png"
     },
     {
       "id": "person.cossack",
@@ -3638,11 +3760,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "dhow-builder",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/dhow-builder.png"
     },
     {
       "id": "person.fang",
@@ -3662,11 +3785,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "fang",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/fang.png"
     },
     {
       "id": "person.faroese-chain-dancer",
@@ -3686,11 +3810,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "faroese-chain-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/faroese-chain-dancer.png"
     },
     {
       "id": "person.fujara-player",
@@ -3710,11 +3835,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "fujara-player",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/fujara-player.png"
     },
     {
       "id": "person.geisha",
@@ -3759,11 +3885,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "grand-mariage",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/grand-mariage.png"
     },
     {
       "id": "person.gueguense",
@@ -3855,11 +3982,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "khachkar-carver",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/khachkar-carver.png"
     },
     {
       "id": "person.kihnu",
@@ -3879,11 +4007,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "kihnu",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kihnu.png"
     },
     {
       "id": "person.kiribati-dancer",
@@ -3903,11 +4032,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "kiribati-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kiribati-dancer.png"
     },
     {
       "id": "person.klapa-singer",
@@ -3927,11 +4057,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "klapa-singer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/klapa-singer.png"
     },
     {
       "id": "person.klezmer",
@@ -3951,11 +4082,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "klezmer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/klezmer.png"
     },
     {
       "id": "person.kongo",
@@ -3975,11 +4107,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "kongo",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kongo.png"
     },
     {
       "id": "person.kurent",
@@ -3999,11 +4132,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "kurent",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kurent.png"
     },
     {
       "id": "person.lakalaka-dancer",
@@ -4023,11 +4157,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "lakalaka-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/lakalaka-dancer.png"
     },
     {
       "id": "person.lefkara-lace",
@@ -4047,11 +4182,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "lefkara-lace",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/lefkara-lace.png"
     },
     {
       "id": "person.lenca-potter",
@@ -4071,11 +4207,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "lenca-potter",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/lenca-potter.png"
     },
     {
       "id": "person.luzzu-fisherman",
@@ -4095,11 +4232,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "luzzu-fisherman",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/luzzu-fisherman.png"
     },
     {
       "id": "person.mahout",
@@ -4119,11 +4257,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "mahout",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/mahout.png"
     },
     {
       "id": "person.makushi",
@@ -4143,11 +4282,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "makushi",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/makushi.png"
     },
     {
       "id": "person.manaschi",
@@ -4167,11 +4307,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "manaschi",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/manaschi.png"
     },
     {
       "id": "person.maramures-carver",
@@ -4191,11 +4332,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "maramures-carver",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/maramures-carver.png"
     },
     {
       "id": "person.matai",
@@ -4215,11 +4357,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "matai",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/matai.png"
     },
     {
       "id": "person.morna-singer",
@@ -4239,11 +4382,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "morna-singer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/morna-singer.png"
     },
     {
       "id": "person.mossi",
@@ -4263,11 +4407,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "mossi",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/mossi.png"
     },
     {
       "id": "person.moutya-dancer",
@@ -4287,11 +4432,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "moutya-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/moutya-dancer.png"
     },
     {
       "id": "person.nahua-pipil",
@@ -4311,11 +4457,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "nahua-pipil",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/nahua-pipil.png"
     },
     {
       "id": "person.nanduti-lacemaker",
@@ -4335,11 +4482,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "nanduti-lacemaker",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/nanduti-lacemaker.png"
     },
     {
       "id": "person.ovimbundu",
@@ -4359,11 +4507,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "ovimbundu",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/ovimbundu.png"
     },
     {
       "id": "person.palauan-carver",
@@ -4383,11 +4532,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "palauan-carver",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/palauan-carver.png"
     },
     {
       "id": "person.pamiri",
@@ -4407,11 +4557,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "pamiri",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/pamiri.png"
     },
     {
       "id": "person.rashaida",
@@ -4431,11 +4582,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "rashaida",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/rashaida.png"
     },
     {
       "id": "person.senufo",
@@ -4455,11 +4607,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "senufo",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/senufo.png"
     },
     {
       "id": "person.shell-money-maker",
@@ -4479,11 +4632,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "shell-money-maker",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/shell-money-maker.png"
     },
     {
       "id": "person.socotri",
@@ -4503,11 +4657,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "socotri",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/socotri.png"
     },
     {
       "id": "person.sorbs",
@@ -4527,11 +4682,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "sorbs",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/sorbs.png"
     },
     {
       "id": "person.south-georgia-whaler",
@@ -4551,11 +4707,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "south-georgia-whaler",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/south-georgia-whaler.png"
     },
     {
       "id": "person.tais-weaver",
@@ -4575,11 +4732,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "tais-weaver",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/tais-weaver.png"
     },
     {
       "id": "person.tchiloli",
@@ -4599,11 +4757,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "tchiloli",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/tchiloli.png"
     },
     {
       "id": "person.toubou",
@@ -4623,11 +4782,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "toubou",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/toubou.png"
     },
     {
       "id": "person.ura-dancer",
@@ -4647,11 +4807,12 @@
           "importance": 4
         }
       ],
-      "mediaId": null,
+      "mediaId": "ura-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/ura-dancer.png"
     },
     {
       "id": "person.volendam",
@@ -4696,11 +4857,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "anguilla-boat-racer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/anguilla-boat-racer.png"
     },
     {
       "id": "person.spm-fisherman",
@@ -4720,11 +4882,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "spm-fisherman",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/spm-fisherman.png"
     },
     {
       "id": "person.catboat-builder",
@@ -4744,11 +4907,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "catboat-builder",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/catboat-builder.png"
     },
     {
       "id": "person.cross-crafter",
@@ -4768,11 +4932,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "cross-crafter",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/cross-crafter.png"
     },
     {
       "id": "person.san-marino-crossbowman",
@@ -4792,11 +4957,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "san-marino-crossbowman",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/san-marino-crossbowman.png"
     },
     {
       "id": "person.echternach-dancer",
@@ -4816,11 +4982,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "echternach-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/echternach-dancer.png"
     },
     {
       "id": "person.falklands-shepherd",
@@ -4840,11 +5007,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "falklands-shepherd",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/falklands-shepherd.png"
     },
     {
       "id": "person.fatele-dancer",
@@ -4864,11 +5032,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "fatele-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/fatele-dancer.png"
     },
     {
       "id": "person.frigatebird-keeper",
@@ -4888,11 +5057,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "frigatebird-keeper",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/frigatebird-keeper.png"
     },
     {
       "id": "person.galicnik-wedding",
@@ -4912,11 +5082,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "galicnik-wedding",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/galicnik-wedding.png"
     },
     {
       "id": "person.gondolier",
@@ -4936,11 +5107,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "gondolier",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/gondolier.png"
     },
     {
       "id": "person.grimaldi-knight",
@@ -4960,11 +5132,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "grimaldi-knight",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/grimaldi-knight.png"
     },
     {
       "id": "person.gusle-player",
@@ -4984,11 +5157,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "gusle-player",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/gusle-player.png"
     },
     {
       "id": "person.hiapo-maker",
@@ -5008,11 +5182,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "hiapo-maker",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/hiapo-maker.png"
     },
     {
       "id": "person.kalyady",
@@ -5032,11 +5207,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "kalyady",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kalyady.png"
     },
     {
       "id": "person.karagoz",
@@ -5080,11 +5256,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "kerguelen-sealer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kerguelen-sealer.png"
     },
     {
       "id": "person.kittitian-masquerade",
@@ -5104,11 +5281,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "kittitian-masquerade",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kittitian-masquerade.png"
     },
     {
       "id": "person.korean-drum-dancer",
@@ -5128,11 +5306,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "korean-drum-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/korean-drum-dancer.png"
     },
     {
       "id": "person.kpelle",
@@ -5152,11 +5331,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "kpelle",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/kpelle.png"
     },
     {
       "id": "person.la-rose",
@@ -5176,11 +5356,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "la-rose",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/la-rose.png"
     },
     {
       "id": "person.landship",
@@ -5200,11 +5381,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "landship",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/landship.png"
     },
     {
       "id": "person.lautar",
@@ -5224,11 +5406,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "lautar",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/lautar.png"
     },
     {
       "id": "person.macanese",
@@ -5248,11 +5431,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "macanese",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/macanese.png"
     },
     {
       "id": "person.mende",
@@ -5272,11 +5456,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "mende",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/mende.png"
     },
     {
       "id": "person.njegusi-highlander",
@@ -5296,11 +5481,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "njegusi-highlander",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/njegusi-highlander.png"
     },
     {
       "id": "person.pyrenean-shepherd",
@@ -5320,11 +5506,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "pyrenean-shepherd",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/pyrenean-shepherd.png"
     },
     {
       "id": "person.rugova-highlander",
@@ -5344,11 +5531,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "rugova-highlander",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/rugova-highlander.png"
     },
     {
       "id": "person.dockyard-sailor",
@@ -5368,11 +5556,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "dockyard-sailor",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/dockyard-sailor.png"
     },
     {
       "id": "person.saint-helena-flax-worker",
@@ -5392,11 +5581,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "saint-helena-flax-worker",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/saint-helena-flax-worker.png"
     },
     {
       "id": "person.sevdah-singer",
@@ -5416,11 +5606,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "sevdah-singer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/sevdah-singer.png"
     },
     {
       "id": "person.shortknee",
@@ -5440,11 +5631,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "shortknee",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/shortknee.png"
     },
     {
       "id": "person.suiti",
@@ -5464,11 +5656,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "suiti",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/suiti.png"
     },
     {
       "id": "person.tambu-drummer",
@@ -5488,11 +5681,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "tambu-drummer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/tambu-drummer.png"
     },
     {
       "id": "person.wallisian-dancer",
@@ -5512,11 +5706,12 @@
           "importance": 5
         }
       ],
-      "mediaId": null,
+      "mediaId": "wallisian-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/wallisian-dancer.png"
     },
     {
       "id": "person.cocos-malay",
@@ -5536,11 +5731,12 @@
           "importance": 6
         }
       ],
-      "mediaId": null,
+      "mediaId": "cocos-malay",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/cocos-malay.png"
     },
     {
       "id": "person.dande-singer",
@@ -5560,11 +5756,12 @@
           "importance": 6
         }
       ],
-      "mediaId": null,
+      "mediaId": "dande-singer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/dande-singer.png"
     },
     {
       "id": "person.guernsey-knitter",
@@ -5584,11 +5781,12 @@
           "importance": 6
         }
       ],
-      "mediaId": null,
+      "mediaId": "guernsey-knitter",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/guernsey-knitter.png"
     },
     {
       "id": "person.jersey-oysterman",
@@ -5608,11 +5806,12 @@
           "importance": 6
         }
       ],
-      "mediaId": null,
+      "mediaId": "jersey-oysterman",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/jersey-oysterman.png"
     },
     {
       "id": "person.manx-singer",
@@ -5632,11 +5831,12 @@
           "importance": 6
         }
       ],
-      "mediaId": null,
+      "mediaId": "manx-singer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/manx-singer.png"
     },
     {
       "id": "person.montserrat-masquerade",
@@ -5656,11 +5856,12 @@
           "importance": 6
         }
       ],
-      "mediaId": null,
+      "mediaId": "montserrat-masquerade",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/montserrat-masquerade.png"
     },
     {
       "id": "person.ponum-dancer",
@@ -5680,11 +5881,12 @@
           "importance": 6
         }
       ],
-      "mediaId": null,
+      "mediaId": "ponum-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/ponum-dancer.png"
     },
     {
       "id": "person.quadrille-dancer",
@@ -5704,11 +5906,12 @@
           "importance": 6
         }
       ],
-      "mediaId": null,
+      "mediaId": "quadrille-dancer",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/quadrille-dancer.png"
     },
     {
       "id": "person.ripsaw",
@@ -5728,11 +5931,12 @@
           "importance": 6
         }
       ],
-      "mediaId": null,
+      "mediaId": "ripsaw",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/ripsaw.png"
     },
     {
       "id": "person.rote-fisherman",
@@ -5752,11 +5956,12 @@
           "importance": 6
         }
       ],
-      "mediaId": null,
+      "mediaId": "rote-fisherman",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/rote-fisherman.png"
     },
     {
       "id": "person.saint-barth-weaver",
@@ -5776,11 +5981,12 @@
           "importance": 6
         }
       ],
-      "mediaId": null,
+      "mediaId": "saint-barth-weaver",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/saint-barth-weaver.png"
     },
     {
       "id": "person.saint-martin-salt-raker",
@@ -5800,11 +6006,12 @@
           "importance": 6
         }
       ],
-      "mediaId": null,
+      "mediaId": "saint-martin-salt-raker",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/saint-martin-salt-raker.png"
     },
     {
       "id": "person.tortola-sloop-sailor",
@@ -5824,11 +6031,12 @@
           "importance": 6
         }
       ],
-      "mediaId": null,
+      "mediaId": "tortola-sloop-sailor",
       "review": {
         "state": "draft",
         "source": null
-      }
+      },
+      "image": "images/tortola-sloop-sailor.png"
     }
   ]
 }

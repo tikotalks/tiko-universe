@@ -79,6 +79,29 @@ function ringContains(ring, point) {
   return inside
 }
 
+/**
+ * The index of the country a point falls in, or -1 for open water. Indexes into
+ * the same order the globe draws countries in, so a caller can hand the answer
+ * straight to the renderer.
+ *
+ * Bounding boxes first: a point is tested against a full outline only for the
+ * few countries whose box it lands in, which turns a quarter of a million river
+ * points from minutes into seconds.
+ */
+export function countryIndexAt(point) {
+  for (let index = 0; index < countries.length; index++) {
+    const country = countries[index]
+    if (point.lat < country.minLat || point.lat > country.maxLat) continue
+    if (point.lon < country.minLon || point.lon > country.maxLon) continue
+    let inside = false
+    for (let r = country.ringOffset; r < country.ringOffset + country.ringCount; r++) {
+      if (ringContains(rings[r], point)) inside = !inside
+    }
+    if (inside) return index
+  }
+  return -1
+}
+
 /** True when the point is inside the country's own outline. */
 export function isInsideCountry(id, point) {
   const country = countries.find((candidate) => candidate.id === id)

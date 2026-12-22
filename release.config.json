@@ -40,6 +40,10 @@
     {
       "slug": "write",
       "releaseConfig": "apps/write/release/ios.json"
+    },
+    {
+      "slug": "globe",
+      "releaseConfig": "apps/globe/release/ios.json"
     }
   ]
 }

@@ -7,6 +7,7 @@ public struct TikoPopupCard<Content: View>: View {
     private let icon: String
     private let appColor: TikoAppColor
     private let opaque: Bool
+    private let fillsPresentation: Bool
     private let onClose: () -> Void
     private let content: Content
 
@@ -14,12 +15,19 @@ public struct TikoPopupCard<Content: View>: View {
     /// one. Over a plain screen the two look the same; over something busy —
     /// Globe's Earth, say — the frost picks up whatever is behind it and the
     /// card stops looking like a card.
+    ///
+    /// `fillsPresentation` is for a card that *is* the sheet rather than a card
+    /// floating inside one. The card normally insets itself and caps its width,
+    /// which is right in the middle of a screen and wrong in a bottom sheet: the
+    /// inset leaves a strip of the app showing down each side, so the eye reads
+    /// a card inside a card. Set this and the card takes the whole presentation.
     public init(
         title: String,
         subtitle: String? = nil,
         icon: String = "slider.horizontal.3",
         appColor: TikoAppColor,
         opaque: Bool = false,
+        fillsPresentation: Bool = false,
         onClose: @escaping () -> Void,
         @ViewBuilder content: () -> Content
     ) {
@@ -28,6 +36,7 @@ public struct TikoPopupCard<Content: View>: View {
         self.icon = icon
         self.appColor = appColor
         self.opaque = opaque
+        self.fillsPresentation = fillsPresentation
         self.onClose = onClose
         self.content = content()
     }
@@ -77,11 +86,38 @@ public struct TikoPopupCard<Content: View>: View {
         .padding(.horizontal, 20)
         .padding(.top, 12)
         .padding(.bottom, 22)
-        .frame(maxWidth: 390, alignment: .top)
+        .frame(maxWidth: fillsPresentation ? .infinity : 390, maxHeight: fillsPresentation ? .infinity : nil, alignment: .top)
         .background(opaque ? AnyShapeStyle(Color(.systemBackground)) : AnyShapeStyle(.regularMaterial))
-        .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous))
-        .shadow(color: .black.opacity(0.12), radius: 28, x: 0, y: 16)
-        .padding(.horizontal, 18)
+        // Filling a presentation, only the top corners are rounded and the card
+        // runs off the bottom of the screen — a sheet has no bottom edge. Round
+        // all four and the app shows through beneath it in two little crescents.
+        .clipShape(
+            UnevenRoundedRectangle(
+                topLeadingRadius: 34,
+                bottomLeadingRadius: fillsPresentation ? 0 : 34,
+                bottomTrailingRadius: fillsPresentation ? 0 : 34,
+                topTrailingRadius: 34,
+                style: .continuous
+            )
+        )
+        .shadow(color: .black.opacity(0.12), radius: fillsPresentation ? 0 : 28, x: 0, y: fillsPresentation ? 0 : 16)
+        .padding(.horizontal, fillsPresentation ? 0 : 18)
+        .modifier(TikoPresentationFill(active: fillsPresentation))
+    }
+}
+
+/// Runs a filling card off the bottom of the screen. Its own modifier because
+/// `ignoresSafeArea` cannot be applied conditionally inline without changing the
+/// view's type on every render.
+private struct TikoPresentationFill: ViewModifier {
+    let active: Bool
+
+    func body(content: Content) -> some View {
+        if active {
+            content.ignoresSafeArea(edges: .bottom)
+        } else {
+            content
+        }
     }
 }
 

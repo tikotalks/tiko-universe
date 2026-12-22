@@ -1,0 +1,295 @@
+{
+  "app": "globe",
+  "name": "Globe",
+  "scheme": "TikoGlobe",
+  "project": "apps/globe/ios/TikoGlobe.xcodeproj",
+  "iosDir": "apps/globe/ios",
+  "bundleId": "mt.tiko.globe",
+  "appleId": "6807045567",
+  "appStoreId": "6807045567",
+  "appStoreUrl": "https://apps.apple.com/app/id6807045567",
+  "validation": {
+    "script": "apps/globe/ios/scripts/validate-local.sh"
+  },
+  "screenshots": {
+    "outputDir": "/Users/silvandiepen/Projects/Tiko/apps/globe",
+    "configuration": "Debug",
+    "eraseBeforeCapture": true,
+    "defaultWaitSeconds": 14,
+    "baseLaunchArgs": [
+      "--screenshot-mode"
+    ],
+    "statusBar": {
+      "time": "9:41",
+      "wifiBars": 3,
+      "cellularBars": 4,
+      "batteryState": "charged",
+      "batteryLevel": 100
+    },
+    "devices": [
+      {
+        "name": "iPhone 17 Pro Max",
+        "os": "26.5",
+        "displayType": "APP_IPHONE_67",
+        "createIfMissing": true
+      },
+      {
+        "name": "iPad Pro 13-inch (M5)",
+        "os": "26.5",
+        "displayType": "APP_IPAD_PRO_13",
+        "createIfMissing": true
+      }
+    ],
+    "locales": [
+      {
+        "id": "en-US",
+        "appLanguage": "en"
+      }
+    ],
+    "colorModes": [
+      {
+        "id": "light",
+        "userDefaults": {
+          "tiko.colorMode": "light"
+        }
+      },
+      {
+        "id": "dark",
+        "userDefaults": {
+          "tiko.colorMode": "dark"
+        }
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "home-light",
+        "filename": "01-{deviceSlug}-home-en-light.png",
+        "launchArgs": [
+          "--screenshot",
+          "home"
+        ],
+        "locales": [
+          {
+            "id": "en-US",
+            "appLanguage": "en"
+          }
+        ],
+        "colorModes": [
+          "light"
+        ],
+        "waitSeconds": 14
+      },
+      {
+        "id": "home-dark",
+        "filename": "02-{deviceSlug}-home-en-dark.png",
+        "launchArgs": [
+          "--screenshot",
+          "home"
+        ],
+        "locales": [
+          {
+            "id": "en-US",
+            "appLanguage": "en"
+          }
+        ],
+        "colorModes": [
+          "dark"
+        ],
+        "waitSeconds": 14
+      },
+      {
+        "id": "animals-light",
+        "filename": "03-{deviceSlug}-animals-en-light.png",
+        "launchArgs": [
+          "--screenshot",
+          "animals"
+        ],
+        "locales": [
+          {
+            "id": "en-US",
+            "appLanguage": "en"
+          }
+        ],
+        "colorModes": [
+          "light"
+        ],
+        "waitSeconds": 14
+      },
+      {
+        "id": "animals-dark",
+        "filename": "04-{deviceSlug}-animals-en-dark.png",
+        "launchArgs": [
+          "--screenshot",
+          "animals"
+        ],
+        "locales": [
+          {
+            "id": "en-US",
+            "appLanguage": "en"
+          }
+        ],
+        "colorModes": [
+          "dark"
+        ],
+        "waitSeconds": 14
+      },
+      {
+        "id": "landmarks-light",
+        "filename": "05-{deviceSlug}-landmarks-en-light.png",
+        "launchArgs": [
+          "--screenshot",
+          "landmarks"
+        ],
+        "locales": [
+          {
+            "id": "en-US",
+            "appLanguage": "en"
+          }
+        ],
+        "colorModes": [
+          "light"
+        ],
+        "waitSeconds": 14
+      },
+      {
+        "id": "landmarks-dark",
+        "filename": "06-{deviceSlug}-landmarks-en-dark.png",
+        "launchArgs": [
+          "--screenshot",
+          "landmarks"
+        ],
+        "locales": [
+          {
+            "id": "en-US",
+            "appLanguage": "en"
+          }
+        ],
+        "colorModes": [
+          "dark"
+        ],
+        "waitSeconds": 14
+      },
+      {
+        "id": "people-light",
+        "filename": "07-{deviceSlug}-people-en-light.png",
+        "launchArgs": [
+          "--screenshot",
+          "people"
+        ],
+        "locales": [
+          {
+            "id": "en-US",
+            "appLanguage": "en"
+          }
+        ],
+        "colorModes": [
+          "light"
+        ],
+        "waitSeconds": 14
+      },
+      {
+        "id": "people-dark",
+        "filename": "08-{deviceSlug}-people-en-dark.png",
+        "launchArgs": [
+          "--screenshot",
+          "people"
+        ],
+        "locales": [
+          {
+            "id": "en-US",
+            "appLanguage": "en"
+          }
+        ],
+        "colorModes": [
+          "dark"
+        ],
+        "waitSeconds": 14
+      },
+      {
+        "id": "cities-light",
+        "filename": "09-{deviceSlug}-cities-en-light.png",
+        "launchArgs": [
+          "--screenshot",
+          "cities"
+        ],
+        "locales": [
+          {
+            "id": "en-US",
+            "appLanguage": "en"
+          }
+        ],
+        "colorModes": [
+          "light"
+        ],
+        "waitSeconds": 14
+      },
+      {
+        "id": "cities-dark",
+        "filename": "10-{deviceSlug}-cities-en-dark.png",
+        "launchArgs": [
+          "--screenshot",
+          "cities"
+        ],
+        "locales": [
+          {
+            "id": "en-US",
+            "appLanguage": "en"
+          }
+        ],
+        "colorModes": [
+          "dark"
+        ],
+        "waitSeconds": 14
+      },
+      {
+        "id": "country-light",
+        "filename": "11-{deviceSlug}-country-en-light.png",
+        "launchArgs": [
+          "--screenshot",
+          "country"
+        ],
+        "locales": [
+          {
+            "id": "en-US",
+            "appLanguage": "en"
+          }
+        ],
+        "colorModes": [
+          "light"
+        ],
+        "waitSeconds": 14
+      },
+      {
+        "id": "country-dark",
+        "filename": "12-{deviceSlug}-country-en-dark.png",
+        "launchArgs": [
+          "--screenshot",
+          "country"
+        ],
+        "locales": [
+          {
+            "id": "en-US",
+            "appLanguage": "en"
+          }
+        ],
+        "colorModes": [
+          "dark"
+        ],
+        "waitSeconds": 14
+      }
+    ]
+  },
+  "archive": {
+    "configuration": "Release",
+    "archivePath": "artifacts/archives/globe/TikoGlobe.xcarchive",
+    "exportPath": "artifacts/archives/globe/export",
+    "exportOptionsPlist": "release/ExportOptions.plist",
+    "allowProvisioningUpdates": true
+  },
+  "upload": {
+    "ipaPath": "artifacts/archives/globe/export/TikoGlobe.ipa",
+    "deliverDir": "artifacts/app-store/globe",
+    "apiKeyEnv": "APP_STORE_CONNECT_KEY_ID",
+    "apiIssuerEnv": "APP_STORE_CONNECT_ISSUER_ID"
+  }
+}

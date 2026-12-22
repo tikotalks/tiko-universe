@@ -128,7 +128,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "marco-polo-sheep",
           "lat": 35.22,
           "lon": 65.999,
           "locationSource": {
@@ -145,7 +145,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "markhor",
           "lat": 34.794,
           "lon": 65.353,
           "locationSource": {
@@ -197,7 +197,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "himalayan-brown-bear",
           "lat": 33.035,
           "lon": 66.422,
           "locationSource": {
@@ -214,7 +214,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "bactrian-deer",
           "lat": 34.066,
           "lon": 65.136,
           "locationSource": {
@@ -296,7 +296,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "giant-sable-antelope",
           "lat": -13.31,
           "lon": 16.967,
           "locationSource": {
@@ -349,7 +349,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "cape-fur-seal",
           "lat": -13.44,
           "lon": 18.826,
           "locationSource": {
@@ -401,7 +401,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": -11.068,
           "lon": 15.992,
           "locationSource": {
@@ -418,7 +418,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 6,
-          "mediaId": null,
+          "mediaId": "red-tailed-monkey",
           "lat": -10.185,
           "lon": 19.036,
           "locationSource": {
@@ -927,7 +927,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "andean-condor",
           "lat": -33.133,
           "lon": -65.91,
           "locationSource": {
@@ -961,7 +961,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "capybara",
           "lat": -34.797,
           "lon": -65.094,
           "locationSource": {
@@ -1013,7 +1013,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "puma",
           "lat": -34.943,
           "lon": -63.668,
           "locationSource": {
@@ -1030,7 +1030,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "southern-right-whale",
           "lat": -34.177,
           "lon": -65.792,
           "locationSource": {
@@ -1858,7 +1858,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "alpine-ibex",
           "lat": 47.773,
           "lon": 14.431,
           "locationSource": {
@@ -1875,7 +1875,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "alpine-marmot",
           "lat": 47.839,
           "lon": 14.05,
           "locationSource": {
@@ -1910,7 +1910,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "chamois",
           "lat": 47.731,
           "lon": 13.765,
           "locationSource": {
@@ -2124,7 +2124,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "eastern-chimpanzee",
           "lat": -3.303,
           "lon": 29.651,
           "locationSource": {
@@ -2141,7 +2141,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "grey-crowned-crane",
           "lat": -3.479,
           "lon": 29.693,
           "locationSource": {
@@ -2194,7 +2194,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": -3.588,
           "lon": 29.839,
           "locationSource": {
@@ -2211,7 +2211,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "olive-baboon",
           "lat": -3.572,
           "lon": 30.036,
           "locationSource": {
@@ -2228,7 +2228,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 6,
-          "mediaId": null,
+          "mediaId": "bushbuck",
           "lat": -3.424,
           "lon": 30.169,
           "locationSource": {
@@ -2373,7 +2373,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "grey-seal",
           "lat": 50.593,
           "lon": 4.56,
           "locationSource": {
@@ -2408,7 +2408,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 6,
-          "mediaId": null,
+          "mediaId": "black-woodpecker",
           "lat": 50.828,
           "lon": 4.417,
           "locationSource": {
@@ -2662,7 +2662,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "bengal-tiger",
           "lat": 24.045,
           "lon": 88.916,
           "locationSource": {
@@ -2697,7 +2697,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "ganges-river-dolphin",
           "lat": 23.682,
           "lon": 89.153,
           "locationSource": {
@@ -2714,7 +2714,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "fishing-cat",
           "lat": 23.493,
           "lon": 89.665,
           "locationSource": {
@@ -2731,7 +2731,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "hoolock-gibbon",
           "lat": 23.631,
           "lon": 90.149,
           "locationSource": {
@@ -3708,7 +3708,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "capybara",
           "lat": -13.272,
           "lon": -48.599,
           "locationSource": {
@@ -3725,7 +3725,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "giant-anteater",
           "lat": -13.598,
           "lon": -49.502,
           "locationSource": {
@@ -3742,7 +3742,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "hyacinth-macaw",
           "lat": -12.96,
           "lon": -51.693,
           "locationSource": {
@@ -3777,7 +3777,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "giant-otter",
           "lat": -10.394,
           "lon": -48.067,
           "locationSource": {
@@ -3794,7 +3794,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "golden-lion-tamarin",
           "lat": -12.375,
           "lon": -48.05,
           "locationSource": {
@@ -3811,7 +3811,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "three-toed-sloth",
           "lat": -11.57,
           "lon": -47.327,
           "locationSource": {
@@ -4101,7 +4101,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "takin",
           "lat": 27.424,
           "lon": 89.854,
           "locationSource": {
@@ -4118,7 +4118,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "black-necked-crane",
           "lat": 27.337,
           "lon": 90.058,
           "locationSource": {
@@ -4223,7 +4223,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "himalayan-blue-sheep",
           "lat": 27.827,
           "lon": 89.953,
           "locationSource": {
@@ -4299,7 +4299,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "african-wild-dog",
           "lat": -23.22,
           "lon": 24.381,
           "locationSource": {
@@ -4334,7 +4334,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "springbok",
           "lat": -22.924,
           "lon": 25.026,
           "locationSource": {
@@ -4351,7 +4351,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "gemsbok",
           "lat": -20.922,
           "lon": 22.871,
           "locationSource": {
@@ -4470,7 +4470,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "western-lowland-gorilla",
           "lat": 6.917,
           "lon": 19.815,
           "locationSource": {
@@ -4487,7 +4487,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "african-forest-elephant",
           "lat": 6.405,
           "lon": 21.829,
           "locationSource": {
@@ -4504,7 +4504,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "bongo",
           "lat": 5.984,
           "lon": 21.32,
           "locationSource": {
@@ -4539,7 +4539,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "giant-eland",
           "lat": 8.027,
           "lon": 22.176,
           "locationSource": {
@@ -4650,7 +4650,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "canada-lynx",
           "lat": 59.624,
           "lon": -101.378,
           "locationSource": {
@@ -4667,7 +4667,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "caribou",
           "lat": 61.254,
           "lon": -104.359,
           "locationSource": {
@@ -4720,7 +4720,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "common-loon",
           "lat": 59.518,
           "lon": -104.405,
           "locationSource": {
@@ -4795,7 +4795,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "alpine-ibex",
           "lat": 46.959,
           "lon": 7.501,
           "locationSource": {
@@ -4830,7 +4830,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "alpine-marmot",
           "lat": 46.853,
           "lon": 7.17,
           "locationSource": {
@@ -4847,7 +4847,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "chamois",
           "lat": 46.934,
           "lon": 7.303,
           "locationSource": {
@@ -4966,7 +4966,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "andean-condor",
           "lat": -36.112,
           "lon": -71.144,
           "locationSource": {
@@ -5037,7 +5037,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "humboldt-penguin",
           "lat": -35.228,
           "lon": -71.498,
           "locationSource": {
@@ -5054,7 +5054,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "pudu",
           "lat": -41.884,
           "lon": -71.83,
           "locationSource": {
@@ -5071,7 +5071,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "puma",
           "lat": -41.067,
           "lon": -73.257,
           "locationSource": {
@@ -5105,7 +5105,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "darwin-s-rhea",
           "lat": -33.763,
           "lon": -71.123,
           "locationSource": {
@@ -5188,7 +5188,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "chinese-alligator",
           "lat": 33.267,
           "lon": 104.797,
           "locationSource": {
@@ -5205,7 +5205,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "golden-snub-nosed-monkey",
           "lat": 33.881,
           "lon": 105.638,
           "locationSource": {
@@ -5240,7 +5240,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "yak",
           "lat": 32.323,
           "lon": 104.574,
           "locationSource": {
@@ -5257,7 +5257,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "chinese-pangolin",
           "lat": 31.007,
           "lon": 106.153,
           "locationSource": {
@@ -5274,7 +5274,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "pere-david-s-deer",
           "lat": 31.314,
           "lon": 105.26,
           "locationSource": {
@@ -5358,7 +5358,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "african-forest-elephant",
           "lat": 6.864,
           "lon": -5.078,
           "locationSource": {
@@ -5393,7 +5393,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "pygmy-hippopotamus",
           "lat": 6.931,
           "lon": -6.136,
           "locationSource": {
@@ -5410,7 +5410,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "western-chimpanzee",
           "lat": 6.699,
           "lon": -5.627,
           "locationSource": {
@@ -5427,7 +5427,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "bongo",
           "lat": 7.247,
           "lon": -4.806,
           "locationSource": {
@@ -5497,7 +5497,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": 6.379,
           "lon": -5.138,
           "locationSource": {
@@ -5514,7 +5514,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 6,
-          "mediaId": null,
+          "mediaId": "olive-colobus",
           "lat": 8.365,
           "lon": -4.749,
           "locationSource": {
@@ -5562,7 +5562,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "african-forest-elephant",
           "lat": 6.132,
           "lon": 13.954,
           "locationSource": {
@@ -5597,7 +5597,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "black-rhinoceros",
           "lat": 5.422,
           "lon": 14.447,
           "locationSource": {
@@ -5614,7 +5614,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "cross-river-gorilla",
           "lat": 3.205,
           "lon": 12.123,
           "locationSource": {
@@ -5683,7 +5683,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "giant-eland",
           "lat": 6.654,
           "lon": 11.942,
           "locationSource": {
@@ -5767,7 +5767,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "bonobo",
           "lat": -3.335,
           "lon": 23.197,
           "locationSource": {
@@ -5784,7 +5784,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "eastern-lowland-gorilla",
           "lat": -2.577,
           "lon": 22.141,
           "locationSource": {
@@ -5801,7 +5801,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "african-forest-elephant",
           "lat": -0.461,
           "lon": 25.222,
           "locationSource": {
@@ -5836,7 +5836,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "congo-peafowl",
           "lat": 0.334,
           "lon": 23.968,
           "locationSource": {
@@ -5919,7 +5919,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "western-lowland-gorilla",
           "lat": -0.853,
           "lon": 15.47,
           "locationSource": {
@@ -5936,7 +5936,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "african-forest-elephant",
           "lat": 0.6,
           "lon": 14.339,
           "locationSource": {
@@ -6191,7 +6191,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "andean-condor",
           "lat": 1.899,
           "lon": -72.899,
           "locationSource": {
@@ -6208,7 +6208,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "cotton-top-tamarin",
           "lat": 2.034,
           "lon": -73.852,
           "locationSource": {
@@ -6242,7 +6242,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "poison-dart-frog",
           "lat": 4.895,
           "lon": -71.511,
           "locationSource": {
@@ -6259,7 +6259,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "spectacled-bear",
           "lat": 3.157,
           "lon": -74.661,
           "locationSource": {
@@ -7170,7 +7170,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "european-bison",
           "lat": 51.865,
           "lon": 9.099,
           "locationSource": {
@@ -7187,7 +7187,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "grey-wolf",
           "lat": 51.894,
           "lon": 10.122,
           "locationSource": {
@@ -7222,7 +7222,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "white-stork",
           "lat": 51.191,
           "lon": 8.172,
           "locationSource": {
@@ -7729,7 +7729,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "addax",
           "lat": 26.968,
           "lon": 1.195,
           "locationSource": {
@@ -7746,7 +7746,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "dromedary-camel",
           "lat": 27.928,
           "lon": 0.333,
           "locationSource": {
@@ -7763,7 +7763,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "barbary-sheep",
           "lat": 26.125,
           "lon": 1.923,
           "locationSource": {
@@ -7780,7 +7780,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "dorcas-gazelle",
           "lat": 25.897,
           "lon": 2.799,
           "locationSource": {
@@ -7797,7 +7797,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "sand-cat",
           "lat": 26.501,
           "lon": 4.152,
           "locationSource": {
@@ -7832,7 +7832,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 6,
-          "mediaId": null,
+          "mediaId": "desert-monitor",
           "lat": 29.241,
           "lon": 4.287,
           "locationSource": {
@@ -7867,7 +7867,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 6,
-          "mediaId": null,
+          "mediaId": "horned-viper",
           "lat": 29.33,
           "lon": 1.487,
           "locationSource": {
@@ -8019,7 +8019,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "dromedary-camel",
           "lat": 25.516,
           "lon": 28.337,
           "locationSource": {
@@ -8054,7 +8054,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": 25.085,
           "lon": 28.906,
           "locationSource": {
@@ -8071,7 +8071,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "dugong",
           "lat": 27.112,
           "lon": 27.702,
           "locationSource": {
@@ -8088,7 +8088,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "nubian-ibex",
           "lat": 25.964,
           "lon": 30.763,
           "locationSource": {
@@ -8123,7 +8123,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "egyptian-mongoose",
           "lat": 25.139,
           "lon": 30.104,
           "locationSource": {
@@ -8140,7 +8140,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "egyptian-vulture",
           "lat": 27.98,
           "lon": 29.696,
           "locationSource": {
@@ -8157,7 +8157,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "sacred-ibis",
           "lat": 25.975,
           "lon": 27.449,
           "locationSource": {
@@ -8336,7 +8336,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "iberian-lynx",
           "lat": 40.459,
           "lon": -5.376,
           "locationSource": {
@@ -8371,7 +8371,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "iberian-wolf",
           "lat": 38.681,
           "lon": -2.811,
           "locationSource": {
@@ -8388,7 +8388,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "spanish-imperial-eagle",
           "lat": 39.012,
           "lon": -4.806,
           "locationSource": {
@@ -8422,7 +8422,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "spanish-ibex",
           "lat": 39.458,
           "lon": -1.703,
           "locationSource": {
@@ -8609,7 +8609,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "african-savanna-elephant",
           "lat": 8.976,
           "lon": 37.152,
           "locationSource": {
@@ -8626,7 +8626,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "ethiopian-wolf",
           "lat": 6.946,
           "lon": 38.165,
           "locationSource": {
@@ -8643,7 +8643,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "gelada",
           "lat": 8.207,
           "lon": 37.663,
           "locationSource": {
@@ -8678,7 +8678,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "mountain-nyala",
           "lat": 6.821,
           "lon": 39.837,
           "locationSource": {
@@ -8695,7 +8695,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "spotted-hyena",
           "lat": 10.139,
           "lon": 38.749,
           "locationSource": {
@@ -8712,7 +8712,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "walia-ibex",
           "lat": 6.616,
           "lon": 38.97,
           "locationSource": {
@@ -8747,7 +8747,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "hamadryas-baboon",
           "lat": 9.666,
           "lon": 40.479,
           "locationSource": {
@@ -8823,7 +8823,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "saimaa-ringed-seal",
           "lat": 62.788,
           "lon": 28.241,
           "locationSource": {
@@ -8858,7 +8858,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "whooper-swan",
           "lat": 64.352,
           "lon": 28.793,
           "locationSource": {
@@ -9131,7 +9131,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "alpine-ibex",
           "lat": 47.912,
           "lon": 3.862,
           "locationSource": {
@@ -9148,7 +9148,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "camargue-horse",
           "lat": 48.192,
           "lon": 2.379,
           "locationSource": {
@@ -9217,7 +9217,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "chamois",
           "lat": 46.126,
           "lon": 0.551,
           "locationSource": {
@@ -9480,7 +9480,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "western-lowland-gorilla",
           "lat": -0.592,
           "lon": 11.077,
           "locationSource": {
@@ -9497,7 +9497,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "african-forest-elephant",
           "lat": -1.171,
           "lon": 11.586,
           "locationSource": {
@@ -9514,7 +9514,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "leatherback-sea-turtle",
           "lat": -1.11,
           "lon": 12.221,
           "locationSource": {
@@ -9660,7 +9660,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "grey-seal",
           "lat": 55.535,
           "lon": -3.419,
           "locationSource": {
@@ -9695,7 +9695,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "red-squirrel",
           "lat": 54.365,
           "lon": -0.959,
           "locationSource": {
@@ -9747,7 +9747,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "scottish-wildcat",
           "lat": 53.053,
           "lon": -2.218,
           "locationSource": {
@@ -10009,7 +10009,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "african-forest-elephant",
           "lat": 6.923,
           "lon": -1.128,
           "locationSource": {
@@ -10026,7 +10026,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "western-chimpanzee",
           "lat": 7.568,
           "lon": -0.244,
           "locationSource": {
@@ -10113,7 +10113,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "bushbuck",
           "lat": 7.783,
           "lon": 0.172,
           "locationSource": {
@@ -10130,7 +10130,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "mona-monkey",
           "lat": 8.853,
           "lon": -1.427,
           "locationSource": {
@@ -10147,7 +10147,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": 6.671,
           "lon": -0.447,
           "locationSource": {
@@ -10608,7 +10608,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "mediterranean-monk-seal",
           "lat": 39.722,
           "lon": 20.661,
           "locationSource": {
@@ -10660,7 +10660,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "cretan-wild-goat",
           "lat": 38.729,
           "lon": 21.246,
           "locationSource": {
@@ -11780,7 +11780,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 1,
-          "mediaId": null,
+          "mediaId": "komodo-dragon",
           "lat": -2.159,
           "lon": 100.999,
           "locationSource": {
@@ -11797,7 +11797,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "bornean-orangutan",
           "lat": -1.25,
           "lon": 103.364,
           "locationSource": {
@@ -11814,7 +11814,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "sumatran-tiger",
           "lat": -2.373,
           "lon": 102.379,
           "locationSource": {
@@ -11831,7 +11831,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "bird-of-paradise",
           "lat": 0.386,
           "lon": 100.086,
           "locationSource": {
@@ -11848,7 +11848,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "javan-rhinoceros",
           "lat": 1.043,
           "lon": 102.928,
           "locationSource": {
@@ -11865,7 +11865,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "sumatran-elephant",
           "lat": 1.293,
           "lon": 101.793,
           "locationSource": {
@@ -12054,7 +12054,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 1,
-          "mediaId": null,
+          "mediaId": "bengal-tiger",
           "lat": 21.414,
           "lon": 78.505,
           "locationSource": {
@@ -12071,7 +12071,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "indian-elephant",
           "lat": 21.187,
           "lon": 79.349,
           "locationSource": {
@@ -12088,7 +12088,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "indian-rhinoceros",
           "lat": 21.79,
           "lon": 80.653,
           "locationSource": {
@@ -12105,7 +12105,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "asiatic-lion",
           "lat": 24.639,
           "lon": 78.128,
           "locationSource": {
@@ -12122,7 +12122,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "king-cobra",
           "lat": 21.393,
           "lon": 77.381,
           "locationSource": {
@@ -12157,7 +12157,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "sloth-bear",
           "lat": 23.035,
           "lon": 76.943,
           "locationSource": {
@@ -12418,7 +12418,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "grey-seal",
           "lat": 53.332,
           "lon": -7.106,
           "locationSource": {
@@ -12554,7 +12554,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "asiatic-cheetah",
           "lat": 33.484,
           "lon": 55.791,
           "locationSource": {
@@ -12625,7 +12625,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "goitered-gazelle",
           "lat": 32.73,
           "lon": 53.279,
           "locationSource": {
@@ -12642,7 +12642,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "greater-flamingo",
           "lat": 30.682,
           "lon": 54.679,
           "locationSource": {
@@ -12659,7 +12659,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "persian-fallow-deer",
           "lat": 33.627,
           "lon": 54.521,
           "locationSource": {
@@ -12734,7 +12734,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "goitered-gazelle",
           "lat": 33.977,
           "lon": 42.605,
           "locationSource": {
@@ -12769,7 +12769,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "water-buffalo",
           "lat": 34.118,
           "lon": 43.465,
           "locationSource": {
@@ -12786,7 +12786,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "golden-jackal",
           "lat": 32.562,
           "lon": 44.319,
           "locationSource": {
@@ -12820,7 +12820,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 6,
-          "mediaId": null,
+          "mediaId": "basra-reed-warbler",
           "lat": 32.447,
           "lon": 42.3,
           "locationSource": {
@@ -12837,7 +12837,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 6,
-          "mediaId": null,
+          "mediaId": "euphrates-softshell-turtle",
           "lat": 32.056,
           "lon": 43.28,
           "locationSource": {
@@ -12939,7 +12939,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "icelandic-horse",
           "lat": 64.636,
           "lon": -18.366,
           "locationSource": {
@@ -12991,7 +12991,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "gyrfalcon",
           "lat": 65.021,
           "lon": -19.396,
           "locationSource": {
@@ -13187,7 +13187,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "alpine-ibex",
           "lat": 44.649,
           "lon": 9.256,
           "locationSource": {
@@ -13204,7 +13204,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "italian-wolf",
           "lat": 45.827,
           "lon": 10.076,
           "locationSource": {
@@ -13221,7 +13221,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "marsican-brown-bear",
           "lat": 46.001,
           "lon": 11.476,
           "locationSource": {
@@ -13291,7 +13291,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "chamois",
           "lat": 46.628,
           "lon": 10.431,
           "locationSource": {
@@ -13612,7 +13612,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "red-crowned-crane",
           "lat": 35.956,
           "lon": 136.603,
           "locationSource": {
@@ -13629,7 +13629,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "ezo-brown-bear",
           "lat": 35.833,
           "lon": 140.252,
           "locationSource": {
@@ -13646,7 +13646,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "japanese-giant-salamander",
           "lat": 34.688,
           "lon": 137.994,
           "locationSource": {
@@ -13681,7 +13681,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "japanese-serow",
           "lat": 37.631,
           "lon": 140.573,
           "locationSource": {
@@ -13837,7 +13837,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "przewalski-s-horse",
           "lat": 50.151,
           "lon": 70.283,
           "locationSource": {
@@ -13872,7 +13872,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "grey-wolf",
           "lat": 50.528,
           "lon": 69.127,
           "locationSource": {
@@ -13907,7 +13907,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "corsac-fox",
           "lat": 48.428,
           "lon": 69.308,
           "locationSource": {
@@ -13983,7 +13983,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "black-rhinoceros",
           "lat": -0.25,
           "lon": 38.895,
           "locationSource": {
@@ -14000,7 +14000,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "masai-giraffe",
           "lat": -0.719,
           "lon": 37.828,
           "locationSource": {
@@ -14035,7 +14035,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "grevy-s-zebra",
           "lat": 0.593,
           "lon": 39.177,
           "locationSource": {
@@ -14069,7 +14069,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "african-buffalo",
           "lat": -0.254,
           "lon": 39.635,
           "locationSource": {
@@ -14086,7 +14086,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "lesser-flamingo",
           "lat": 0.895,
           "lon": 36.034,
           "locationSource": {
@@ -14103,7 +14103,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "spotted-hyena",
           "lat": 2.307,
           "lon": 38.642,
           "locationSource": {
@@ -14272,7 +14272,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "giant-ibis",
           "lat": 12.501,
           "lon": 103.978,
           "locationSource": {
@@ -14289,7 +14289,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "indian-elephant",
           "lat": 12.212,
           "lon": 104.186,
           "locationSource": {
@@ -14306,7 +14306,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "irrawaddy-dolphin",
           "lat": 13.038,
           "lon": 104.129,
           "locationSource": {
@@ -14341,7 +14341,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "siamese-crocodile",
           "lat": 12.336,
           "lon": 104.95,
           "locationSource": {
@@ -14358,7 +14358,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "sun-bear",
           "lat": 13.375,
           "lon": 104.155,
           "locationSource": {
@@ -14375,7 +14375,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "pileated-gibbon",
           "lat": 12.677,
           "lon": 105.053,
           "locationSource": {
@@ -14648,7 +14648,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "red-crowned-crane",
           "lat": 36.91,
           "lon": 127.595,
           "locationSource": {
@@ -14701,7 +14701,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "korean-magpie",
           "lat": 36.983,
           "lon": 128.527,
           "locationSource": {
@@ -14718,7 +14718,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "water-deer",
           "lat": 36.366,
           "lon": 127.289,
           "locationSource": {
@@ -14735,7 +14735,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "raccoon-dog",
           "lat": 36.003,
           "lon": 127.439,
           "locationSource": {
@@ -14770,7 +14770,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "siberian-flying-squirrel",
           "lat": 37.057,
           "lon": 128.024,
           "locationSource": {
@@ -14990,7 +14990,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "indian-elephant",
           "lat": 18.38,
           "lon": 102.744,
           "locationSource": {
@@ -15007,7 +15007,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "irrawaddy-dolphin",
           "lat": 18.58,
           "lon": 101.849,
           "locationSource": {
@@ -15059,7 +15059,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "sun-bear",
           "lat": 19.224,
           "lon": 103.647,
           "locationSource": {
@@ -15076,7 +15076,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "douc-langur",
           "lat": 20.97,
           "lon": 103.03,
           "locationSource": {
@@ -15111,7 +15111,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "water-buffalo",
           "lat": 20.402,
           "lon": 101.168,
           "locationSource": {
@@ -15311,7 +15311,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "addax",
           "lat": 28.121,
           "lon": 17.749,
           "locationSource": {
@@ -15328,7 +15328,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "dromedary-camel",
           "lat": 27.347,
           "lon": 20.416,
           "locationSource": {
@@ -15362,7 +15362,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "barbary-sheep",
           "lat": 26.767,
           "lon": 16.337,
           "locationSource": {
@@ -15379,7 +15379,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "dorcas-gazelle",
           "lat": 25.595,
           "lon": 16.817,
           "locationSource": {
@@ -15414,7 +15414,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "sand-cat",
           "lat": 25.141,
           "lon": 18.106,
           "locationSource": {
@@ -15449,7 +15449,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 6,
-          "mediaId": null,
+          "mediaId": "horned-viper",
           "lat": 25.524,
           "lon": 19.123,
           "locationSource": {
@@ -15738,7 +15738,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "sri-lankan-elephant",
           "lat": 7.122,
           "lon": 80.557,
           "locationSource": {
@@ -15755,7 +15755,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "sri-lankan-leopard",
           "lat": 7.158,
           "lon": 80.938,
           "locationSource": {
@@ -15808,7 +15808,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "purple-faced-langur",
           "lat": 8.152,
           "lon": 81.153,
           "locationSource": {
@@ -15825,7 +15825,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "sloth-bear",
           "lat": 8.05,
           "lon": 80.149,
           "locationSource": {
@@ -15842,7 +15842,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "mugger-crocodile",
           "lat": 7.691,
           "lon": 79.983,
           "locationSource": {
@@ -15944,7 +15944,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "eland",
           "lat": -29.407,
           "lon": 28.529,
           "locationSource": {
@@ -15961,7 +15961,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "black-backed-jackal",
           "lat": -29.224,
           "lon": 28.236,
           "locationSource": {
@@ -15978,7 +15978,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "rock-hyrax",
           "lat": -29.42,
           "lon": 27.961,
           "locationSource": {
@@ -15995,7 +15995,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "southern-bald-ibis",
           "lat": -29.643,
           "lon": 28.019,
           "locationSource": {
@@ -16012,7 +16012,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 6,
-          "mediaId": null,
+          "mediaId": "grey-rhebok",
           "lat": -29.706,
           "lon": 28.387,
           "locationSource": {
@@ -16523,7 +16523,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "barbary-macaque",
           "lat": 32.235,
           "lon": -5.554,
           "locationSource": {
@@ -16540,7 +16540,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "dromedary-camel",
           "lat": 33.141,
           "lon": -6.981,
           "locationSource": {
@@ -16557,7 +16557,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "northern-bald-ibis",
           "lat": 31.73,
           "lon": -8.948,
           "locationSource": {
@@ -16574,7 +16574,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "barbary-stag",
           "lat": 32.932,
           "lon": -8.117,
           "locationSource": {
@@ -16591,7 +16591,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "common-genet",
           "lat": 30.902,
           "lon": -8.702,
           "locationSource": {
@@ -16626,7 +16626,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "golden-jackal",
           "lat": 30.695,
           "lon": -5.843,
           "locationSource": {
@@ -16887,7 +16887,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "ring-tailed-lemur",
           "lat": -19.347,
           "lon": 45.309,
           "locationSource": {
@@ -16904,7 +16904,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "aye-aye",
           "lat": -19.513,
           "lon": 47.989,
           "locationSource": {
@@ -16939,7 +16939,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "fossa",
           "lat": -17.53,
           "lon": 48.764,
           "locationSource": {
@@ -16956,7 +16956,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "indri",
           "lat": -20.128,
           "lon": 46.68,
           "locationSource": {
@@ -16973,7 +16973,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "panther-chameleon",
           "lat": -17.306,
           "lon": 44.797,
           "locationSource": {
@@ -17044,7 +17044,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 7,
-          "mediaId": null,
+          "mediaId": "madagascar-hissing-cockroach",
           "lat": -19.053,
           "lon": 44.367,
           "locationSource": {
@@ -17194,7 +17194,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "monarch-butterfly",
           "lat": 22.941,
           "lon": -101.055,
           "locationSource": {
@@ -17229,7 +17229,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "grey-whale",
           "lat": 25.507,
           "lon": -100.522,
           "locationSource": {
@@ -17246,7 +17246,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "vaquita",
           "lat": 22.452,
           "lon": -101.955,
           "locationSource": {
@@ -17281,7 +17281,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "coati",
           "lat": 25.155,
           "lon": -104.368,
           "locationSource": {
@@ -17609,7 +17609,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "west-african-lion",
           "lat": 17.304,
           "lon": -1.445,
           "locationSource": {
@@ -17626,7 +17626,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "addax",
           "lat": 19.003,
           "lon": -3.591,
           "locationSource": {
@@ -17643,7 +17643,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "dorcas-gazelle",
           "lat": 18,
           "lon": -3.437,
           "locationSource": {
@@ -17660,7 +17660,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": 20.636,
           "lon": -0.827,
           "locationSource": {
@@ -17695,7 +17695,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "patas-monkey",
           "lat": 19.073,
           "lon": 0.308,
           "locationSource": {
@@ -18235,7 +18235,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "indian-elephant",
           "lat": 20.665,
           "lon": 97.08,
           "locationSource": {
@@ -18252,7 +18252,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "irrawaddy-dolphin",
           "lat": 20.249,
           "lon": 95.055,
           "locationSource": {
@@ -18287,7 +18287,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "burmese-python",
           "lat": 19.355,
           "lon": 95.412,
           "locationSource": {
@@ -18304,7 +18304,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "gaur",
           "lat": 23.804,
           "lon": 96.13,
           "locationSource": {
@@ -18321,7 +18321,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "hoolock-gibbon",
           "lat": 20.154,
           "lon": 93.945,
           "locationSource": {
@@ -18356,7 +18356,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "sun-bear",
           "lat": 22.126,
           "lon": 93.45,
           "locationSource": {
@@ -18517,7 +18517,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "bactrian-camel",
           "lat": 46.814,
           "lon": 105.655,
           "locationSource": {
@@ -18534,7 +18534,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "przewalski-s-horse",
           "lat": 47.304,
           "lon": 104.354,
           "locationSource": {
@@ -18603,7 +18603,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "pallas-s-cat",
           "lat": 45.74,
           "lon": 102.304,
           "locationSource": {
@@ -18638,7 +18638,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "mongolian-gazelle",
           "lat": 46.804,
           "lon": 102.635,
           "locationSource": {
@@ -18807,7 +18807,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "dugong",
           "lat": -14.828,
           "lon": 39.091,
           "locationSource": {
@@ -18842,7 +18842,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "whale-shark",
           "lat": -12.691,
           "lon": 39.754,
           "locationSource": {
@@ -18877,7 +18877,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": -13.576,
           "lon": 39.334,
           "locationSource": {
@@ -18894,7 +18894,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "sable-antelope",
           "lat": -11.694,
           "lon": 37.896,
           "locationSource": {
@@ -18978,7 +18978,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "dromedary-camel",
           "lat": 18.739,
           "lon": -8.434,
           "locationSource": {
@@ -18995,7 +18995,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "monk-seal",
           "lat": 18.385,
           "lon": -10.685,
           "locationSource": {
@@ -19012,7 +19012,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "dorcas-gazelle",
           "lat": 20.484,
           "lon": -11.024,
           "locationSource": {
@@ -19047,7 +19047,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "sand-cat",
           "lat": 20.295,
           "lon": -7.463,
           "locationSource": {
@@ -19064,7 +19064,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "white-pelican",
           "lat": 18.088,
           "lon": -9.686,
           "locationSource": {
@@ -19308,7 +19308,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "cichlid",
           "lat": -11.938,
           "lon": 33.612,
           "locationSource": {
@@ -19360,7 +19360,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": -10.972,
           "lon": 33.615,
           "locationSource": {
@@ -19377,7 +19377,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "sable-antelope",
           "lat": -14.85,
           "lon": 35.596,
           "locationSource": {
@@ -19425,7 +19425,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "bornean-orangutan",
           "lat": 1.731,
           "lon": 113.978,
           "locationSource": {
@@ -19442,7 +19442,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "malayan-tapir",
           "lat": 2.105,
           "lon": 113.146,
           "locationSource": {
@@ -19459,7 +19459,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "malayan-tiger",
           "lat": 3.462,
           "lon": 114.617,
           "locationSource": {
@@ -19476,7 +19476,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "proboscis-monkey",
           "lat": 2.108,
           "lon": 114.53,
           "locationSource": {
@@ -19493,7 +19493,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "rhinoceros-hornbill",
           "lat": 2.354,
           "lon": 112.633,
           "locationSource": {
@@ -19510,7 +19510,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "sun-bear",
           "lat": 1.439,
           "lon": 113.299,
           "locationSource": {
@@ -19612,7 +19612,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "black-rhinoceros",
           "lat": -19.655,
           "lon": 19.281,
           "locationSource": {
@@ -19629,7 +19629,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "cape-fur-seal",
           "lat": -21.179,
           "lon": 18.576,
           "locationSource": {
@@ -19646,7 +19646,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "gemsbok",
           "lat": -21.985,
           "lon": 17.646,
           "locationSource": {
@@ -19681,7 +19681,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "springbok",
           "lat": -18.867,
           "lon": 18.645,
           "locationSource": {
@@ -19770,7 +19770,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 8,
-          "mediaId": null,
+          "mediaId": "welwitschia-beetle",
           "lat": -20.074,
           "lon": 14.78,
           "locationSource": {
@@ -19920,7 +19920,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "west-african-giraffe",
           "lat": 16.484,
           "lon": 8.337,
           "locationSource": {
@@ -19937,7 +19937,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "addax",
           "lat": 16.226,
           "lon": 10.369,
           "locationSource": {
@@ -19971,7 +19971,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "dama-gazelle",
           "lat": 16.901,
           "lon": 10.938,
           "locationSource": {
@@ -19988,7 +19988,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": 17.187,
           "lon": 7.203,
           "locationSource": {
@@ -20005,7 +20005,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "barbary-sheep",
           "lat": 18.872,
           "lon": 11.294,
           "locationSource": {
@@ -20173,7 +20173,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "african-forest-elephant",
           "lat": 8.326,
           "lon": 7.056,
           "locationSource": {
@@ -20208,7 +20208,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "nigeria-cameroon-chimpanzee",
           "lat": 9.691,
           "lon": 9.308,
           "locationSource": {
@@ -20277,7 +20277,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": 8.126,
           "lon": 6.265,
           "locationSource": {
@@ -20294,7 +20294,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "west-african-manatee",
           "lat": 10.772,
           "lon": 8.73,
           "locationSource": {
@@ -20610,11 +20610,12 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
-          "lat": 51.674,
-          "lon": 5.705,
+          "mediaId": "grey-seal",
+          "lat": 53.4,
+          "lon": 5.4,
           "locationSource": {
-            "source": "curated-country"
+            "source": "curated-country",
+            "note": "Wadden Sea sandbanks between Terschelling and the Frisian coast"
           }
         },
         {
@@ -20627,7 +20628,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "eurasian-spoonbill",
           "lat": 52.079,
           "lon": 6.696,
           "locationSource": {
@@ -20832,7 +20833,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "killer-whale",
           "lat": 60.25,
           "lon": 7.64,
           "locationSource": {
@@ -20866,7 +20867,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "muskox",
           "lat": 62.369,
           "lon": 7.293,
           "locationSource": {
@@ -20984,7 +20985,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "bengal-tiger",
           "lat": 28.484,
           "lon": 84.469,
           "locationSource": {
@@ -21001,7 +21002,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "himalayan-monal",
           "lat": 27.802,
           "lon": 83.552,
           "locationSource": {
@@ -21018,7 +21019,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "indian-rhinoceros",
           "lat": 28.185,
           "lon": 83.085,
           "locationSource": {
@@ -21053,7 +21054,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "yak",
           "lat": 27.964,
           "lon": 84.064,
           "locationSource": {
@@ -21211,7 +21212,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "kakapo",
           "lat": -43.501,
           "lon": 172.449,
           "locationSource": {
@@ -21228,7 +21229,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "kea",
           "lat": -36.719,
           "lon": 175.526,
           "locationSource": {
@@ -21280,7 +21281,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "hector-s-dolphin",
           "lat": -44.817,
           "lon": 168.236,
           "locationSource": {
@@ -21315,7 +21316,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "yellow-eyed-penguin",
           "lat": -37.995,
           "lon": 178.04,
           "locationSource": {
@@ -21332,7 +21333,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "new-zealand-fur-seal",
           "lat": -45.568,
           "lon": 170.644,
           "locationSource": {
@@ -21384,7 +21385,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "weta",
           "lat": -45.249,
           "lon": 169.348,
           "locationSource": {
@@ -21432,7 +21433,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "arabian-oryx",
           "lat": 22.587,
           "lon": 56.125,
           "locationSource": {
@@ -21449,7 +21450,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "arabian-leopard",
           "lat": 21.754,
           "lon": 56.093,
           "locationSource": {
@@ -21484,7 +21485,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "dromedary-camel",
           "lat": 21.933,
           "lon": 58.627,
           "locationSource": {
@@ -21501,7 +21502,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "green-sea-turtle",
           "lat": 20.973,
           "lon": 56.918,
           "locationSource": {
@@ -21518,7 +21519,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "arabian-tahr",
           "lat": 21.005,
           "lon": 57.845,
           "locationSource": {
@@ -21619,7 +21620,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "markhor",
           "lat": 30.822,
           "lon": 68.707,
           "locationSource": {
@@ -21654,7 +21655,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "indus-river-dolphin",
           "lat": 30.495,
           "lon": 67.451,
           "locationSource": {
@@ -21689,7 +21690,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "himalayan-brown-bear",
           "lat": 29.62,
           "lon": 66.853,
           "locationSource": {
@@ -21706,7 +21707,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "chinkara",
           "lat": 28.004,
           "lon": 67.749,
           "locationSource": {
@@ -21950,7 +21951,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "alpaca",
           "lat": -14.042,
           "lon": -73.988,
           "locationSource": {
@@ -21967,7 +21968,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "andean-condor",
           "lat": -12.652,
           "lon": -74.401,
           "locationSource": {
@@ -22002,7 +22003,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "cock-of-the-rock",
           "lat": -14.314,
           "lon": -72.199,
           "locationSource": {
@@ -22037,7 +22038,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "spectacled-bear",
           "lat": -14.461,
           "lon": -73.125,
           "locationSource": {
@@ -22054,7 +22055,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "giant-otter",
           "lat": -13.417,
           "lon": -71.426,
           "locationSource": {
@@ -22138,7 +22139,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "philippine-tarsier",
           "lat": 9.853,
           "lon": 124.296,
           "locationSource": {
@@ -22155,7 +22156,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "tamaraw",
           "lat": 11.079,
           "lon": 124.755,
           "locationSource": {
@@ -22190,7 +22191,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "whale-shark",
           "lat": 12.421,
           "lon": 125.27,
           "locationSource": {
@@ -22207,7 +22208,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "dugong",
           "lat": 14.167,
           "lon": 122.019,
           "locationSource": {
@@ -22260,7 +22261,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "palawan-peacock-pheasant",
           "lat": 10.779,
           "lon": 119.441,
           "locationSource": {
@@ -22393,7 +22394,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "bird-of-paradise",
           "lat": -6.592,
           "lon": 142.985,
           "locationSource": {
@@ -22446,7 +22447,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "tree-kangaroo",
           "lat": -6.975,
           "lon": 143.8,
           "locationSource": {
@@ -22481,7 +22482,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "victoria-crowned-pigeon",
           "lat": -6.421,
           "lon": 144.976,
           "locationSource": {
@@ -22564,7 +22565,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "european-bison",
           "lat": 52.59,
           "lon": 20.167,
           "locationSource": {
@@ -22599,7 +22600,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "grey-wolf",
           "lat": 52.71,
           "lon": 19.326,
           "locationSource": {
@@ -22669,7 +22670,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "european-beaver",
           "lat": 51.551,
           "lon": 18.56,
           "locationSource": {
@@ -22830,7 +22831,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "asiatic-black-bear",
           "lat": 40.042,
           "lon": 126.067,
           "locationSource": {
@@ -22847,7 +22848,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "red-crowned-crane",
           "lat": 40.542,
           "lon": 126.397,
           "locationSource": {
@@ -22864,7 +22865,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "siberian-tiger",
           "lat": 40.251,
           "lon": 127.161,
           "locationSource": {
@@ -22898,7 +22899,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "raccoon-dog",
           "lat": 39.902,
           "lon": 125.587,
           "locationSource": {
@@ -22915,7 +22916,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "water-deer",
           "lat": 40.348,
           "lon": 125.831,
           "locationSource": {
@@ -23458,7 +23459,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "dalmatian-pelican",
           "lat": 46.307,
           "lon": 24.994,
           "locationSource": {
@@ -23493,7 +23494,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "grey-wolf",
           "lat": 46.173,
           "lon": 25.505,
           "locationSource": {
@@ -23510,7 +23511,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "european-bison",
           "lat": 46.067,
           "lon": 24.3,
           "locationSource": {
@@ -23545,7 +23546,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "chamois",
           "lat": 45.702,
           "lon": 24.152,
           "locationSource": {
@@ -23714,7 +23715,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "mountain-gorilla",
           "lat": -2.078,
           "lon": 29.983,
           "locationSource": {
@@ -23731,7 +23732,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "eastern-chimpanzee",
           "lat": -1.75,
           "lon": 30.395,
           "locationSource": {
@@ -23748,7 +23749,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "golden-monkey",
           "lat": -2.032,
           "lon": 30.274,
           "locationSource": {
@@ -23765,7 +23766,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "grey-crowned-crane",
           "lat": -1.939,
           "lon": 29.78,
           "locationSource": {
@@ -23800,7 +23801,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "african-buffalo",
           "lat": -1.607,
           "lon": 29.956,
           "locationSource": {
@@ -23947,7 +23948,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "arabian-oryx",
           "lat": 24.533,
           "lon": 43.257,
           "locationSource": {
@@ -23964,7 +23965,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "dromedary-camel",
           "lat": 22.553,
           "lon": 43.808,
           "locationSource": {
@@ -23981,7 +23982,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "arabian-leopard",
           "lat": 23.282,
           "lon": 43.17,
           "locationSource": {
@@ -24015,7 +24016,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "arabian-wolf",
           "lat": 22.984,
           "lon": 46.062,
           "locationSource": {
@@ -24032,7 +24033,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "sand-cat",
           "lat": 22.424,
           "lon": 45.327,
           "locationSource": {
@@ -24049,7 +24050,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "hamadryas-baboon",
           "lat": 25.958,
           "lon": 45.435,
           "locationSource": {
@@ -24125,7 +24126,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "african-savanna-elephant",
           "lat": 15.816,
           "lon": 27.796,
           "locationSource": {
@@ -24176,7 +24177,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": 17.308,
           "lon": 30.452,
           "locationSource": {
@@ -24193,7 +24194,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "dorcas-gazelle",
           "lat": 17.69,
           "lon": 28.594,
           "locationSource": {
@@ -24210,7 +24211,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "nubian-ibex",
           "lat": 17.778,
           "lon": 29.674,
           "locationSource": {
@@ -24227,7 +24228,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "olive-baboon",
           "lat": 16.088,
           "lon": 30.801,
           "locationSource": {
@@ -24244,7 +24245,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "secretarybird",
           "lat": 17.274,
           "lon": 31.4,
           "locationSource": {
@@ -24387,7 +24388,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "african-buffalo",
           "lat": 6.578,
           "lon": 29.513,
           "locationSource": {
@@ -24421,7 +24422,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "shoebill",
           "lat": 7.498,
           "lon": 29.326,
           "locationSource": {
@@ -24438,7 +24439,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "white-eared-kob",
           "lat": 7.614,
           "lon": 31.418,
           "locationSource": {
@@ -24455,7 +24456,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": 8.569,
           "lon": 29.444,
           "locationSource": {
@@ -24472,7 +24473,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "nile-lechwe",
           "lat": 8.314,
           "lon": 30.492,
           "locationSource": {
@@ -24572,7 +24573,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "african-buffalo",
           "lat": 15.909,
           "lon": -14.506,
           "locationSource": {
@@ -24589,7 +24590,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": 15.308,
           "lon": -13.953,
           "locationSource": {
@@ -24606,7 +24607,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "west-african-manatee",
           "lat": 14.814,
           "lon": -15.229,
           "locationSource": {
@@ -24641,7 +24642,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "patas-monkey",
           "lat": 15.005,
           "lon": -14.234,
           "locationSource": {
@@ -24658,7 +24659,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "roan-antelope",
           "lat": 15.675,
           "lon": -15.414,
           "locationSource": {
@@ -25465,7 +25466,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "gerenuk",
           "lat": 4.603,
           "lon": 44.102,
           "locationSource": {
@@ -25482,7 +25483,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "somali-wild-ass",
           "lat": 4.655,
           "lon": 46.23,
           "locationSource": {
@@ -25499,7 +25500,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "hamadryas-baboon",
           "lat": 4.273,
           "lon": 43.049,
           "locationSource": {
@@ -25550,7 +25551,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "beira-antelope",
           "lat": 2.242,
           "lon": 44.492,
           "locationSource": {
@@ -25567,7 +25568,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "dibatag",
           "lat": 3.13,
           "lon": 43.756,
           "locationSource": {
@@ -26257,7 +26258,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "eurasian-eagle-owl",
           "lat": 65.286,
           "lon": 20.173,
           "locationSource": {
@@ -26341,7 +26342,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "white-rhinoceros",
           "lat": -26.564,
           "lon": 31.252,
           "locationSource": {
@@ -26376,7 +26377,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "blue-wildebeest",
           "lat": -26.685,
           "lon": 31.33,
           "locationSource": {
@@ -26410,7 +26411,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "impala",
           "lat": -26.35,
           "lon": 31.721,
           "locationSource": {
@@ -26427,7 +26428,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": -26.728,
           "lon": 31.454,
           "locationSource": {
@@ -26851,7 +26852,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "addax",
           "lat": 15.121,
           "lon": 17.091,
           "locationSource": {
@@ -26868,7 +26869,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "kordofan-giraffe",
           "lat": 13.749,
           "lon": 18.075,
           "locationSource": {
@@ -26885,7 +26886,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "scimitar-horned-oryx",
           "lat": 14.299,
           "lon": 17.365,
           "locationSource": {
@@ -26954,7 +26955,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": 17.236,
           "lon": 19.509,
           "locationSource": {
@@ -27096,7 +27097,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "indian-elephant",
           "lat": 14.066,
           "lon": 100.502,
           "locationSource": {
@@ -27113,7 +27114,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "indochinese-tiger",
           "lat": 14.493,
           "lon": 102.257,
           "locationSource": {
@@ -27130,7 +27131,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "whale-shark",
           "lat": 17.369,
           "lon": 99.826,
           "locationSource": {
@@ -27147,7 +27148,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "gaur",
           "lat": 16.767,
           "lon": 102.986,
           "locationSource": {
@@ -27182,7 +27183,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "king-cobra",
           "lat": 16.545,
           "lon": 103.991,
           "locationSource": {
@@ -27199,7 +27200,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "white-handed-gibbon",
           "lat": 14.152,
           "lon": 99.185,
           "locationSource": {
@@ -27727,7 +27728,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "barbary-sheep",
           "lat": 34.399,
           "lon": 9.648,
           "locationSource": {
@@ -27744,7 +27745,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "dorcas-gazelle",
           "lat": 34.573,
           "lon": 8.954,
           "locationSource": {
@@ -27778,7 +27779,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "golden-jackal",
           "lat": 33.428,
           "lon": 7.992,
           "locationSource": {
@@ -27907,7 +27908,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "anatolian-leopard",
           "lat": 39.811,
           "lon": 33.69,
           "locationSource": {
@@ -28259,7 +28260,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "masai-giraffe",
           "lat": -5.477,
           "lon": 36.894,
           "locationSource": {
@@ -28311,7 +28312,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "black-rhinoceros",
           "lat": -4.084,
           "lon": 35.37,
           "locationSource": {
@@ -28328,7 +28329,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "eastern-chimpanzee",
           "lat": -6.282,
           "lon": 32.95,
           "locationSource": {
@@ -28345,7 +28346,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "african-buffalo",
           "lat": -7.786,
           "lon": 35.985,
           "locationSource": {
@@ -28362,7 +28363,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "spotted-hyena",
           "lat": -7.866,
           "lon": 34.085,
           "locationSource": {
@@ -28446,7 +28447,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "mountain-gorilla",
           "lat": 1.375,
           "lon": 32.569,
           "locationSource": {
@@ -28463,7 +28464,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "eastern-chimpanzee",
           "lat": 1.337,
           "lon": 33.261,
           "locationSource": {
@@ -28480,7 +28481,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "rothschild-s-giraffe",
           "lat": 2.944,
           "lon": 32.518,
           "locationSource": {
@@ -28497,7 +28498,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "shoebill",
           "lat": 2.537,
           "lon": 33.849,
           "locationSource": {
@@ -28550,7 +28551,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "uganda-kob",
           "lat": 2.179,
           "lon": 31.906,
           "locationSource": {
@@ -28804,7 +28805,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "american-alligator",
           "lat": 41.016,
           "lon": -97.828,
           "locationSource": {
@@ -28873,7 +28874,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "pronghorn",
           "lat": 39.278,
           "lon": -99.391,
           "locationSource": {
@@ -28890,7 +28891,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "raccoon",
           "lat": 38.039,
           "lon": -97.531,
           "locationSource": {
@@ -28925,7 +28926,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "rattlesnake",
           "lat": 41.01,
           "lon": -95.227,
           "locationSource": {
@@ -28942,7 +28943,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "roadrunner",
           "lat": 39.673,
           "lon": -94.565,
           "locationSource": {
@@ -29070,7 +29071,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "goitered-gazelle",
           "lat": 41.307,
           "lon": 63.537,
           "locationSource": {
@@ -29087,7 +29088,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "corsac-fox",
           "lat": 41.335,
           "lon": 64.513,
           "locationSource": {
@@ -29104,7 +29105,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 6,
-          "mediaId": null,
+          "mediaId": "desert-monitor",
           "lat": 41.725,
           "lon": 65.407,
           "locationSource": {
@@ -29646,7 +29647,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "indochinese-tiger",
           "lat": 20.798,
           "lon": 106.657,
           "locationSource": {
@@ -29663,7 +29664,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "red-shanked-douc",
           "lat": 20.306,
           "lon": 105.936,
           "locationSource": {
@@ -29698,7 +29699,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "sun-bear",
           "lat": 22.436,
           "lon": 102.237,
           "locationSource": {
@@ -29715,7 +29716,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "water-buffalo",
           "lat": 18.016,
           "lon": 106.033,
           "locationSource": {
@@ -29732,7 +29733,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "sarus-crane",
           "lat": 16.268,
           "lon": 108.008,
           "locationSource": {
@@ -30027,7 +30028,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "arabian-leopard",
           "lat": 15.818,
           "lon": 45.173,
           "locationSource": {
@@ -30061,7 +30062,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "dromedary-camel",
           "lat": 14.766,
           "lon": 45.238,
           "locationSource": {
@@ -30078,7 +30079,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "hamadryas-baboon",
           "lat": 15.241,
           "lon": 45.015,
           "locationSource": {
@@ -30095,7 +30096,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "arabian-wolf",
           "lat": 16.466,
           "lon": 46.416,
           "locationSource": {
@@ -30130,7 +30131,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "egyptian-vulture",
           "lat": 15.757,
           "lon": 47.095,
           "locationSource": {
@@ -30147,7 +30148,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 6,
-          "mediaId": null,
+          "mediaId": "socotra-starling",
           "lat": 14.495,
           "lon": 45.915,
           "locationSource": {
@@ -30223,7 +30224,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 2,
-          "mediaId": null,
+          "mediaId": "white-rhinoceros",
           "lat": -29.229,
           "lon": 22.037,
           "locationSource": {
@@ -30258,7 +30259,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "cape-buffalo",
           "lat": -31.114,
           "lon": 23.052,
           "locationSource": {
@@ -30275,7 +30276,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "southern-right-whale",
           "lat": -30.653,
           "lon": 25.021,
           "locationSource": {
@@ -30292,7 +30293,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "springbok",
           "lat": -30.09,
           "lon": 21.989,
           "locationSource": {
@@ -30327,7 +30328,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "chacma-baboon",
           "lat": -27.465,
           "lon": 23.857,
           "locationSource": {
@@ -30411,7 +30412,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "african-wild-dog",
           "lat": -15.809,
           "lon": 26.854,
           "locationSource": {
@@ -30464,7 +30465,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "sable-antelope",
           "lat": -13.634,
           "lon": 27.973,
           "locationSource": {
@@ -30481,7 +30482,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "thornicroft-s-giraffe",
           "lat": -15.593,
           "lon": 25.562,
           "locationSource": {
@@ -30516,7 +30517,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 5,
-          "mediaId": null,
+          "mediaId": "straw-coloured-fruit-bat",
           "lat": -13.648,
           "lon": 24.808,
           "locationSource": {
@@ -30564,7 +30565,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "african-wild-dog",
           "lat": -19.637,
           "lon": 29.469,
           "locationSource": {
@@ -30599,7 +30600,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 3,
-          "mediaId": null,
+          "mediaId": "white-rhinoceros",
           "lat": -19.096,
           "lon": 29.055,
           "locationSource": {
@@ -30616,7 +30617,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "nile-crocodile",
           "lat": -19.292,
           "lon": 30.723,
           "locationSource": {
@@ -30633,7 +30634,7 @@
           "taxonRank": "species",
           "status": "wild",
           "importance": 4,
-          "mediaId": null,
+          "mediaId": "sable-antelope",
           "lat": -19.753,
           "lon": 29.979,
           "locationSource": {

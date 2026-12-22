@@ -2,6 +2,7 @@ import { nextTick } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App.vue'
+import YesNoAnswerTileSheet from './components/YesNoAnswerTileSheet.vue'
 
 const sessionBundle = {
   subject: { id: 'user-device', kind: 'device', product: 'tiko' },
@@ -122,6 +123,18 @@ function createFetchMock(options: {
 
     if (url.includes('/yes-no/content') && method === 'GET') {
       return jsonResponse({ success: true, data: options.defaults ?? {} })
+    }
+
+    if (url.endsWith('/yes-no/answer-sets') && method === 'POST') {
+      return jsonResponse({ success: true, data: { ...JSON.parse(String(init?.body)), answers: [] } })
+    }
+
+    if (url.includes('/yes-no/answer-sets/') && url.endsWith('/tiles') && method === 'POST') {
+      return jsonResponse({ success: true, data: JSON.parse(String(init?.body)) })
+    }
+
+    if (url.includes('/tiles/') && method === 'PUT') {
+      return jsonResponse({ success: true, data: { id: url.split('/tiles/')[1], ...JSON.parse(String(init?.body)) } })
     }
 
     if (url.endsWith('/apps/yes-no/settings') && method === 'PUT') {
@@ -437,11 +450,17 @@ describe('Yes No web app', () => {
     expect(JSON.stringify([...fetchMock.mock.calls])).not.toContain('parentCodeHash')
   })
 
-  it('renders configured media/open icons instead of emoji glyphs for visible app controls', () => {
+  it('renders configured media/open icons instead of emoji glyphs for visible app controls', async () => {
     const { wrapper } = mountApp()
 
     expect(wrapper.get('.tiko-app-header__app-icon img').attributes('src')).toContain('/download')
+    expect(wrapper.find('[data-icon="media/volume-iii"]').exists()).toBe(true)
+
+    // Reset only appears once the sentence differs from the default one.
+    expect(wrapper.find('[data-icon="wayfinding/cross"]').exists()).toBe(false)
+    await wrapper.get('#yes-no-sentence').setValue('Do you want a drink?')
     expect(wrapper.find('[data-icon="wayfinding/cross"]').exists()).toBe(true)
+
     expect(wrapper.text()).not.toContain('👍')
     expect(wrapper.text()).not.toContain('👎')
   })
@@ -493,5 +512,69 @@ describe('Yes No web app', () => {
       id: 'yes-no-answer-tiles',
       config: expect.objectContaining({ position: 'center' }),
     }))
+  })
+
+  it('turns the board into an editor from the header instead of burying it in settings', async () => {
+    const fetchMock = createFetchMock()
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { wrapper, popupService } = mountApp()
+    await flushPromises()
+
+    expect(wrapper.find('.tiko-edit-badge').exists()).toBe(false)
+
+    await wrapper.get('[data-test="tiko-header-action-edit"]').trigger('click')
+    expect(wrapper.findAll('.tiko-edit-badge')).toHaveLength(2)
+    expect(wrapper.find('[data-test="yes-no-add-answer"]').exists()).toBe(true)
+
+    // Tapping an answer while editing opens its editor instead of speaking it.
+    await wrapper.get('[data-test="tiko-answer-button"]').trigger('click')
+    await flushPromises()
+    expect(popupService.showPopup).toHaveBeenCalledWith(expect.objectContaining({ id: 'yes-no-answer-tile' }))
+    expect(fetchMock.mock.calls.map(call => String(call[0]))).not.toContain(expect.stringContaining('/atlas/speech'))
+
+    await wrapper.get('[data-test="tiko-header-action-done"]').trigger('click')
+    expect(wrapper.find('.tiko-edit-badge').exists()).toBe(false)
+    expect(wrapper.find('[data-test="yes-no-add-answer"]').exists()).toBe(false)
+  })
+
+  it('copies a built-in answer set into a user-owned one when a parent renames an answer', async () => {
+    const fetchMock = createFetchMock({
+      defaults: {
+        answerSets: [
+          {
+            id: 'yes-no-set-yes-no',
+            title: 'Yes / No',
+            color: 'green',
+            order: 0,
+            answers: [
+              { id: 'yes', label: 'Yes', speech: 'Yes', color: 'green' },
+              { id: 'no', label: 'No', speech: 'No', color: 'red' },
+            ],
+          },
+        ],
+        selectedSetId: 'yes-no-set-yes-no',
+      },
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { wrapper, popupService } = mountApp()
+    await flushPromises()
+
+    await wrapper.get('[data-test="tiko-header-action-edit"]').trigger('click')
+    await wrapper.findAll('.tiko-edit-badge')[0].trigger('click')
+
+    const call = popupService.showPopup.mock.calls[popupService.showPopup.mock.calls.length - 1]
+    const config = call[0] as { component: Parameters<typeof mount>[0] }
+    const sheet = mount(config.component, { global: { provide: { popupService } } })
+    sheet.findComponent(YesNoAnswerTileSheet).vm.$emit('submit', { label: 'Sure', speech: 'Sure thing', color: 'green' })
+    await flushPromises()
+    await nextTick()
+
+    const posted = fetchMock.mock.calls.filter(([input, init]) => String(input).endsWith('/yes-no/answer-sets') && (init as RequestInit | undefined)?.method === 'POST')
+    expect(posted).toHaveLength(1)
+    expect(String((posted[0][1] as RequestInit).body)).toContain('"id":"user_')
+    expect(wrapper.text()).toContain('Sure')
+    expect(wrapper.text()).toContain('No')
   })
 })

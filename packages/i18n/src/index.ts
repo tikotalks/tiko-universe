@@ -418,6 +418,7 @@ export const tikoI18nKeys = {
     create: 'common.create',
     delete: 'common.delete',
     deselect: 'common.deselect',
+    done: 'common.done',
     edit: 'common.edit',
     openIcons: 'common.openIcons',
     save: 'common.save',
@@ -510,6 +511,7 @@ const commonEnglish: TranslationMap = {
   [tikoI18nKeys.common.create]: 'Create',
   [tikoI18nKeys.common.delete]: 'Delete',
   [tikoI18nKeys.common.deselect]: 'Deselect',
+  [tikoI18nKeys.common.done]: 'Done',
   [tikoI18nKeys.common.edit]: 'Edit',
   [tikoI18nKeys.common.openIcons]: 'Open icons',
   [tikoI18nKeys.common.save]: 'Save',
@@ -591,6 +593,7 @@ const commonEnglish: TranslationMap = {
 
 const commonFrench: TranslationMap = {
   [tikoI18nKeys.common.deselect]: 'Désélectionner',
+  [tikoI18nKeys.common.done]: 'Terminé',
   [tikoI18nKeys.common.edit]: 'Modifier',
   [tikoI18nKeys.common.openIcons]: 'Ouvrir les icônes',
   [tikoI18nKeys.common.select]: 'Sélectionner',
@@ -609,6 +612,7 @@ const commonFrench: TranslationMap = {
 
 const commonDutch: TranslationMap = {
   [tikoI18nKeys.common.deselect]: 'Deselecteren',
+  [tikoI18nKeys.common.done]: 'Klaar',
   [tikoI18nKeys.common.edit]: 'Bewerken',
   [tikoI18nKeys.common.openIcons]: 'Iconen openen',
   [tikoI18nKeys.common.select]: 'Selecteren',
@@ -627,6 +631,7 @@ const commonDutch: TranslationMap = {
 
 const commonSpanish: TranslationMap = {
   [tikoI18nKeys.common.deselect]: 'Deseleccionar',
+  [tikoI18nKeys.common.done]: 'Listo',
   [tikoI18nKeys.common.edit]: 'Editar',
   [tikoI18nKeys.common.openIcons]: 'Abrir iconos',
   [tikoI18nKeys.common.select]: 'Seleccionar',
@@ -649,6 +654,7 @@ const commonMaltese: TranslationMap = {
   [tikoI18nKeys.common.create]: 'Oħloq',
   [tikoI18nKeys.common.delete]: 'Ħassar',
   [tikoI18nKeys.common.deselect]: 'Neħħi l-għażla',
+  [tikoI18nKeys.common.done]: 'Lest',
   [tikoI18nKeys.common.edit]: 'Editja',
   [tikoI18nKeys.common.openIcons]: 'Iftaħ l-ikoni',
   [tikoI18nKeys.common.save]: 'Issejvja',

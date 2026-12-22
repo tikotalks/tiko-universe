@@ -18,6 +18,7 @@ import type {
   UserWord,
   WordTile,
 } from '@tiko/talk-types'
+import { speakWithTikoBrowserVoice } from '@tiko/ui'
 import {
   buildSentence,
   loadLocalBoard,
@@ -359,13 +360,7 @@ export function useSentenceApi(options: SentenceApiOptions) {
     const local = buildSentence(options.language.value, tilesFor(currentWords), customIds())
 
     if (isOffline.value) {
-      const utterance = typeof SpeechSynthesisUtterance === 'undefined'
-        ? null
-        : new SpeechSynthesisUtterance(local)
-      if (utterance && typeof speechSynthesis !== 'undefined') {
-        utterance.lang = options.language.value
-        speechSynthesis.speak(utterance)
-      }
+      speakWithTikoBrowserVoice(local, options.language.value)
       lastCompletion.value = { sentence: local, audioUrl: '', audioCached: false }
       return lastCompletion.value
     }

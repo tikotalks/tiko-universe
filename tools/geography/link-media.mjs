@@ -76,8 +76,34 @@ async function library() {
 }
 
 /**
+ * What a picture of this kind of thing is filed under. Used as a *veto*, never
+ * as a booster: an exact title in none of these categories is the wrong
+ * subject wearing the right name.
+ *
+ * This is not hypothetical. "Red Square" matched a media item genuinely titled
+ * "Red Square" — categories `shapes/toys/games/objects` — and Moscow's most
+ * famous place was drawn on the globe as a red rounded square with a smiley
+ * face on it.
+ */
+const CATEGORIES = {
+  animal: ['animals', 'wildlife', 'nature', 'mammals', 'birds', 'reptiles', 'amphibians', 'fish', 'insects', 'ecosystems', 'habitats', 'marine life', 'sea life', 'pets'],
+  landmark: ['places', 'landmarks', 'architecture', 'buildings', 'structures', 'nature', 'history', 'cities', 'travel', 'tourism', 'geography', 'monuments'],
+}
+
+/** Whether this item is filed as the kind of thing we are looking for. */
+function inCategory(item, kind) {
+  const wanted = CATEGORIES[kind]
+  if (!wanted) return true
+  const has = (item.categories ?? []).map(normalise)
+  // An item with no categories at all is unjudgeable, not wrong.
+  if (has.length === 0) return true
+  return has.some((entry) => wanted.includes(entry))
+}
+
+/**
  * The library item that is this subject, or nothing. The title has to *be* the
- * name — or the alias says which title to take. There is deliberately no
+ * name — or the alias says which title to take — **and** the item has to be
+ * filed as the kind of thing we asked for. There is deliberately no
  * partial-credit tier: Globe shows a glyph perfectly well when it has no
  * picture, and a wrong picture on a child's card is worse than none. A tortoise
  * standing in for a sea turtle tells a child something false and they have no
@@ -86,11 +112,14 @@ async function library() {
 function bestMatch(index, subject) {
   const alias = ALIASES[subject.id]
   if (alias) {
+    // An alias is a human saying "that one" — it overrules the categories.
     const item = index.byTitle.get(normalise(alias))
     if (item) return { item, points: 100 }
   }
   const exact = index.byTitle.get(normalise(subject.name))
-  return exact ? { item: exact, points: 100 } : null
+  if (!exact) return null
+  if (!inCategory(exact, subject.kind)) return { item: exact, rejected: true }
+  return { item: exact, points: 100 }
 }
 
 function imageURL(item) {
@@ -158,14 +187,26 @@ if (!ONLY_ANIMALS) {
 
 const linked = []
 const unmatched = []
+/** Right name, wrong thing. Worth printing: it usually means a real gap. */
+const miscategorised = []
 for (const subject of wanted.values()) {
   const match = bestMatch(index, subject)
   if (!match) {
     unmatched.push(subject)
     continue
   }
+  if (match.rejected) {
+    miscategorised.push(
+      `${subject.name}: "${match.item.title}" is filed under ` +
+      `${(match.item.categories ?? []).join('/') || 'nothing'} — not a ${subject.kind}`
+    )
+    unmatched.push(subject)
+    continue
+  }
   linked.push({ ...subject, match })
 }
+
+for (const note of miscategorised) process.stdout.write(`  ~ refused ${note}\n`)
 
 if (!WRITE) {
   const byKind = (kind) => linked.filter((item) => item.kind === kind).length

@@ -219,13 +219,36 @@ final class TikoKitTests: XCTestCase {
         XCTAssertNotEqual(TikoSpeech.languageCode(for: "sw"), "en-US")
     }
 
-    /// Apple has never shipped a Maltese or Armenian voice, so the synthesizer
-    /// must report that it cannot speak them rather than reading the text in
-    /// whatever voice it defaults to.
-    func testMalteseAndArmenianHaveNoSystemVoice() {
-        XCTAssertFalse(TikoSpeech.hasSystemVoice(for: "mt"))
+    /// Apple has never shipped an Armenian voice and names no substitute for
+    /// it, so the synthesizer must report that it cannot speak it rather than
+    /// reading the text in whatever voice it defaults to.
+    func testArmenianHasNoSystemVoice() {
         XCTAssertFalse(TikoSpeech.hasSystemVoice(for: "hy"))
         XCTAssertTrue(TikoSpeech.hasSystemVoice(for: "en"))
+    }
+
+    /// Apple ships no Maltese voice either, but Maltese is Semitic in Latin
+    /// script, so it borrows the Arabic voice rather than being read by the
+    /// English one the synthesizer would otherwise default to.
+    func testMalteseBorrowsTheArabicSystemVoice() {
+        let voice = TikoSpeech.systemVoice(for: "mt")
+        XCTAssertNotNil(voice)
+        XCTAssertTrue(voice?.language.lowercased().hasPrefix("ar") == true, "mt got \(voice?.language ?? "no voice")")
+        XCTAssertEqual(TikoSpeechLanguage.mt.voiceFallback, .ar)
+    }
+
+    /// Borrowing is one-way and only where a language asked for it: Arabic
+    /// itself, and every language Apple does ship, keep their own voice.
+    func testOnlyMalteseBorrowsAnotherLanguagesVoice() {
+        for language in TikoSpeechLanguage.allCases where language != .mt {
+            XCTAssertNil(language.voiceFallback, "\(language.rawValue) may not borrow a voice")
+        }
+    }
+
+    /// The borrowed voice is an `AVSpeechSynthesizer` detail only. Atlas has a
+    /// real Maltese voice and must keep being asked in Maltese.
+    func testMalteseStillRequestsAtlasInMaltese() {
+        XCTAssertEqual(TikoSpeech.languageCode(for: "mt"), "mt-MT")
     }
 
     /// Arabic is published as `ar-001` on iOS 26 and was `ar-SA` before, so

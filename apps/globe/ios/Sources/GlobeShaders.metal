@@ -42,6 +42,13 @@ struct OceanVertex {
     packed_float3 position;
 };
 
+/// A lake fill. Same shape as an ocean vertex plus the country it lies in, so a
+/// lifted country carries its own water up with its land.
+struct LakeVertex {
+    packed_float3 position;
+    float country;
+};
+
 struct LandVertex {
     packed_float3 position;
     float country;
@@ -133,6 +140,22 @@ vertex OceanInOut ocean_vertex(uint vertexID [[vertex_id]],
                                const device OceanVertex *vertices [[buffer(0)]],
                                constant Uniforms &uniforms [[buffer(1)]]) {
     float3 position = float3(vertices[vertexID].position) * uniforms.surfaceScale;
+    OceanInOut out;
+    out.position = uniforms.viewProjection * float4(position, 1.0);
+    out.normal = normalize(position);
+    return out;
+}
+
+/// A lake, drawn by the ocean's fragment shader but lifted with the country it
+/// belongs to. The Netherlands rising and leaving its water flat on the sea is
+/// not the shape anybody recognises.
+vertex OceanInOut lake_vertex(uint vertexID [[vertex_id]],
+                              const device LakeVertex *vertices [[buffer(0)]],
+                              constant Uniforms &uniforms [[buffer(1)]]) {
+    float3 position = float3(vertices[vertexID].position) * uniforms.surfaceScale;
+    bool selected = uniforms.selectedCountry >= 0
+        && int(vertices[vertexID].country + 0.5) == uniforms.selectedCountry;
+    position = lifted(position, selected, uniforms);
     OceanInOut out;
     out.position = uniforms.viewProjection * float4(position, 1.0);
     out.normal = normalize(position);

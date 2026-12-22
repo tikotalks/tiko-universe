@@ -84,9 +84,9 @@ export function useYesNoStore(options: UseYesNoStoreOptions) {
       : [...answerSets.value, normalized]
   }
 
-  async function createSet(input: AnswerSetInput) {
+  async function createSet(input: AnswerSetInput): Promise<string | null> {
     const title = input.title.trim()
-    if (!title) return
+    if (!title) return null
     const id = createUserID()
     const optimistic: AnswerSet = {
       id,
@@ -102,9 +102,12 @@ export function useYesNoStore(options: UseYesNoStoreOptions) {
     try {
       const saved = await api.createAnswerSet({ ...input, id, order: optimistic.order, title })
       if (saved) replaceSet(saved)
+    } catch {
+      // keep the optimistic local set when content-api is unavailable
     } finally {
       persist()
     }
+    return id
   }
 
   async function updateSet(id: string, input: AnswerSetInput) {
@@ -118,6 +121,8 @@ export function useYesNoStore(options: UseYesNoStoreOptions) {
     try {
       const saved = await api.updateAnswerSet(id, { ...input, title: input.title.trim() || current.title })
       if (saved) replaceSet(saved)
+    } catch {
+      // keep the optimistic local set when content-api is unavailable
     } finally {
       persist()
     }
@@ -128,6 +133,8 @@ export function useYesNoStore(options: UseYesNoStoreOptions) {
     if (selectedSetId.value === id) selectedSetId.value = answerSets.value[0]?.id ?? null
     try {
       await api.deleteAnswerSet(id)
+    } catch {
+      // keep the local removal when content-api is unavailable
     } finally {
       persist()
     }
@@ -161,6 +168,8 @@ export function useYesNoStore(options: UseYesNoStoreOptions) {
         set.answers = set.answers.map(tile => tile.id === optimistic.id ? { ...saved, order: optimistic.order } : tile)
         answerSets.value = [...answerSets.value]
       }
+    } catch {
+      // keep the optimistic local tile when content-api is unavailable
     } finally {
       persist()
     }
@@ -183,6 +192,8 @@ export function useYesNoStore(options: UseYesNoStoreOptions) {
         set.answers = set.answers.map(tile => tile.id === tileId ? saved : tile)
         answerSets.value = [...answerSets.value]
       }
+    } catch {
+      // keep the optimistic local tile when content-api is unavailable
     } finally {
       persist()
     }
@@ -195,6 +206,8 @@ export function useYesNoStore(options: UseYesNoStoreOptions) {
     answerSets.value = [...answerSets.value]
     try {
       await api.deleteAnswerTile(setId, tileId)
+    } catch {
+      // keep the local removal when content-api is unavailable
     } finally {
       persist()
     }

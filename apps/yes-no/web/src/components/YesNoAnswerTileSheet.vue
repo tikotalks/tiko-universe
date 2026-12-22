@@ -10,6 +10,7 @@ const props = defineProps<{
   mode: 'add' | 'edit'
   set: AnswerSet
   tile?: AnswerTile
+  deletable?: boolean
   labels: {
     newTile: string
     editTile: string
@@ -29,11 +30,13 @@ const props = defineProps<{
     cancel: string
     addTile: string
     save: string
+    delete: string
   }
 }>()
 
 const emit = defineEmits<{
   submit: [value: AnswerTileInput]
+  remove: []
   cancel: []
 }>()
 
@@ -67,6 +70,7 @@ function submit() {
       <TikoColorPicker v-model="color" value-mode="name" :label="labels.color" />
       <YesNoImageChooser v-model="imageRef" :query="label" :labels="labels" />
       <template #footer>
+        <Button v-if="deletable" type="button" variant="danger" @click="emit('remove')">{{ labels.delete }}</Button>
         <Button type="button" variant="ghost" @click="emit('cancel')">{{ labels.cancel }}</Button>
         <Button type="submit" variant="primary" :disabled="!label.trim()">
           {{ mode === 'add' ? labels.addTile : labels.save }}

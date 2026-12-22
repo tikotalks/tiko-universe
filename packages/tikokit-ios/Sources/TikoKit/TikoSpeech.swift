@@ -36,35 +36,57 @@ public enum TikoSpeech {
     /// The best `AVSpeechSynthesizer` voice this device has for a language, or
     /// `nil` when it has none.
     ///
-    /// `nil` is a real answer, not an edge case: Apple has never shipped a
-    /// Maltese or Armenian voice, so on-device synthesis cannot speak either
-    /// language. Callers must surface that rather than let the synthesizer
-    /// read the text in whatever voice it defaults to.
+    /// `nil` is a real answer, not an edge case: Apple has never shipped an
+    /// Armenian voice, so on-device synthesis cannot speak it. Callers must
+    /// surface that rather than let the synthesizer read the text in whatever
+    /// voice it defaults to.
+    ///
+    /// A language may name one other language whose voice it borrows once the
+    /// device turns out to have none of its own — Maltese borrows Arabic. That
+    /// is the only way this crosses a language boundary; it never falls through
+    /// to the synthesizer's default.
     public static func systemVoice(for appLanguageCode: String) -> AVSpeechSynthesisVoice? {
         let installed = AVSpeechSynthesisVoice.speechVoices()
-        for candidate in voiceCandidates(for: appLanguageCode) {
-            if let match = installed.first(where: { $0.language.caseInsensitiveCompare(candidate) == .orderedSame }) {
+        for group in voiceCandidateGroups(for: appLanguageCode) {
+            for locale in group.locales {
+                if let match = installed.first(where: { $0.language.caseInsensitiveCompare(locale) == .orderedSame }) {
+                    return match
+                }
+            }
+            // Another region of the same language still speaks it (a Belgian
+            // Dutch voice still speaks Dutch).
+            if let base = group.base,
+               let match = installed.first(where: { $0.language.lowercased().hasPrefix("\(base)-") }) {
                 return match
             }
         }
-        // Last resort: another region of the same language (a Belgian Dutch
-        // voice still speaks Dutch). Never crosses into another language.
-        guard let base = TikoSpeechLanguage.baseCode(of: appLanguageCode) else { return nil }
-        return installed.first { $0.language.lowercased().hasPrefix("\(base)-") }
+        return nil
     }
 
-    /// Whether this device can speak the language on its own, with no network.
+    /// Whether this device can speak the language on its own, with no network
+    /// — including through a borrowed voice, as Maltese does with Arabic.
     public static func hasSystemVoice(for appLanguageCode: String) -> Bool {
         systemVoice(for: appLanguageCode) != nil
     }
 
-    private static func voiceCandidates(for appLanguageCode: String) -> [String] {
+    /// The languages to look a voice up in, best first: everything the
+    /// requested language is published as, then — only if the device has none
+    /// of those — everything its `voiceFallback` is published as.
+    static func voiceCandidateGroups(for appLanguageCode: String) -> [(base: String?, locales: [String])] {
         let requested = languageCode(for: appLanguageCode)
-        guard let language = TikoSpeechLanguage.resolve(appLanguageCode) else { return [requested] }
+        let base = TikoSpeechLanguage.baseCode(of: appLanguageCode)
+        guard let language = TikoSpeechLanguage.resolve(appLanguageCode) else {
+            return [(base, [requested])]
+        }
         // A caller that asked for a specific region gets it tried first.
-        return language.localeCandidates.contains(requested)
+        let locales = language.localeCandidates.contains(requested)
             ? language.localeCandidates
             : [requested] + language.localeCandidates
+        var groups: [(base: String?, locales: [String])] = [(base, locales)]
+        if let fallback = language.voiceFallback {
+            groups.append((fallback.rawValue, fallback.localeCandidates))
+        }
+        return groups
     }
 }
 

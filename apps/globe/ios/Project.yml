@@ -35,7 +35,28 @@ targets:
     dependencies:
       - package: TikoKit
         product: TikoKit
+      # The diorama engine behind Country Worlds, shipped inside TikoCore so
+      # the scene maths is the same here as it will be on Android.
+      - framework: ../../../packages/tikokotlinkit/build/XCFrameworks/release/TikoCore.xcframework
+        embed: true
+        codeSign: true
     preBuildScripts:
+      - name: Build TikoCore if missing
+        basedOnDependencyAnalysis: false
+        script: |
+          set -euo pipefail
+          REPO_ROOT="${SRCROOT}/../../.."
+          FRAMEWORK="${REPO_ROOT}/packages/tikokotlinkit/build/XCFrameworks/release/TikoCore.xcframework"
+          if [ -d "$FRAMEWORK" ]; then exit 0; fi
+          echo "TikoCore.xcframework not found; building it."
+          if [ -z "${JAVA_HOME:-}" ]; then
+            for candidate in /opt/homebrew/opt/openjdk@21 /opt/homebrew/opt/openjdk; do
+              if [ -d "$candidate/libexec/openjdk.jdk/Contents/Home" ]; then
+                export JAVA_HOME="$candidate/libexec/openjdk.jdk/Contents/Home"; break
+              fi
+            done
+          fi
+          cd "$REPO_ROOT" && ./gradlew assembleTikoCoreXCFramework
       - name: Generate Tiko app config
         basedOnDependencyAnalysis: false
         script: |

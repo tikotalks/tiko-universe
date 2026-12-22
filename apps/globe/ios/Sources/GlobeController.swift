@@ -203,6 +203,9 @@ final class GlobeController: ObservableObject {
     private static let chooseInterval: Double = 0.12
     private var chosenLabels: [GlobeCountry] = []
     private var chosenMarkers: [GlobeOccurrence] = []
+    /// How wide the view was last frame, so the marker pass can tell coming
+    /// closer from pulling back.
+    private var lastVisibleRadius: Double = .greatestFiniteMagnitude
     /// How far in or out each marker is, keyed by id. A marker leaving the set
     /// keeps its entry until it has shrunk away.
     private var markerPresence: [String: Double] = [:]
@@ -376,8 +379,15 @@ final class GlobeController: ObservableObject {
             .map(\.entity)
     }
 
-    func bestOccurrence(of entityID: String) -> GlobeOccurrence? {
+    /// - Parameter countryID: prefer the occurrence in this country. Tapping a
+    ///   goat on Malta's card has to go to Malta's goat: without this it went to
+    ///   whichever one happened to be facing the camera, and the card that
+    ///   opened named a country the child had not touched.
+    func bestOccurrence(of entityID: String, in countryID: String? = nil) -> GlobeOccurrence? {
         let candidates = (rankedByMode[mode] ?? []).filter { $0.entityID == entityID }
+        if let countryID, let here = candidates.first(where: { $0.countryID == countryID }) {
+            return here
+        }
         let cameraDirection = camera.globeSpaceCameraDirection
         let visible = candidates.first { occurrence in
             simd_dot(GlobeMath.unitVector(occurrence.point), cameraDirection) > Float(camera.insetHorizonCosine)
@@ -401,8 +411,8 @@ final class GlobeController: ObservableObject {
     }
 
     /// Picks the right occurrence of an entity for where the child is looking.
-    func select(entityID: String, speak: Bool = true, focus: Bool = false) {
-        guard let occurrence = bestOccurrence(of: entityID) else { return }
+    func select(entityID: String, speak: Bool = true, focus: Bool = false, in countryID: String? = nil) {
+        guard let occurrence = bestOccurrence(of: entityID, in: countryID) else { return }
         select(occurrence: occurrence, speak: speak, focus: focus)
     }
 
@@ -417,6 +427,22 @@ final class GlobeController: ObservableObject {
         selectedIndex = index
         selection = .country(country)
         if speak { speakSelection() }
+    }
+
+    /// Put the globe where a capture run asked for it: the right mode, the right
+    /// face of the Earth, the right distance, and a card open if the scene wants
+    /// one. Nothing here runs outside `--screenshot-mode`.
+    func applyScreenshotScene() {
+        guard let scene = GlobeScreenshotScene.requested else { return }
+        mode = scene.mode
+        let place = scene.camera
+        camera.pitch = place.lat
+        camera.yaw = -place.lon
+        camera.distance = min(place.distance, camera.maxDistance)
+        refreshCameraFlags()
+        if let id = scene.selectedCountry, let country = countries.first(where: { $0.id == id }) {
+            select(country: country)
+        }
     }
 
     func select(country: GlobeCountry, focus: Bool = false) {
@@ -797,6 +823,10 @@ final class GlobeController: ObservableObject {
         let visible = camera.visibleRadiusDegrees
         // Capitals behave like country names: all of them, all the time.
         let limit = mode == .capitals ? Int.max : (visible > 40 ? 70 : 140)
+        // What is on screen right now. Coming closer may only ever add — an
+        // animal a child has already found must not be taken away because a
+        // beetle became eligible and won its place in the collision test.
+        let showing = Set(chosenMarkers.map(\.id))
         // Zooming in is how a child finds more: the whole Earth carries the
         // lions and the elephants, a country carries its beetles. Importance is
         // authored per subject, 1 from space to 10 at the closest zoom.
@@ -809,6 +839,10 @@ final class GlobeController: ObservableObject {
         default: deepestImportance = 10
         }
         let showsCloseUps = visible < 6
+        // Whether the camera is on its way out. Only then does importance take
+        // anything off the globe.
+        let pullingBack = visible > lastVisibleRadius + 0.01
+        lastVisibleRadius = visible
 
         var placed: [CGRect] = []
         var next: [GlobeOccurrence] = []
@@ -816,12 +850,21 @@ final class GlobeController: ObservableObject {
         // animal three times reads as three animals. Zoomed into a country its
         // own copy is the one that wins, which is why close-ups sort first.
         var alreadyShowing = Set<String>()
-        let ordered = showsCloseUps
-            ? candidates.sorted { ($0.isWithinCountry ? 0 : 1, $0.importance) < ($1.isWithinCountry ? 0 : 1, $1.importance) }
-            : candidates
+        // Incumbents first, then a country's own over the world's, then by
+        // importance. The first key is what makes zooming in monotonic: whoever
+        // holds a place keeps it, and newcomers fill what is left.
+        let ordered = candidates.sorted {
+            let left = (showing.contains($0.id) ? 0 : 1, $0.isWithinCountry ? 0 : 1, $0.importance)
+            let right = (showing.contains($1.id) ? 0 : 1, $1.isWithinCountry ? 0 : 1, $1.importance)
+            return left < right
+        }
         for marker in ordered {
             guard next.count < limit else { break }
-            guard marker.importance <= deepestImportance else { continue }
+            // Importance only ever hides on the way *out*. Something already on
+            // screen stays until the child pulls back far enough to lose it,
+            // and pulling back is what re-tests it.
+            guard marker.importance <= deepestImportance || (showing.contains(marker.id) && !pullingBack)
+            else { continue }
             guard !marker.isWithinCountry || showsCloseUps else { continue }
             guard !alreadyShowing.contains(marker.entityID) else { continue }
             let normal = GlobeMath.unitVector(marker.point)

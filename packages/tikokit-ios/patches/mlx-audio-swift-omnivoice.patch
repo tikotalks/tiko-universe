@@ -1,0 +1,243 @@
+diff --git a/Sources/MLXAudioTTS/Models/OmniVoice/OmniVoice.swift b/Sources/MLXAudioTTS/Models/OmniVoice/OmniVoice.swift
+index 2273288..a519f2a 100644
+--- a/Sources/MLXAudioTTS/Models/OmniVoice/OmniVoice.swift
++++ b/Sources/MLXAudioTTS/Models/OmniVoice/OmniVoice.swift
+@@ -313,7 +313,8 @@ public final class OmniVoiceModel: Module, SpeechGenerationModel, @unchecked Sen
+             refText: refText,
+             numRefAudioTokens: numRefTokCount,
+             speed: ovParameters.speed,
+-            duration: ovParameters.duration
++            duration: ovParameters.duration,
++            boostShortText: ovParameters.boostShortText
+         )
+ 
+         // 3. Prepare inference inputs
+@@ -582,7 +583,8 @@ public final class OmniVoiceModel: Module, SpeechGenerationModel, @unchecked Sen
+         refText: String?,
+         numRefAudioTokens: Int,
+         speed: Float,
+-        duration: Float?
++        duration: Float?,
++        boostShortText: Bool = true
+     ) -> Int {
+         let tokensPerSecond = Float(config.sampleRate) / 960.0
+         if let duration {
+@@ -597,7 +599,8 @@ public final class OmniVoiceModel: Module, SpeechGenerationModel, @unchecked Sen
+         let rawTokens = estimateRuleDurationTokens(
+             targetText: text,
+             refText: "Nice to meet you.",
+-            refDuration: 25.0
++            refDuration: 25.0,
++            boostShortText: boostShortText
+         )
+         let baseEstimate = max(10, Int(rawTokens * 1.15))
+         let adjusted = speed > 0 && speed != 1.0 ? Int(Float(baseEstimate) / speed) : baseEstimate
+@@ -609,7 +612,8 @@ public final class OmniVoiceModel: Module, SpeechGenerationModel, @unchecked Sen
+         refText: String,
+         refDuration: Float,
+         lowThreshold: Float = 50.0,
+-        boostStrength: Float = 3.0
++        boostStrength: Float = 3.0,
++        boostShortText: Bool = true
+     ) -> Float {
+         guard refDuration > 0, !refText.isEmpty else { return 0 }
+         let refWeight = phoneticWeight(refText)
+@@ -617,7 +621,7 @@ public final class OmniVoiceModel: Module, SpeechGenerationModel, @unchecked Sen
+ 
+         let speedFactor = refWeight / refDuration
+         let estimated = phoneticWeight(targetText) / speedFactor
+-        if estimated < lowThreshold {
++        if estimated < lowThreshold, boostShortText {
+             let alpha = 1.0 / boostStrength
+             return lowThreshold * pow(estimated / lowThreshold, alpha)
+         }
+@@ -925,6 +929,82 @@ public final class OmniVoiceModel: Module, SpeechGenerationModel, @unchecked Sen
+         return model
+     }
+ 
++    /// Loads OmniVoice from a directory already on disk — a downloaded voice
++    /// pack rather than a Hugging Face repo. Mirrors `fromPretrained` but
++    /// resolves every file locally and never touches the network.
++    public static func fromModelDirectory(_ modelDir: URL) async throws -> OmniVoiceModel {
++        let configURL = modelDir.appendingPathComponent("config.json")
++        let weightsURL = modelDir.appendingPathComponent("model.safetensors")
++        for url in [configURL, weightsURL] {
++            guard FileManager.default.fileExists(atPath: url.path) else {
++                throw AudioGenerationError.invalidInput("Missing \(url.lastPathComponent) in \(modelDir.path)")
++            }
++        }
++
++        let configData = try Data(contentsOf: configURL)
++        let rawWeights = try MLX.loadArrays(url: weightsURL)
++
++        var configDict = try JSONSerialization.jsonObject(with: configData) as! [String: Any]
++        let inferredNumCodebooks = Self.inferNumCodebooks(from: rawWeights)
++            ?? (configDict["num_audio_codebook"] as? Int ?? 9)
++        if let currentNum = configDict["num_audio_codebook"] as? Int, currentNum != inferredNumCodebooks {
++            configDict["num_audio_codebook"] = inferredNumCodebooks
++            if let weights = configDict["audio_codebook_weights"] as? [Int], weights.count != inferredNumCodebooks {
++                var newWeights = weights
++                while newWeights.count < inferredNumCodebooks {
++                    newWeights.append(newWeights.last ?? 2)
++                }
++                if newWeights.count > inferredNumCodebooks {
++                    newWeights = Array(newWeights.prefix(inferredNumCodebooks))
++                }
++                configDict["audio_codebook_weights"] = newWeights
++            }
++        }
++        let modifiedConfigData = try JSONSerialization.data(withJSONObject: configDict)
++        let config = try JSONDecoder().decode(OmniVoiceConfig.self, from: modifiedConfigData)
++
++        let model = try OmniVoiceModel(config: config)
++        let sanitizedWeights = model.sanitize(weights: rawWeights)
++
++        // A quantized checkpoint stores packed weights plus companion .scales
++        // and .biases tensors. The matching Linear layers have to become
++        // QuantizedLinear before those will load — without this the update
++        // below throws `unhandledKeys(["biases", "scales"])`.
++        let isQuantized = config.quantization != nil || config.perLayerQuantization != nil
++        if isQuantized {
++            quantize(model: model) { path, _ in
++                guard sanitizedWeights["\(path).scales"] != nil else { return nil }
++                if let perLayer = config.perLayerQuantization,
++                   let layerQuant = perLayer.quantization(layer: path) {
++                    return layerQuant.asTuple
++                }
++                return config.quantization?.asTuple
++            }
++        }
++
++        let moduleParams = Dictionary(uniqueKeysWithValues: model.parameters().flattened())
++        let missing = Set(moduleParams.keys).subtracting(Set(sanitizedWeights.keys)).sorted()
++        if !missing.isEmpty {
++            print("[OmniVoiceModel] WARNING: \(missing.count) parameters missing from checkpoint: \(missing.prefix(10))")
++        }
++
++        // Dense checkpoints run as float32 — the diffusion loop is sensitive to
++        // logit precision. Quantized ones keep their packed dtypes; casting
++        // would destroy them.
++        let weightsToLoad = isQuantized
++            ? sanitizedWeights
++            : sanitizedWeights.mapValues { $0.asType(.float32) }
++        try model.update(parameters: ModuleParameters.unflattened(weightsToLoad), verify: .noUnusedKeys)
++        eval(model)
++
++        model.tokenizer = try await AutoTokenizer.from(modelFolder: modelDir)
++        model.audioTokenizer = try await OmniVoiceAudioTokenizer.fromModelDirectory(
++            modelDir.appendingPathComponent("audio_tokenizer")
++        )
++
++        return model
++    }
++
+     // MARK: - Weight Inspection
+ 
+     private static func inferNumCodebooks(from weights: [String: MLXArray]) -> Int? {
+@@ -1749,6 +1829,52 @@ public final class OmniVoiceAudioTokenizer: Module {
+         return tokenizer
+     }
+ 
++    /// Same as `fromPretrained` but reads an `audio_tokenizer` directory that
++    /// is already on disk. Honours a stripped checkpoint: when the
++    /// `semantic_model.*` weights are absent the encode (voice cloning) path is
++    /// not built.
++    public static func fromModelDirectory(_ tokenizerDir: URL) async throws -> OmniVoiceAudioTokenizer {
++        let configURL = tokenizerDir.appendingPathComponent("config.json")
++        let weightsURL = tokenizerDir.appendingPathComponent("model.safetensors")
++        for url in [configURL, weightsURL] {
++            guard FileManager.default.fileExists(atPath: url.path) else {
++                throw AudioGenerationError.invalidInput("Missing \(url.lastPathComponent) in \(tokenizerDir.path)")
++            }
++        }
++
++        let configData = try Data(contentsOf: configURL)
++        let rawWeights = try MLX.loadArrays(url: weightsURL)
++        let inferredNCodebooks = Self.inferNCodebooks(from: rawWeights) ?? 9
++
++        var configDict = try JSONSerialization.jsonObject(with: configData) as! [String: Any]
++        if let acoustic = configDict["acoustic_model_config"] as? [String: Any] {
++            for key in ["codebook_size", "codebook_dim", "n_codebooks", "hop_length", "sampling_rate",
++                        "downsampling_ratios", "upsampling_ratios", "encoder_hidden_size",
++                        "decoder_hidden_size", "kernel_size"] {
++                if configDict[key] == nil, let val = acoustic[key] { configDict[key] = val }
++            }
++        }
++        if let semantic = configDict["semantic_model_config"] as? [String: Any] {
++            for key in ["hidden_size", "num_hidden_layers", "num_attention_heads",
++                        "intermediate_size", "conv_dim", "conv_kernel", "conv_stride"] {
++                if configDict[key] == nil, let val = semantic[key] { configDict[key] = val }
++            }
++        }
++        configDict["n_codebooks"] = inferredNCodebooks
++        let patchedConfigData = try JSONSerialization.data(withJSONObject: configDict)
++        let config = try JSONDecoder().decode(OmniVoiceAudioTokenizerConfig.self, from: patchedConfigData)
++
++        let includeSemantic = rawWeights.keys.contains { $0.hasPrefix("semantic_model.") }
++        let tokenizer = OmniVoiceAudioTokenizer(config: config, includeSemantic: includeSemantic)
++        let weights = tokenizer.sanitize(weights: rawWeights)
++
++        let float32Weights = weights.mapValues { $0.asType(.float32) }
++        try tokenizer.update(parameters: ModuleParameters.unflattened(float32Weights), verify: .noUnusedKeys)
++        eval(tokenizer)
++
++        return tokenizer
++    }
++
+     private static func inferNCodebooks(from weights: [String: MLXArray]) -> Int? {
+         var maxIdx = -1
+         for key in weights.keys {
+diff --git a/Sources/MLXAudioTTS/Models/OmniVoice/OmniVoiceGenerateParameters.swift b/Sources/MLXAudioTTS/Models/OmniVoice/OmniVoiceGenerateParameters.swift
+index 6cd5e66..a37fca1 100644
+--- a/Sources/MLXAudioTTS/Models/OmniVoice/OmniVoiceGenerateParameters.swift
++++ b/Sources/MLXAudioTTS/Models/OmniVoice/OmniVoiceGenerateParameters.swift
+@@ -67,6 +67,17 @@ public struct OmniVoiceGenerateParameters: Sendable {
+     /// When nil, generation continues from MLX's current random state.
+     public var seed: UInt64?
+ 
++    /// Whether to inflate the duration estimate for short text (default: true,
++    /// matching the reference implementation).
++    ///
++    /// The estimator boosts anything under its 50-token threshold along a
++    /// cube-root curve, which exists to stop brief text being under-estimated.
++    /// For a single word it massively over-corrects: a one-syllable word
++    /// estimated at 7 tokens is boosted to 26, so the model is asked to fill
++    /// roughly four times the audio it has and fills the remainder with noise.
++    /// Set false when synthesising isolated words.
++    public var boostShortText: Bool
++
+     // MARK: - Initialization
+ 
+     public init(
+@@ -80,7 +91,8 @@ public struct OmniVoiceGenerateParameters: Sendable {
+         layerPenaltyFactor: Float = 5.0,
+         positionTemperature: Float = 5.0,
+         classTemperature: Float = 0.0,
+-        seed: UInt64? = nil
++        seed: UInt64? = nil,
++        boostShortText: Bool = true
+     ) {
+         self.numStep = numStep
+         self.guidanceScale = guidanceScale
+@@ -93,6 +105,7 @@ public struct OmniVoiceGenerateParameters: Sendable {
+         self.positionTemperature = positionTemperature
+         self.classTemperature = classTemperature
+         self.seed = seed
++        self.boostShortText = boostShortText
+     }
+ 
+     /// Default parameters optimized for fast generation.
+diff --git a/Sources/MLXAudioTTS/TTSModel.swift b/Sources/MLXAudioTTS/TTSModel.swift
+index 995d123..0f0c78d 100644
+--- a/Sources/MLXAudioTTS/TTSModel.swift
++++ b/Sources/MLXAudioTTS/TTSModel.swift
+@@ -205,7 +205,8 @@ public enum TTS {
+             return try await load(
+                 source,
+                 modelType: resolvedType,
+-                pretrained: { try await OmniVoiceModel.fromPretrained($0, cache: $1) }
++                pretrained: { try await OmniVoiceModel.fromPretrained($0, cache: $1) },
++                local: { modelDir, _ in try await OmniVoiceModel.fromModelDirectory(modelDir) }
+             )
+         case "indextts", "index_tts":
+             return try await load(

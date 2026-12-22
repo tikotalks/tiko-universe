@@ -30,5 +30,9 @@ rootProject.name = "tiko-kotlin"
 include(":stroke-core")
 project(":stroke-core").projectDir = file("engines/stroke")
 
+include(":diorama-core")
+project(":diorama-core").projectDir = file("engines/diorama")
+
+
 include(":tikokotlinkit")
 project(":tikokotlinkit").projectDir = file("packages/tikokotlinkit")

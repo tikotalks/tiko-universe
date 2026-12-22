@@ -25,6 +25,8 @@
       "name": "Abisko National Park",
       "glyph": "🌌",
       "importance": 5,
+      "mediaId": "abisko-national-park",
+      "image": "images/abisko-national-park.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -271,6 +273,8 @@
       "name": "Afsluitdijk",
       "glyph": "🌊",
       "importance": 5,
+      "mediaId": "afsluitdijk",
+      "image": "images/afsluitdijk.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -501,6 +505,8 @@
       "name": "Aletsch Glacier",
       "glyph": "🧊",
       "importance": 4,
+      "mediaId": "aletsch-glacier",
+      "image": "images/aletsch-glacier.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -625,6 +631,8 @@
       "name": "Amazon River",
       "glyph": "🏞️",
       "importance": 2,
+      "mediaId": "amazon-river",
+      "image": "images/amazon-river.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -641,6 +649,8 @@
       "name": "Amber Fort",
       "glyph": "🏰",
       "importance": 4,
+      "mediaId": "amber-fort",
+      "image": "images/amber-fort.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -745,6 +755,8 @@
       "name": "Angel of Independence",
       "glyph": "🗽",
       "importance": 5,
+      "mediaId": "angel-of-independence",
+      "image": "images/angel-of-independence.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -1193,6 +1205,8 @@
       "name": "Astronomical Clock",
       "glyph": "🕰️",
       "importance": 4,
+      "mediaId": "astronomical-clock",
+      "image": "images/astronomical-clock.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -1995,6 +2009,8 @@
       "name": "Bay of Fundy",
       "glyph": "🌊",
       "importance": 4,
+      "mediaId": "bay-of-fundy",
+      "image": "images/bay-of-fundy.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -2261,6 +2277,8 @@
       "name": "Bern Old Town",
       "glyph": "🏘️",
       "importance": 5,
+      "mediaId": "bern-old-town",
+      "image": "images/bern-old-town.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -2385,6 +2403,8 @@
       "name": "Binnenhof",
       "glyph": "🏛️",
       "importance": 5,
+      "mediaId": "binnenhof",
+      "image": "images/binnenhof.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -2419,6 +2439,8 @@
       "name": "Black Forest",
       "glyph": "🌲",
       "importance": 4,
+      "mediaId": "black-forest",
+      "image": "images/black-forest.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -2435,6 +2457,8 @@
       "name": "Blarney Castle",
       "glyph": "🏰",
       "importance": 5,
+      "mediaId": "blarney-castle",
+      "image": "images/blarney-castle.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -2595,6 +2619,8 @@
       "name": "Blue Mountains",
       "glyph": "⛰️",
       "importance": 4,
+      "mediaId": "blue-mountains",
+      "image": "images/blue-mountains.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -2611,6 +2637,8 @@
       "name": "Blyde River Canyon",
       "glyph": "🏞️",
       "importance": 5,
+      "mediaId": "blyde-river-canyon",
+      "image": "images/blyde-river-canyon.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -2733,6 +2761,8 @@
       "name": "Bom Jesus do Monte",
       "glyph": "⛪",
       "importance": 5,
+      "mediaId": "bom-jesus-do-monte",
+      "image": "images/bom-jesus-do-monte.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -2767,6 +2797,8 @@
       "name": "Bondi Beach",
       "glyph": "🏖️",
       "importance": 5,
+      "mediaId": "bondi-beach",
+      "image": "images/bondi-beach.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -2909,6 +2941,8 @@
       "name": "Boulders Beach",
       "glyph": "🐧",
       "importance": 5,
+      "mediaId": "boulders-beach",
+      "image": "images/boulders-beach.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -3483,6 +3517,8 @@
       "name": "Cabo da Roca",
       "glyph": "🌊",
       "importance": 5,
+      "mediaId": "cabo-da-roca",
+      "image": "images/cabo-da-roca.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -3731,6 +3767,8 @@
       "name": "Carcassonne",
       "glyph": "🏰",
       "importance": 4,
+      "mediaId": "carcassonne",
+      "image": "images/carcassonne.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -3819,6 +3857,8 @@
       "name": "Castel Sant'Angelo",
       "glyph": "🏰",
       "importance": 5,
+      "mediaId": "castel-sant-angelo",
+      "image": "images/castel-sant-angelo.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -4031,6 +4071,8 @@
       "name": "Cenote Ik Kil",
       "glyph": "💧",
       "importance": 5,
+      "mediaId": "cenote-ik-kil",
+      "image": "images/cenote-ik-kil.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -4137,6 +4179,8 @@
       "name": "Český Krumlov",
       "glyph": "🏘️",
       "importance": 4,
+      "mediaId": "cesky-krumlov",
+      "image": "images/cesky-krumlov.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -4153,6 +4197,8 @@
       "name": "Chambord",
       "glyph": "🏰",
       "importance": 5,
+      "mediaId": "chambord",
+      "image": "images/chambord.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -4169,6 +4215,8 @@
       "name": "Champs-Élysées",
       "glyph": "🌳",
       "importance": 4,
+      "mediaId": "champs-elysees",
+      "image": "images/champs-elysees.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -4705,6 +4753,8 @@
       "name": "Church of the Savior on Blood",
       "glyph": "⛪",
       "importance": 4,
+      "mediaId": "church-of-the-savior-on-blood",
+      "image": "images/church-of-the-savior-on-blood.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -4897,6 +4947,8 @@
       "name": "Colca Canyon",
       "glyph": "🏞️",
       "importance": 5,
+      "mediaId": "colca-canyon",
+      "image": "images/colca-canyon.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -5037,6 +5089,8 @@
       "name": "Copacabana",
       "glyph": "🏖️",
       "importance": 4,
+      "mediaId": "copacabana",
+      "image": "images/copacabana.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -5071,6 +5125,8 @@
       "name": "Copper Canyon",
       "glyph": "🏞️",
       "importance": 4,
+      "mediaId": "copper-canyon",
+      "image": "images/copper-canyon.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -5429,6 +5485,8 @@
       "name": "Delphi",
       "glyph": "🏛️",
       "importance": 3,
+      "mediaId": "delphi",
+      "image": "images/delphi.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -5517,6 +5575,8 @@
       "name": "Diani Beach",
       "glyph": "🏖️",
       "importance": 5,
+      "mediaId": "diani-beach",
+      "image": "images/diani-beach.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -5747,6 +5807,8 @@
       "name": "Douro Valley",
       "glyph": "🍇",
       "importance": 4,
+      "mediaId": "douro-valley",
+      "image": "images/douro-valley.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -5763,6 +5825,8 @@
       "name": "Drakensberg",
       "glyph": "🏔️",
       "importance": 4,
+      "mediaId": "drakensberg",
+      "image": "images/drakensberg.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -5995,6 +6059,8 @@
       "name": "Egyptian Museum",
       "glyph": "🏺",
       "importance": 4,
+      "mediaId": "egyptian-museum",
+      "image": "images/egyptian-museum.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -6725,6 +6791,8 @@
       "name": "Fitz Roy",
       "glyph": "🏔️",
       "importance": 4,
+      "mediaId": "fitz-roy",
+      "image": "images/fitz-roy.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -6957,6 +7025,8 @@
       "name": "Franz Josef Glacier",
       "glyph": "🧊",
       "importance": 5,
+      "mediaId": "franz-josef-glacier",
+      "image": "images/franz-josef-glacier.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -7135,6 +7205,8 @@
       "name": "Gamla Stan",
       "glyph": "🏘️",
       "importance": 4,
+      "mediaId": "gamla-stan",
+      "image": "images/gamla-stan.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -7725,6 +7797,8 @@
       "name": "Grand Canal",
       "glyph": "🛶",
       "importance": 4,
+      "mediaId": "grand-canal",
+      "image": "images/grand-canal.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -8137,6 +8211,8 @@
       "name": "Great Rift Valley",
       "glyph": "🏞️",
       "importance": 4,
+      "mediaId": "great-rift-valley",
+      "image": "images/great-rift-valley.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -8225,6 +8301,8 @@
       "name": "Grossglockner",
       "glyph": "🏔️",
       "importance": 4,
+      "mediaId": "grossglockner",
+      "image": "images/grossglockner.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -8473,6 +8551,8 @@
       "name": "Hadrian's Wall",
       "glyph": "🧱",
       "importance": 4,
+      "mediaId": "hadrian-s-wall",
+      "image": "images/hadrian-s-wall.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -8577,6 +8657,8 @@
       "name": "Hallstatt Lake",
       "glyph": "🏞️",
       "importance": 4,
+      "mediaId": "hallstatt-lake",
+      "image": "images/hallstatt-lake.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -8791,6 +8873,8 @@
       "name": "Heidelberg Castle",
       "glyph": "🏰",
       "importance": 5,
+      "mediaId": "heidelberg-castle",
+      "image": "images/heidelberg-castle.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -8951,6 +9035,8 @@
       "name": "Hiroshima Peace Memorial",
       "glyph": "🕊️",
       "importance": 3,
+      "mediaId": "hiroshima-peace-memorial",
+      "image": "images/hiroshima-peace-memorial.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -9003,6 +9089,8 @@
       "name": "Hofburg",
       "glyph": "🏰",
       "importance": 4,
+      "mediaId": "hofburg",
+      "image": "images/hofburg.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -10229,6 +10317,8 @@
       "name": "Jungfraujoch",
       "glyph": "🏔️",
       "importance": 3,
+      "mediaId": "jungfraujoch",
+      "image": "images/jungfraujoch.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -10371,6 +10461,8 @@
       "name": "Kakadu National Park",
       "glyph": "🐊",
       "importance": 4,
+      "mediaId": "kakadu-national-park",
+      "image": "images/kakadu-national-park.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -10783,6 +10875,8 @@
       "name": "Keukenhof",
       "glyph": "🌷",
       "importance": 4,
+      "mediaId": "keukenhof",
+      "image": "images/keukenhof.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -11051,6 +11145,8 @@
       "name": "Knossos",
       "glyph": "🏺",
       "importance": 4,
+      "mediaId": "knossos",
+      "image": "images/knossos.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -11103,6 +11199,8 @@
       "name": "Komodo National Park",
       "glyph": "🦎",
       "importance": 3,
+      "mediaId": "komodo-national-park",
+      "image": "images/komodo-national-park.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -11119,6 +11217,8 @@
       "name": "Konark Sun Temple",
       "glyph": "🛕",
       "importance": 5,
+      "mediaId": "konark-sun-temple",
+      "image": "images/konark-sun-temple.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -11289,6 +11389,8 @@
       "name": "Kraków Old Town",
       "glyph": "🏘️",
       "importance": 4,
+      "mediaId": "krakow-old-town",
+      "image": "images/krakow-old-town.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -12061,6 +12163,8 @@
       "name": "Lake Geneva",
       "glyph": "🏞️",
       "importance": 4,
+      "mediaId": "lake-geneva",
+      "image": "images/lake-geneva.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -12239,6 +12343,8 @@
       "name": "Lake Louise",
       "glyph": "🏞️",
       "importance": 3,
+      "mediaId": "lake-louise",
+      "image": "images/lake-louise.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -12697,6 +12803,8 @@
       "name": "Lake Toba",
       "glyph": "🏞️",
       "importance": 4,
+      "mediaId": "lake-toba",
+      "image": "images/lake-toba.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -13037,6 +13145,8 @@
       "name": "Lençóis Maranhenses",
       "glyph": "🏜️",
       "importance": 4,
+      "mediaId": "lencois-maranhenses",
+      "image": "images/lencois-maranhenses.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -13107,6 +13217,8 @@
       "name": "Leshan Giant Buddha",
       "glyph": "🗿",
       "importance": 4,
+      "mediaId": "leshan-giant-buddha",
+      "image": "images/leshan-giant-buddha.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -13123,6 +13235,8 @@
       "name": "Li River",
       "glyph": "🏞️",
       "importance": 4,
+      "mediaId": "li-river",
+      "image": "images/li-river.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -13281,6 +13395,8 @@
       "name": "Loch Ness",
       "glyph": "🐉",
       "importance": 3,
+      "mediaId": "loch-ness",
+      "image": "images/loch-ness.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -13297,6 +13413,8 @@
       "name": "Lofoten",
       "glyph": "🏝️",
       "importance": 4,
+      "mediaId": "lofoten",
+      "image": "images/lofoten.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -13457,6 +13575,8 @@
       "name": "Luxor Temple",
       "glyph": "🏛️",
       "importance": 3,
+      "mediaId": "luxor-temple",
+      "image": "images/luxor-temple.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -13959,6 +14079,8 @@
       "name": "Maracanã",
       "glyph": "🏟️",
       "importance": 5,
+      "mediaId": "maracana",
+      "image": "images/maracana.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -14335,6 +14457,8 @@
       "name": "Melk Abbey",
       "glyph": "⛪",
       "importance": 5,
+      "mediaId": "melk-abbey",
+      "image": "images/melk-abbey.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -14477,6 +14601,8 @@
       "name": "Mezquita of Córdoba",
       "glyph": "🕌",
       "importance": 4,
+      "mediaId": "mezquita-of-cordoba",
+      "image": "images/mezquita-of-cordoba.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -14493,6 +14619,8 @@
       "name": "Milan Cathedral",
       "glyph": "⛪",
       "importance": 4,
+      "mediaId": "milan-cathedral",
+      "image": "images/milan-cathedral.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -14797,6 +14925,8 @@
       "name": "Mont Blanc",
       "glyph": "🏔️",
       "importance": 3,
+      "mediaId": "mont-blanc",
+      "image": "images/mont-blanc.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -14849,6 +14979,8 @@
       "name": "Monte Albán",
       "glyph": "🏺",
       "importance": 5,
+      "mediaId": "monte-alban",
+      "image": "images/monte-alban.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -14937,6 +15069,8 @@
       "name": "Monument Valley",
       "glyph": "🏜️",
       "importance": 4,
+      "mediaId": "monument-valley",
+      "image": "images/monument-valley.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -14953,6 +15087,8 @@
       "name": "Moraine Lake",
       "glyph": "🏞️",
       "importance": 5,
+      "mediaId": "moraine-lake",
+      "image": "images/moraine-lake.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -15167,6 +15303,8 @@
       "name": "Mount Athos",
       "glyph": "⛪",
       "importance": 5,
+      "mediaId": "mount-athos",
+      "image": "images/mount-athos.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -15633,6 +15771,8 @@
       "name": "Mount Nemrut",
       "glyph": "🗿",
       "importance": 4,
+      "mediaId": "mount-nemrut",
+      "image": "images/mount-nemrut.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -16027,6 +16167,8 @@
       "name": "Musée d'Orsay",
       "glyph": "🖼️",
       "importance": 5,
+      "mediaId": "musee-d-orsay",
+      "image": "images/musee-d-orsay.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -16061,6 +16203,8 @@
       "name": "Museum Island",
       "glyph": "🖼️",
       "importance": 5,
+      "mediaId": "museum-island",
+      "image": "images/museum-island.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -16761,6 +16905,8 @@
       "name": "Ngorongoro Crater",
       "glyph": "🌋",
       "importance": 3,
+      "mediaId": "ngorongoro-crater",
+      "image": "images/ngorongoro-crater.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -16985,6 +17131,8 @@
       "name": "North Cape",
       "glyph": "🌊",
       "importance": 4,
+      "mediaId": "north-cape",
+      "image": "images/north-cape.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -17269,6 +17417,8 @@
       "name": "Old Quebec",
       "glyph": "🏘️",
       "importance": 4,
+      "mediaId": "old-quebec",
+      "image": "images/old-quebec.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -17285,6 +17435,8 @@
       "name": "Olduvai Gorge",
       "glyph": "🦴",
       "importance": 5,
+      "mediaId": "olduvai-gorge",
+      "image": "images/olduvai-gorge.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -17319,6 +17471,8 @@
       "name": "Olympia",
       "glyph": "🏛️",
       "importance": 4,
+      "mediaId": "olympia",
+      "image": "images/olympia.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -17551,6 +17705,8 @@
       "name": "Ouro Preto",
       "glyph": "🏘️",
       "importance": 5,
+      "mediaId": "ouro-preto",
+      "image": "images/ouro-preto.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -17783,6 +17939,8 @@
       "name": "Pantanal",
       "glyph": "🐊",
       "importance": 3,
+      "mediaId": "pantanal",
+      "image": "images/pantanal.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -17799,6 +17957,8 @@
       "name": "Pantheon",
       "glyph": "🏛️",
       "importance": 3,
+      "mediaId": "pantheon",
+      "image": "images/pantheon.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -17869,6 +18029,8 @@
       "name": "Parliament Hill",
       "glyph": "🏛️",
       "importance": 4,
+      "mediaId": "parliament-hill",
+      "image": "images/parliament-hill.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -17939,6 +18101,8 @@
       "name": "Peace Palace",
       "glyph": "🏛️",
       "importance": 5,
+      "mediaId": "peace-palace",
+      "image": "images/peace-palace.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -18207,6 +18371,8 @@
       "name": "Phi Phi Islands",
       "glyph": "🏝️",
       "importance": 4,
+      "mediaId": "phi-phi-islands",
+      "image": "images/phi-phi-islands.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -18599,6 +18765,8 @@
       "name": "Pompeii",
       "glyph": "🏺",
       "importance": 3,
+      "mediaId": "pompeii",
+      "image": "images/pompeii.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -18759,6 +18927,8 @@
       "name": "Prado Museum",
       "glyph": "🖼️",
       "importance": 4,
+      "mediaId": "prado-museum",
+      "image": "images/prado-museum.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -18847,6 +19017,8 @@
       "name": "Preikestolen",
       "glyph": "🪨",
       "importance": 3,
+      "mediaId": "preikestolen",
+      "image": "images/preikestolen.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -19149,6 +19321,8 @@
       "name": "Quebrada de Humahuaca",
       "glyph": "🏜️",
       "importance": 5,
+      "mediaId": "quebrada-de-humahuaca",
+      "image": "images/quebrada-de-humahuaca.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -19237,6 +19411,8 @@
       "name": "Railay Beach",
       "glyph": "🏖️",
       "importance": 5,
+      "mediaId": "railay-beach",
+      "image": "images/railay-beach.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -19253,6 +19429,8 @@
       "name": "Rainbow Mountain",
       "glyph": "🌈",
       "importance": 5,
+      "mediaId": "rainbow-mountain",
+      "image": "images/rainbow-mountain.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -19269,6 +19447,8 @@
       "name": "Raja Ampat",
       "glyph": "🐠",
       "importance": 4,
+      "mediaId": "raja-ampat",
+      "image": "images/raja-ampat.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -19321,8 +19501,6 @@
       "name": "Red Square",
       "glyph": "🏛️",
       "importance": 2,
-      "mediaId": "red-square",
-      "image": "images/red-square.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -19357,6 +19535,8 @@
       "name": "Reichstag",
       "glyph": "🏛️",
       "importance": 4,
+      "mediaId": "reichstag",
+      "image": "images/reichstag.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -19391,6 +19571,8 @@
       "name": "Rhine Valley",
       "glyph": "🏞️",
       "importance": 5,
+      "mediaId": "rhine-valley",
+      "image": "images/rhine-valley.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -19515,6 +19697,8 @@
       "name": "Ring of Kerry",
       "glyph": "🏞️",
       "importance": 5,
+      "mediaId": "ring-of-kerry",
+      "image": "images/ring-of-kerry.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -19567,6 +19751,8 @@
       "name": "Robben Island",
       "glyph": "🏝️",
       "importance": 3,
+      "mediaId": "robben-island",
+      "image": "images/robben-island.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -19691,6 +19877,8 @@
       "name": "Roman Forum",
       "glyph": "🏛️",
       "importance": 3,
+      "mediaId": "roman-forum",
+      "image": "images/roman-forum.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -19761,6 +19949,8 @@
       "name": "Rotorua geysers",
       "glyph": "♨️",
       "importance": 4,
+      "mediaId": "rotorua-geysers",
+      "image": "images/rotorua-geysers.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -19831,6 +20021,8 @@
       "name": "Royal Palace of Madrid",
       "glyph": "🏰",
       "importance": 5,
+      "mediaId": "royal-palace-of-madrid",
+      "image": "images/royal-palace-of-madrid.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -20133,6 +20325,8 @@
       "name": "Sacsayhuamán",
       "glyph": "🏺",
       "importance": 5,
+      "mediaId": "sacsayhuaman",
+      "image": "images/sacsayhuaman.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -20505,6 +20699,8 @@
       "name": "Santiago de Compostela Cathedral",
       "glyph": "⛪",
       "importance": 4,
+      "mediaId": "santiago-de-compostela-cathedral",
+      "image": "images/santiago-de-compostela-cathedral.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -20539,6 +20735,8 @@
       "name": "Santorini caldera",
       "glyph": "🌋",
       "importance": 3,
+      "mediaId": "santorini-caldera",
+      "image": "images/santorini-caldera.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -20819,6 +21017,8 @@
       "name": "Senso-ji",
       "glyph": "⛩️",
       "importance": 4,
+      "mediaId": "senso-ji",
+      "image": "images/senso-ji.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -21263,6 +21463,8 @@
       "name": "Skellig Michael",
       "glyph": "⛪",
       "importance": 4,
+      "mediaId": "skellig-michael",
+      "image": "images/skellig-michael.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -21739,6 +21941,8 @@
       "name": "St Paul's Cathedral",
       "glyph": "⛪",
       "importance": 4,
+      "mediaId": "st-paul-s-cathedral",
+      "image": "images/st-paul-s-cathedral.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -22133,6 +22337,8 @@
       "name": "Suez Canal",
       "glyph": "🚢",
       "importance": 4,
+      "mediaId": "suez-canal",
+      "image": "images/suez-canal.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -22255,6 +22461,8 @@
       "name": "Summer Palace",
       "glyph": "🏯",
       "importance": 4,
+      "mediaId": "summer-palace",
+      "image": "images/summer-palace.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -22649,6 +22857,8 @@
       "name": "Tanah Lot",
       "glyph": "🛕",
       "importance": 4,
+      "mediaId": "tanah-lot",
+      "image": "images/tanah-lot.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -22737,6 +22947,8 @@
       "name": "Tatra Mountains",
       "glyph": "🏔️",
       "importance": 4,
+      "mediaId": "tatra-mountains",
+      "image": "images/tatra-mountains.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -22825,6 +23037,8 @@
       "name": "Temple of Heaven",
       "glyph": "🏯",
       "importance": 4,
+      "mediaId": "temple-of-heaven",
+      "image": "images/temple-of-heaven.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -23343,6 +23557,8 @@
       "name": "Todai-ji",
       "glyph": "🛕",
       "importance": 4,
+      "mediaId": "todai-ji",
+      "image": "images/todai-ji.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -23449,6 +23665,8 @@
       "name": "Tongariro Crossing",
       "glyph": "🌋",
       "importance": 4,
+      "mediaId": "tongariro-crossing",
+      "image": "images/tongariro-crossing.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -23537,6 +23755,8 @@
       "name": "Topkapi Palace",
       "glyph": "🏰",
       "importance": 4,
+      "mediaId": "topkapi-palace",
+      "image": "images/topkapi-palace.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -23643,6 +23863,8 @@
       "name": "Tower of London",
       "glyph": "🏰",
       "importance": 3,
+      "mediaId": "tower-of-london",
+      "image": "images/tower-of-london.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -23677,6 +23899,8 @@
       "name": "Trans-Siberian Railway",
       "glyph": "🚂",
       "importance": 4,
+      "mediaId": "trans-siberian-railway",
+      "image": "images/trans-siberian-railway.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -23907,6 +24131,8 @@
       "name": "Tulum",
       "glyph": "🏺",
       "importance": 4,
+      "mediaId": "tulum",
+      "image": "images/tulum.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -24229,6 +24455,8 @@
       "name": "Valdés Peninsula",
       "glyph": "🐋",
       "importance": 4,
+      "mediaId": "valdes-peninsula",
+      "image": "images/valdes-peninsula.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -24279,6 +24507,8 @@
       "name": "Valley of the Kings",
       "glyph": "⚰️",
       "importance": 3,
+      "mediaId": "valley-of-the-kings",
+      "image": "images/valley-of-the-kings.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -24295,6 +24525,8 @@
       "name": "Van Gogh Museum",
       "glyph": "🖼️",
       "importance": 4,
+      "mediaId": "van-gogh-museum",
+      "image": "images/van-gogh-museum.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -24347,6 +24579,8 @@
       "name": "Varanasi Ghats",
       "glyph": "🛕",
       "importance": 4,
+      "mediaId": "varanasi-ghats",
+      "image": "images/varanasi-ghats.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -24417,6 +24651,8 @@
       "name": "Vatican Museums",
       "glyph": "🖼️",
       "importance": 3,
+      "mediaId": "vatican-museums",
+      "image": "images/vatican-museums.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -24789,6 +25025,8 @@
       "name": "Wadden Sea",
       "glyph": "🐚",
       "importance": 4,
+      "mediaId": "wadden-sea",
+      "image": "images/wadden-sea.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -24875,6 +25113,8 @@
       "name": "Wat Pho",
       "glyph": "🛕",
       "importance": 4,
+      "mediaId": "wat-pho",
+      "image": "images/wat-pho.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -24981,6 +25221,8 @@
       "name": "Westminster Abbey",
       "glyph": "⛪",
       "importance": 3,
+      "mediaId": "westminster-abbey",
+      "image": "images/westminster-abbey.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -25033,6 +25275,8 @@
       "name": "White Temple",
       "glyph": "🛕",
       "importance": 4,
+      "mediaId": "white-temple",
+      "image": "images/white-temple.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -25067,6 +25311,8 @@
       "name": "Wieliczka Salt Mine",
       "glyph": "⛏️",
       "importance": 4,
+      "mediaId": "wieliczka-salt-mine",
+      "image": "images/wieliczka-salt-mine.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -25259,6 +25505,8 @@
       "name": "Zhangjiajie",
       "glyph": "⛰️",
       "importance": 4,
+      "mediaId": "zhangjiajie",
+      "image": "images/zhangjiajie.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"
@@ -25365,6 +25613,8 @@
       "name": "Zugspitze",
       "glyph": "🏔️",
       "importance": 4,
+      "mediaId": "zugspitze",
+      "image": "images/zugspitze.png",
       "review": {
         "state": "reviewed",
         "source": "openai-geography-landmark-enrichment"

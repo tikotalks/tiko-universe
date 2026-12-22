@@ -37,7 +37,7 @@
     "geometryBin": 8251712
   },
   "water": {
-    "formatVersion": 1,
+    "formatVersion": 2,
     "files": [
       {
         "name": "ne_50m_rivers_lake_centerlines.geojson",
@@ -56,8 +56,10 @@
       "rivers": 895,
       "riverPoints": 22459,
       "lakes": 367,
-      "lakeTriangles": 10591
+      "lakeTriangles": 10591,
+      "riverPointsInACountry": 22397,
+      "lakeVerticesInACountry": 11324
     },
-    "bytes": 404552
+    "bytes": 539688
   }
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useBemm } from 'bemm'
 
 const props = withDefaults(defineProps<{
@@ -26,13 +26,20 @@ const emit = defineEmits<{
 
 const bemm = useBemm('tiko-square-tile', { return: 'string', includeBaseClass: true })
 
+const brokenSources = ref<string[]>([])
+
 const images = computed(() => {
   const sources = props.imageSrcs.length > 0 ? props.imageSrcs : props.imageSrc ? [props.imageSrc] : []
   return sources
     .map(source => source.trim())
-    .filter(Boolean)
+    .filter(source => Boolean(source) && !brokenSources.value.includes(source))
     .slice(0, 9)
 })
+
+/** An unreachable image leaves the tile on its colour and label instead of a broken-image glyph. */
+function markBroken(source: string) {
+  if (!brokenSources.value.includes(source)) brokenSources.value = [...brokenSources.value, source]
+}
 </script>
 
 <template>
@@ -49,7 +56,7 @@ const images = computed(() => {
       aria-hidden="true"
     >
       <span v-for="(src, index) in images" :key="`${src}-${index}`" :class="bemm('image-cell')">
-        <img :class="bemm('image')" :src="src" alt="" loading="lazy">
+        <img :class="bemm('image')" :src="src" alt="" loading="lazy" @error="markBroken(src)">
       </span>
     </div>
     <span :class="bemm('label')">{{ title }}</span>

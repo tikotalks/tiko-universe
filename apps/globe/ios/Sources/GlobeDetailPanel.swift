@@ -21,8 +21,14 @@ struct GlobeDetailPanel: View {
     /// always introduce them.
     let people: [GlobeEntity]
     let onSelectEntity: (GlobeEntity) -> Void
+    /// True when the card is the phone's bottom sheet rather than the tablet's
+    /// side panel: it then fills the presentation instead of floating in it.
+    var fillsPresentation: Bool = false
 
     @Environment(\.colorScheme) private var colorScheme
+    /// How wide the card's content is, measured rather than assumed: the panel
+    /// is a fixed width beside the map and the whole screen on a phone.
+    @State private var availableWidth: CGFloat = 0
     @ScaledMetric(relativeTo: .largeTitle) private var artworkSize: CGFloat = 132
 
     var body: some View {
@@ -36,15 +42,20 @@ struct GlobeDetailPanel: View {
             subtitle: kindLabel,
             icon: kindIcon,
             appColor: appColor,
+            opaque: true,
+            fillsPresentation: fillsPresentation,
             onClose: onClose
         ) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    artwork
-                        .frame(maxWidth: .infinity)
-                    speaker
+                    ZStack(alignment: .bottomTrailing) {
+                        artwork
+                            .frame(maxWidth: .infinity)
+                        speaker
+                    }
                     map
                     facts
+                    exploreWorld
                     if !countries.isEmpty { countryChips }
                     if !inhabitants.isEmpty {
                         gallery(i18n.t("globe.card.animalsHere"), entities: inhabitants, prefix: "animal")
@@ -58,21 +69,58 @@ struct GlobeDetailPanel: View {
                     if let footnote { Text(footnote).font(.footnote).foregroundStyle(.secondary) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { availableWidth = $0 }
             }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("globe-selection-card")
     }
 
-    /// Say it again. Its own row now the title lives in the card's head.
+    /// Step into the country, where one exists.
+    ///
+    /// Only shown for a country that has an authored world — most do not yet,
+    /// and a button that opens nothing is worse than no button, particularly
+    /// for a child who cannot read the reason.
+    @ViewBuilder
+    private var exploreWorld: some View {
+        if case .country(let country) = selection,
+           CountryWorldRouter.hasWorld(countryCode: country.id) {
+            Button {
+                CountryWorldRouter.shared.open(
+                    countryCode: country.id,
+                    title: GlobeCountryNaming.name(for: country, languageCode: languageCode)
+                )
+                // Ask first, then close: the close is what lets the world open,
+                // and the world would have nowhere to appear over a card that is
+                // still up.
+                onClose()
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "mountain.2.fill").font(.headline)
+                    Text(i18n.t("globe.action.exploreWorld")).font(.headline)
+                }
+                .frame(maxWidth: .infinity, minHeight: 52)
+                .background(
+                    appColor.palette.primary.opacity(0.16),
+                    in: RoundedRectangle(cornerRadius: 18, style: .continuous)
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("globe-explore-world")
+        }
+    }
+
+    /// Say it again — a small round button beside the picture rather than a bar
+    /// across the card. It is a repeat, not the point of the card, and at full
+    /// width it read as the most important thing on screen.
     private var speaker: some View {
         Button(action: onSpeak) {
-            HStack(spacing: 10) {
-                Image(systemName: "speaker.wave.2.fill").font(.headline)
-                Text(i18n.t("globe.action.sayAgain")).font(.headline)
-            }
-            .frame(maxWidth: .infinity, minHeight: 52)
-            .background(appColor.palette.primary.opacity(0.16), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            Image(systemName: "speaker.wave.2.fill")
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(appColor.palette.primary)
+                // A fingertip's worth of target, whatever the glyph measures.
+                .frame(width: 44, height: 44)
+                .background(appColor.palette.primary.opacity(0.16), in: Circle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(i18n.t("globe.action.sayAgain"))
@@ -153,12 +201,23 @@ struct GlobeDetailPanel: View {
 
     /// A country's animals or landmarks, each big enough to recognise from the
     /// picture alone — this is the shelf a child browses.
+    /// Four across where the card has the width for it, three where it does not.
+    /// Below about 340 points a fourth column leaves no room for a name.
+    private var galleryColumns: [GridItem] {
+        let count = availableWidth >= 340 ? 4 : 3
+        return Array(repeating: GridItem(.flexible(), spacing: 10), count: count)
+    }
+
     private func gallery(_ title: String, entities: [GlobeEntity], prefix: String) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            FlowLayout(spacing: 10) {
+            // A grid rather than a flow: cards of a fixed width left ragged
+            // gaps down the right of the panel and an uneven last row. Equal
+            // columns share the width between them, so three or four cards fill
+            // the row exactly whatever the panel is.
+            LazyVGrid(columns: galleryColumns, alignment: .leading, spacing: 10) {
                 ForEach(entities) { entity in
                     Button {
                         onSelectEntity(entity)
@@ -170,8 +229,12 @@ struct GlobeDetailPanel: View {
                                 .lineLimit(2)
                                 .multilineTextAlignment(.center)
                                 .foregroundStyle(.primary)
+                                // Two lines of room whether the name needs them
+                                // or not, so every card in a row is the same
+                                // height and the grid does not jag.
+                                .frame(height: 30, alignment: .top)
                         }
-                        .frame(width: 78)
+                        .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
                         .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                     }

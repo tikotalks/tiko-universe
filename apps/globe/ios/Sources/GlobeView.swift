@@ -15,6 +15,15 @@ struct GlobeView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var showingCountryList = false
+    /// What the list shows, taken once when it opens.
+    ///
+    /// The globe republishes labels every frame, and the list lives in the same
+    /// view. Reading the controller directly rebuilt every row sixty times a
+    /// second — wasted work, and enough churn that a tap could land between two
+    /// versions of the same row and hit nothing.
+    @State private var listCountries: [GlobeCountry] = []
+    @State private var listEntities: [GlobeEntity] = []
+    @State private var listMode: GlobeMode = .countries
     /// Where the globe's surface ends and where the mode bar begins, both in the
     /// frame's own coordinates — the difference is what the bar covers.
     @State private var surfaceBottom: CGFloat = 0
@@ -42,6 +51,9 @@ struct GlobeView: View {
             ],
             onAction: { actionID in
                 guard actionID == "country-list" else { return }
+                listCountries = controller.countries
+                listEntities = controller.entitiesForCurrentMode
+                listMode = controller.mode
                 showingCountryList = true
             },
             settingsContent: {
@@ -54,10 +66,13 @@ struct GlobeView: View {
         .task {
             controller.i18n = i18n
             controller.languageCode = languageCode
+            applyRequestedSelection()
             controller.earthLabel = i18n.t("globe.earth")
             controller.speaksNames = saysNames
             controller.reduceMotion = reduceMotion
             await controller.load()
+            // After the data is in: a scene needs countries to pick one from.
+            controller.applyScreenshotScene()
         }
         .onChange(of: languageCode) { _, code in
             i18n.setLanguage(code)
@@ -65,25 +80,85 @@ struct GlobeView: View {
             controller.earthLabel = i18n.t("globe.earth")
         }
         .onChange(of: saysNames) { _, value in controller.speaksNames = value }
-        .onChange(of: reduceMotion) { _, value in controller.reduceMotion = value }
-        // A sheet rather than a second Tiko popup: the shell already owns four
-        // of those, and TikoKit's own note says PopupView will not present one
-        // card while another is in play — which showed up as the country list
-        // simply not opening, about one run in ten. The card inside is the
-        // shared one, so it still looks like every other Tiko sheet.
-        .sheet(isPresented: $showingCountryList) {
-            GlobeCountryList(
-                countries: controller.countries,
-                entities: controller.entitiesForCurrentMode,
-                languageCode: languageCode,
-                i18n: i18n,
-                onSelect: { country in controller.select(country: country, focus: true) },
-                onSelectEntity: { entity in controller.select(entityID: entity.id, focus: true) },
-                appColor: appColor,
-                onClose: { showingCountryList = false }
-            )
-            .presentationBackground(.clear)
+        .onChange(of: controller.countries.count) { _, _ in applyRequestedSelection() }
+        .onChange(of: controller.selection) { _, value in
+            // The iPad's card is an overlay, not a sheet, so it leaves the moment
+            // the selection does and there is nothing left to present over.
+            if value == nil && !isCompact { CountryWorldRouter.shared.presentPending() }
         }
+        .onChange(of: reduceMotion) { _, value in controller.reduceMotion = value }
+        // A phone shows the card as a sheet from the bottom, opening half way.
+        // Half is the point: the country that was just tapped is still on screen
+        // above it, still lifted, still turnable — which is the whole reason the
+        // card exists where the map is.
+        // A country world opens from a button on the card, so it can only be
+        // raised once the card itself has finished going away.
+        .sheet(isPresented: showingDetailSheet, onDismiss: {
+            CountryWorldRouter.shared.presentPending()
+        }) {
+            if let selection = controller.selection, let geography = controller.geography {
+                detailPanel(selection: selection, geography: geography, fillsPresentation: true)
+                    .presentationDetents([.fraction(0.5), .large])
+                    .presentationDragIndicator(.visible)
+                    // The globe keeps working while the card is half up, so a
+                    // child can spin to another country without closing this.
+                    .presentationBackgroundInteraction(.enabled(upThrough: .fraction(0.5)))
+                    // Tiko's own card, not the system's slab behind it.
+                    .presentationBackground(.clear)
+            }
+        }
+    }
+
+    /// `--select-country MLT` opens that country's card on launch, so a test can
+    /// reach the card's own buttons without having to find the country by hand.
+    /// The countries arrive asynchronously, so this runs again when they do.
+    private func applyRequestedSelection() {
+        guard let wanted = TikoGlobeApp.requestedSelection, controller.selection == nil,
+              let country = controller.countries.first(where: { $0.id == wanted }) else { return }
+        controller.select(country: country, focus: true)
+    }
+
+    /// Whether the phone's bottom sheet is up: driven by the selection itself,
+    /// so closing the sheet clears the selection and clearing the selection
+    /// closes the sheet.
+    private var showingDetailSheet: Binding<Bool> {
+        Binding(
+            get: { isCompact && controller.selection != nil },
+            set: { if !$0 { controller.clearSelection() } }
+        )
+    }
+
+    /// The card itself. One definition, two placements.
+    private func detailPanel(
+        selection: GlobeSelection,
+        geography: GlobeGeography,
+        fillsPresentation: Bool = false
+    ) -> some View {
+        GlobeDetailPanel(
+            selection: selection,
+            geography: geography,
+            languageCode: languageCode,
+            i18n: i18n,
+            appColor: appColor,
+            onSpeak: { controller.speakSelection() },
+            onClose: { controller.clearSelection() },
+            onSelectCountry: { country in controller.select(country: country, focus: true) },
+            inhabitants: countryEntities(in: selection, kind: .animal),
+            landmarks: countryEntities(in: selection, kind: .landmark),
+            people: countryEntities(in: selection, kind: .person),
+            // In the country whose card this is, so tapping a goat on Malta's
+            // card opens Malta's goat rather than one anywhere else in the world.
+            onSelectEntity: { entity in
+                controller.select(entityID: entity.id, focus: true, in: selectedCountryID(in: selection))
+            },
+            fillsPresentation: fillsPresentation
+        )
+    }
+
+    /// The country whose card is open, if a country's card is open.
+    private func selectedCountryID(in selection: GlobeSelection) -> String? {
+        if case .country(let country) = selection { return country.id }
+        return nil
     }
 
     /// The animals and landmarks a country holds — empty for anything that is
@@ -127,33 +202,19 @@ struct GlobeView: View {
                 .padding(16)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
-            if let selection = controller.selection, let geography = controller.geography {
-                GlobeDetailPanel(
-                    selection: selection,
-                    geography: geography,
-                    languageCode: languageCode,
-                    i18n: i18n,
-                    appColor: appColor,
-                    onSpeak: { controller.speakSelection() },
-                    onClose: { controller.clearSelection() },
-                    onSelectCountry: { country in controller.select(country: country, focus: true) },
-                    inhabitants: countryEntities(in: selection, kind: .animal),
-                    landmarks: countryEntities(in: selection, kind: .landmark),
-                    people: countryEntities(in: selection, kind: .person),
-                    onSelectEntity: { entity in controller.select(entityID: entity.id, focus: true) }
-                )
-                .frame(maxWidth: isCompact ? .infinity : panelWidth)
-                .padding(.vertical, isCompact ? 0 : 12)
-                .padding(.trailing, isCompact ? 0 : 12)
-                .frame(
-                    maxWidth: .infinity,
-                    maxHeight: .infinity,
-                    alignment: isCompact ? .center : .trailing
-                )
-                .background(isCompact ? Color(.systemBackground).ignoresSafeArea() : nil)
-                .transition(.move(edge: isCompact ? .bottom : .trailing).combined(with: .opacity))
-                // Over the controls, not beside them.
-                .zIndex(2)
+            // On a tablet the card lives beside the map, where what it says is
+            // about a thing you can still see. On a phone there is no room
+            // beside anything, so it comes up from the bottom instead — see
+            // `detailSheet`.
+            if !isCompact, let selection = controller.selection, let geography = controller.geography {
+                detailPanel(selection: selection, geography: geography)
+                    .frame(maxWidth: panelWidth)
+                    .padding(.vertical, 12)
+                    .padding(.trailing, 12)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
+                    .transition(.move(edge: .trailing).combined(with: .opacity))
+                    // Over the controls, not beside them.
+                    .zIndex(2)
             }
 
             VStack(spacing: 12) {
@@ -170,8 +231,46 @@ struct GlobeView: View {
             } action: { chromeTop = $0; measureChrome() }
             .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: controller.selection)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: controller.isShowingWholeEarth)
+
+            if showingCountryList { countryList }
         }
         .coordinateSpace(name: Self.frameSpace)
+    }
+
+    /// The list of everything on the globe, over the map. Deliberately without a
+    /// transition: animating the insertion from inside the inserted view does
+    /// not drive it, and left the list sitting at zero opacity and out of the
+    /// accessibility tree often enough to fail a different test on every run.
+    ///
+    /// Its own overlay rather than a `.sheet` or a second Tiko popup. A popup
+    /// will not open while another is in play — TikoKit's own note, and the
+    /// shell already owns four — which showed as the list failing to open about
+    /// one run in ten. A `.sheet` fixed that and brought its own problem: on
+    /// iPad the system draws a form sheet behind the card, so a card sat inside
+    /// a card. Globe draws it here and owns the whole thing.
+    @ViewBuilder
+    private var countryList: some View {
+        ZStack {
+            // Tap anywhere off the card to close it, the way every sheet does.
+            Color.black.opacity(0.28)
+                .ignoresSafeArea()
+                .onTapGesture { showingCountryList = false }
+                .accessibilityLabel(i18n.t("common.close"))
+                .accessibilityAddTraits(.isButton)
+                .accessibilityAction { showingCountryList = false }
+
+            GlobeCountryList(
+                countries: listCountries,
+                entities: listEntities,
+                languageCode: languageCode,
+                mode: listMode,
+                i18n: i18n,
+                onSelect: { country in controller.select(country: country, focus: true) },
+                onSelectEntity: { entity in controller.select(entityID: entity.id, focus: true) },
+                appColor: appColor,
+                onClose: { showingCountryList = false }
+            )
+        }
     }
 
     /// Hands the controller the height of the strip the mode bar covers, in the

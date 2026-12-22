@@ -21,6 +21,7 @@ export { useIdentityRuntime, type UseIdentityRuntimeOptions, type IdentityRuntim
 export { useTikoAppDataRuntime, useTikoAppSettingsRuntime, type TikoAppDataClient, type TikoAppDataRuntimeOptions, type TikoAppSettingsClient, type TikoAppSettingsRuntimeOptions, type TikoVersionedSettings, type TikoVersionedState } from './app-data-runtime'
 export { useTikoI18nRuntime, type UseTikoI18nRuntimeOptions } from './i18n-runtime'
 export { createTikoTtsClient, type TikoTtsClientOptions, type TikoTtsProvider, type TikoTtsRequest, type TikoTtsResponse } from './tts-client'
+export { selectTikoSpeechVoice, speakWithTikoBrowserVoice, type TikoSpeechVoiceChoice } from './speech-voice'
 export {
   TIKO_PALETTE,
   tikoAppColors,

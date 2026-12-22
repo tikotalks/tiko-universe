@@ -31,6 +31,16 @@ struct GlobePositionVertex {
     var z: Float
 }
 
+/// A lake fill. Carries the country it lies in so selection lifts a country's
+/// own water with its land — the Netherlands leaving its water behind on the
+/// sea is not the Netherlands.
+struct GlobeLakeVertex {
+    var x: Float
+    var y: Float
+    var z: Float
+    var country: Float
+}
+
 /// Borders are ribbons rather than lines: `perpendicular` is the direction to
 /// push the vertex sideways along the surface, `side` which way, and `country`
 /// lets selection lift the outline with the fill it belongs to.
@@ -377,12 +387,15 @@ enum GlobeMeshBuilder {
                     miter /= length
                     miter *= 1 / max(0.4, simd_dot(miter, simd_length(outgoing) > 0 ? outgoing : incoming))
                 }
+                // The country this stretch of river runs through, so a lifted
+                // country takes its own rivers up with it. −1 where the river is
+                // in no country, which leaves that stretch on the surface.
+                let river = Float(water.riverCountries[line.pointOffset + offset])
                 for side in [Float(-1), Float(1)] {
                     vertices.append(GlobeBorderVertex(
                         x: current.x, y: current.y, z: current.z,
                         px: miter.x, py: miter.y, pz: miter.z,
-                        // −1 is no country, so a river never lifts with a selection.
-                        side: side, country: -1
+                        side: side, country: river
                     ))
                 }
             }
@@ -397,10 +410,14 @@ enum GlobeMeshBuilder {
     }
 
     /// Lakes are flat fills, painted in the ocean's colour.
-    static func lakeVertices(for water: GlobeWater) -> [GlobePositionVertex] {
-        water.lakeVertices.map { point in
+    static func lakeVertices(for water: GlobeWater) -> [GlobeLakeVertex] {
+        water.lakeVertices.enumerated().map { index, point in
             let position = GlobeMath.unitVector(lat: Double(point.y), lon: Double(point.x)) * borderRadius
-            return GlobePositionVertex(x: position.x, y: position.y, z: position.z)
+            return GlobeLakeVertex(
+                x: position.x, y: position.y, z: position.z,
+                // A lake belongs to the country it is in, and rises with it.
+                country: Float(water.lakeCountries[index])
+            )
         }
     }
 
@@ -523,7 +540,7 @@ struct GlobeMeshes: Sendable {
     var oceanIndices: [UInt32]
     var river: [GlobeBorderVertex]
     var riverIndices: [UInt32]
-    var lake: [GlobePositionVertex]
+    var lake: [GlobeLakeVertex]
     var lakeIndices: [UInt32]
     /// Where each country's triangles sit in `landIndices`.
     var countryIndexRanges: [Range<Int>]
@@ -566,6 +583,9 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     private let device: MTLDevice
     private let commandQueue: MTLCommandQueue
     private let oceanPipeline: MTLRenderPipelineState
+    /// The ocean's fragment shader on a mesh that knows its country, so a lake
+    /// rises with the land it sits in.
+    private let lakePipeline: MTLRenderPipelineState
     private let landPipeline: MTLRenderPipelineState
     private let borderPipeline: MTLRenderPipelineState
     private let shadowPipeline: MTLRenderPipelineState
@@ -634,11 +654,13 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
             return try? device.makeRenderPipelineState(descriptor: descriptor)
         }
         guard let ocean = pipeline(vertex: "ocean_vertex", fragment: "ocean_fragment"),
+              let lake = pipeline(vertex: "lake_vertex", fragment: "ocean_fragment"),
               let land = pipeline(vertex: "land_vertex", fragment: "land_fragment"),
               let border = pipeline(vertex: "border_vertex", fragment: "border_fragment"),
               let shadow = pipeline(vertex: "shadow_vertex", fragment: "shadow_fragment", blended: true)
         else { return nil }
         oceanPipeline = ocean
+        lakePipeline = lake
         landPipeline = land
         borderPipeline = border
         shadowPipeline = shadow
@@ -876,7 +898,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
             lakeUniforms.flatShading = 1
             // A lake sits on the land it is in, not on the sea's surface.
             lakeUniforms.surfaceScale = 1
-            encoder.setRenderPipelineState(oceanPipeline)
+            encoder.setRenderPipelineState(lakePipeline)
             encoder.setCullMode(.none)
             encoder.setVertexBuffer(lakeVertices, offset: 0, index: 0)
             encoder.setVertexBytes(&lakeUniforms, length: MemoryLayout<GlobeUniforms>.stride, index: 1)

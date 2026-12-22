@@ -1,5 +1,6 @@
 import type { GenerationTtsRequest, TikoTtsProvider } from '@tiko/media'
 import { generationTtsCacheKey, isGenerationTtsResponse } from '@tiko/media'
+import { speakWithTikoBrowserVoice } from './speech-voice'
 
 export type { TikoTtsProvider }
 
@@ -143,14 +144,10 @@ export function createTikoTtsClient(options: TikoTtsClientOptions = {}) {
   }
 
   function speakWithBrowser(request: TikoTtsRequest) {
-    const synth = options.speechSynthesis ?? globalThis.speechSynthesis
-    if (synth && 'SpeechSynthesisUtterance' in globalThis) {
-      const utterance = new SpeechSynthesisUtterance(request.text)
-      utterance.lang = request.language
-      utterance.rate = request.speed ?? 1
-      synth.cancel()
-      synth.speak(utterance)
-    }
+    speakWithTikoBrowserVoice(request.text, request.language, {
+      synthesis: options.speechSynthesis ?? globalThis.speechSynthesis,
+      rate: request.speed ?? 1
+    })
   }
 
   return { getAudio, speak, clearCache: () => memoryCache.clear(), cacheSize: () => memoryCache.size }

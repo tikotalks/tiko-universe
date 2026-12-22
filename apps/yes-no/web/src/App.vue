@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { computed, h, inject, markRaw, onMounted, ref, watch } from 'vue'
+import { computed, h, inject, markRaw, nextTick, onMounted, ref, watch } from 'vue'
 import { useBemm } from 'bemm'
 import { Icon, Popup, type PopupService } from '@sil/ui'
 import { IdentityClient } from '@tiko/identity'
-import { TikoDataClient, type YesNoSettings, type YesNoState } from '@tiko/data'
+import { TikoDataClient, type TikoColorName, type YesNoSettings, type YesNoState } from '@tiko/data'
 import { createI18n, createTikoIdentityLabels, createTikoShellLabels, normalizeTikoLanguage, tikoI18nKeys, tikoLanguageOptions, type TikoLanguage } from '@tiko/i18n'
 import {
   TikoAppShell,
+  TikoEditBadge,
   TikoSegmentedControl,
   TikoSettingsPanel,
   TikoSquareTile,
@@ -29,8 +30,9 @@ import {
   type TikoColorMode
 } from '@tiko/ui'
 import { appConfig } from './appConfig'
-import type { AnswerSet, AnswerTile, PersistedYesNo } from './types'
-import { useYesNoStore } from './composables/useYesNoStore'
+import type { AnswerSet, AnswerTile, AnswerTileInput, PersistedYesNo } from './types'
+import { isUserOwned, useYesNoStore } from './composables/useYesNoStore'
+import YesNoAnswerTileSheet from './components/YesNoAnswerTileSheet.vue'
 import YesNoAnswerTilesSheet from './components/YesNoAnswerTilesSheet.vue'
 import './styles.scss'
 
@@ -100,6 +102,9 @@ const customAnswers = ref<AnswerTile[]>(Array.isArray(stored.answers) ? stored.a
 const runtimeAppConfig = ref<TikoAppConfig>({ ...appConfig })
 const settingsOpen = ref(false)
 const historyOpen = ref(false)
+const editMode = ref(false)
+const answeredId = ref('')
+let answeredTimer: ReturnType<typeof setTimeout> | undefined
 const sentence = ref(stored.sentence || i18n.t(tikoI18nKeys.yesNo.sentence.default))
 const speakStatus = ref<SpeakStatus>('idle')
 const sentenceSpeechState = ref<SentenceSpeechState>('idle')
@@ -178,6 +183,9 @@ const labels = computed(() => {
     fallback: i18n.t(tikoI18nKeys.yesNo.status.browserVoiceFallback),
     speechError: i18n.t(tikoI18nKeys.yesNo.status.speechError),
     settings: i18n.t(tikoI18nKeys.common.settings),
+    edit: i18n.t(tikoI18nKeys.common.edit),
+    done: i18n.t(tikoI18nKeys.common.done),
+    addAnswer: i18n.t(tikoI18nKeys.yesNo.tileEditor.addTile),
     shell: createTikoShellLabels(i18n.t),
     answerTiles: i18n.t(tikoI18nKeys.yesNo.settings.answerTiles),
     answerTilesDefault: i18n.t(tikoI18nKeys.yesNo.settings.answerTilesDefault),
@@ -263,10 +271,15 @@ const choices = computed<AnswerTile[]>(() => {
 const selectedSetName = computed(() => store.selectedSet.value?.title ?? labels.value.answerTilesDefault)
 const labelSize = computed<LabelSize>(() => labelSizeIndex.value === 0 ? 'small' : labelSizeIndex.value === 1 ? 'medium' : 'large')
 
-const headerActions = computed(() => parentMode.value ? [
-  { id: 'history', label: labels.value.historyTitle, icon: 'ui/clock', active: historyOpen.value },
-  { id: 'settings', label: labels.value.settings, icon: 'ui/settings-dual', active: settingsOpen.value }
-] : [])
+const headerActions = computed(() => {
+  if (!parentMode.value) return []
+  if (editMode.value) return [{ id: 'done', label: labels.value.done, icon: 'ui/check-fat', active: true }]
+  return [
+    { id: 'history', label: labels.value.historyTitle, icon: 'ui/clock', active: historyOpen.value },
+    { id: 'edit', label: labels.value.edit, icon: 'ui/edit-fat', active: false },
+    { id: 'settings', label: labels.value.settings, icon: 'ui/settings-dual', active: settingsOpen.value }
+  ]
+})
 
 const canSpeakSentence = computed(() => sentence.value.trim().length > 0)
 const latestAnswerLabel = computed(() => {
@@ -451,16 +464,130 @@ async function speakSentence() {
 }
 
 async function answer(id: string) {
+  if (editMode.value) return
   const choice = choices.value.find((item) => item.id === id)
   if (!choice) return
+  await flashAnswered(choice.id)
   latestAnswerId.value = choice.id
   answerHistory.value = [choice.id, ...answerHistory.value].slice(0, 6)
   await speak(choice.speech || choice.label)
 }
 
+/** Restarts the press-confirmation animation, also when the same tile is tapped twice. */
+async function flashAnswered(id: string) {
+  if (answeredTimer) clearTimeout(answeredTimer)
+  answeredId.value = ''
+  await nextTick()
+  answeredId.value = id
+  answeredTimer = setTimeout(() => { answeredId.value = '' }, 480)
+}
+
 function headerAction(id: string) {
   if (id === 'settings') settingsOpen.value = !settingsOpen.value
   if (id === 'history') historyOpen.value = !historyOpen.value
+  if (id === 'edit') startEditMode()
+  if (id === 'done') editMode.value = false
+}
+
+function startEditMode() {
+  settingsOpen.value = false
+  historyOpen.value = false
+  editMode.value = true
+}
+
+/**
+ * Answers are only editable inside a set the user owns. Built-in sets (and the offline
+ * fallback answers) are copied into a user-owned set on the first change, so a parent
+ * never has to build their answers from scratch to rename one button.
+ *
+ * @returns The id of the set edits should be written to, or null when it could not be created.
+ */
+async function ensureEditableSetId(): Promise<string | null> {
+  const current = store.selectedSet.value
+  if (current && isUserOwned(current.id)) return current.id
+  const source = choices.value
+  const id = await store.createSet({
+    title: current?.title || selectedSetName.value,
+    color: (current?.color as TikoColorName) ?? 'teal',
+    ...(current?.imageRef ? { imageRef: current.imageRef } : {}),
+  })
+  if (!id) return null
+  for (const tile of source) {
+    await store.createTile(id, {
+      label: tile.label,
+      speech: tile.speech || tile.label,
+      ...(tile.color ? { color: tile.color } : {}),
+      ...(tile.imageRef ? { imageRef: tile.imageRef } : {}),
+      ...(tile.icon ? { icon: tile.icon } : {}),
+    })
+  }
+  return id
+}
+
+function tileAt(setId: string, index: number): AnswerTile | undefined {
+  return store.answerSets.value.find(set => set.id === setId)?.answers[index]
+}
+
+async function saveAnswer(index: number | null, value: AnswerTileInput) {
+  const setId = await ensureEditableSetId()
+  if (!setId) return
+  if (index === null) {
+    await store.createTile(setId, value)
+    return
+  }
+  const tile = tileAt(setId, index)
+  if (!tile) return
+  await store.updateTile(setId, tile.id, value)
+}
+
+async function removeAnswer(index: number) {
+  const setId = await ensureEditableSetId()
+  if (!setId) return
+  const tile = tileAt(setId, index)
+  if (!tile) return
+  await store.deleteTile(setId, tile.id)
+}
+
+/** @param index Position of the answer to edit, or null to add a new one. */
+function openAnswerEditor(index: number | null) {
+  const existing = index === null ? undefined : choices.value[index]
+  popup.showPopup({
+    id: 'yes-no-answer-tile',
+    closePopups: true,
+    title: '',
+    component: markRaw({
+      setup() {
+        return () => h(YesNoAnswerTileSheet, {
+          mode: existing ? 'edit' : 'add',
+          set: {
+            id: store.selectedSetId.value ?? 'draft',
+            title: selectedSetName.value,
+            color: (store.selectedSet.value?.color as TikoColorName) ?? 'teal',
+            order: 0,
+            answers: choices.value,
+          },
+          ...(existing ? { tile: existing } : {}),
+          deletable: Boolean(existing) && choices.value.length > 1,
+          labels: labels.value.sheet,
+          onSubmit: (value: AnswerTileInput) => {
+            void saveAnswer(index, value)
+            popup.closeAllPopups()
+          },
+          onRemove: () => {
+            if (index !== null) void removeAnswer(index)
+            popup.closeAllPopups()
+          },
+          onCancel: popup.closeAllPopups,
+        })
+      },
+    }),
+    config: {
+      position: 'center',
+      canClose: true,
+      background: true,
+      width: '26rem',
+    },
+  })
 }
 
 function resetSentence() {
@@ -509,6 +636,7 @@ function resetSentence() {
             <Icon v-else name="media/volume-iii" size="large" aria-hidden="true" />
           </button>
           <button
+            v-if="sentence !== defaultSentence"
             :class="[bemm('round-control'), bemm('reset')]"
             type="button"
             :aria-label="labels.reset"
@@ -536,36 +664,59 @@ function resetSentence() {
         />
         <button
           type="button"
-          class="yes-no-app__settings-action"
+          :class="bemm('settings-action')"
           data-test="tiko-settings-answer-tiles"
           @click="openAnswerTilesSheet"
         >
-          <span class="yes-no-app__settings-action-label">{{ labels.answerTiles }}</span>
-          <span class="yes-no-app__settings-action-value">{{ selectedSetName }}</span>
+          <span :class="bemm('settings-action-label')">{{ labels.answerTiles }}</span>
+          <span :class="bemm('settings-action-value')">{{ selectedSetName }}</span>
           <Icon name="ui/edit-fat" size="small" aria-hidden="true" />
         </button>
       </TikoSettingsPanel>
 
       <aside v-if="historyOpen" :class="bemm('history')" :aria-label="labels.historyLabel">
-        <strong>{{ labels.historyTitle }}</strong>
-        <p v-if="answerHistory.length === 0">{{ labels.historyEmpty }}</p>
-        <ol v-else>
-          <li v-for="(item, index) in answerHistoryLabels" :key="`${item}-${index}`">{{ item }}</li>
+        <strong :class="bemm('history-title')">{{ labels.historyTitle }}</strong>
+        <p v-if="answerHistory.length === 0" :class="bemm('history-empty')">{{ labels.historyEmpty }}</p>
+        <ol v-else :class="bemm('history-list')">
+          <li
+            v-for="(item, index) in answerHistoryLabels"
+            :key="`${item}-${index}`"
+            :class="bemm('history-item')"
+          >{{ item }}</li>
         </ol>
       </aside>
 
       <div :class="bemm('answers')" role="list" :aria-label="labels.latest">
-        <TikoSquareTile
-          v-for="choice in choices"
+        <article
+          v-for="(choice, index) in choices"
           :key="choice.id"
           role="listitem"
-          data-test="tiko-answer-button"
-          :title="choice.label"
-          :background="colorTokenToHex(choice.color, choice.id === 'no' ? '#E03131' : '#2F9E44')"
-          :image-src="answerImageSrc(choice)"
-          :label-size="labelSize"
-          @press="answer(choice.id)"
-        />
+          :class="bemm('answer', ['', answeredId === choice.id ? 'answered' : ''])"
+        >
+          <TikoSquareTile
+            data-test="tiko-answer-button"
+            :title="choice.label"
+            :background="colorTokenToHex(choice.color, choice.id === 'no' ? '#E03131' : '#2F9E44')"
+            :image-src="answerImageSrc(choice)"
+            :label-size="labelSize"
+            @press="editMode ? openAnswerEditor(index) : answer(choice.id)"
+          />
+          <TikoEditBadge
+            v-if="editMode"
+            :edit-label="labels.edit"
+            @press="openAnswerEditor(index)"
+          />
+        </article>
+        <button
+          v-if="editMode"
+          type="button"
+          :class="bemm('add-answer')"
+          data-test="yes-no-add-answer"
+          :aria-label="labels.addAnswer"
+          @click="openAnswerEditor(null)"
+        >
+          <Icon name="ui/add-fat" size="large" aria-hidden="true" />
+        </button>
       </div>
       <p v-if="latestAnswerLabel" :class="bemm('latest')">{{ labels.latest }}: {{ latestAnswerLabel }}</p>
     </section>

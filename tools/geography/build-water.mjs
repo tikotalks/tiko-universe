@@ -9,6 +9,7 @@
 
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { countryIndexAt } from './country-lookup.mjs'
 import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -22,7 +23,7 @@ const RIVERS = 'ne_50m_rivers_lake_centerlines'
 const LAKES = 'ne_50m_lakes'
 
 const MAGIC = 'TIKOWTR1'
-const FORMAT_VERSION = 1
+const FORMAT_VERSION = 2
 const HEADER_BYTES = 8 + 5 * 4
 /** Rivers keep more detail than coastlines: a straightened river stops looking like one. */
 const RIVER_TOLERANCE_DEG = 0.01
@@ -138,7 +139,22 @@ async function build() {
   const lake = fanTriangulate(rings)
 
   const linePoints = lines.reduce((total, line) => total + line.length, 0)
+
+  // Which country each point of water belongs to, so a lifted country carries
+  // its own rivers and lakes up with it. Without this the Netherlands rises and
+  // leaves its water behind on the sea, and the Netherlands without its water
+  // is not the shape anybody recognises.
+  const riverCountries = []
+  for (const line of lines) {
+    for (const [lon, lat] of line) riverCountries.push(countryIndexAt({ lat, lon }))
+  }
+  const lakeCountries = []
+  for (let i = 0; i < lake.vertices.length; i += 2) {
+    lakeCountries.push(countryIndexAt({ lat: lake.vertices[i + 1], lon: lake.vertices[i] }))
+  }
+
   const size = HEADER_BYTES + lines.length * 8 + linePoints * 8 + lake.vertices.length * 4 + lake.indices.length * 4
+    + linePoints * 4 + lakeCountries.length * 4
   const buffer = Buffer.alloc(size)
   let offset = 0
   buffer.write(MAGIC, offset, 'ascii'); offset += 8
@@ -159,6 +175,10 @@ async function build() {
   }
   for (const value of lake.vertices) { buffer.writeFloatLE(value, offset); offset += 4 }
   for (const value of lake.indices) { buffer.writeUInt32LE(value, offset); offset += 4 }
+  // Format 2 adds the country each point belongs to, appended so the rest of
+  // the layout is unchanged: -1 for water that is in no country.
+  for (const value of riverCountries) { buffer.writeInt32LE(value, offset); offset += 4 }
+  for (const value of lakeCountries) { buffer.writeInt32LE(value, offset); offset += 4 }
   if (offset !== size) throw new Error(`encoder wrote ${offset} of ${size} bytes`)
 
   await mkdir(OUT_DIR, { recursive: true })
@@ -173,7 +193,14 @@ async function build() {
       { name: `${LAKES}.geojson`, sha256: lakes.sha256 }
     ],
     transform: { simplifyToleranceDegrees: RIVER_TOLERANCE_DEG, minLakeAreaSquareDegrees: MIN_LAKE_AREA_DEG2 },
-    counts: { rivers: lines.length, riverPoints: linePoints, lakes: rings.length, lakeTriangles: lake.indices.length / 3 },
+    counts: {
+      rivers: lines.length,
+      riverPoints: linePoints,
+      lakes: rings.length,
+      lakeTriangles: lake.indices.length / 3,
+      riverPointsInACountry: riverCountries.filter((index) => index >= 0).length,
+      lakeVerticesInACountry: lakeCountries.filter((index) => index >= 0).length
+    },
     bytes: buffer.length
   }
   await writeFile(metaPath, `${JSON.stringify(meta, null, 2)}\n`)

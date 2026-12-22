@@ -18,6 +18,9 @@ import Foundation
 ///   lists every tag it is known by, preferred first, and `systemVoice(for:)`
 ///   resolves against the voices the device actually has.
 ///
+/// What it does allow is one language naming another whose voice it borrows
+/// when the device has none of its own — see `voiceFallback`.
+///
 /// The switch below has no `default` case, so adding a language to
 /// `TikoLanguage.defaultLanguages` without giving it a locale fails to build.
 public enum TikoSpeechLanguage: String, CaseIterable, Sendable {
@@ -57,6 +60,25 @@ public enum TikoSpeechLanguage: String, CaseIterable, Sendable {
 
     /// Tiko's canonical tag for the language.
     public var locale: String { localeCandidates[0] }
+
+    /// The language whose on-device voice this one borrows when the device has
+    /// none of its own.
+    ///
+    /// Only Maltese has one, and it is not a guess: Maltese is a Semitic
+    /// language written in Latin script, so an Arabic voice's vowels and
+    /// consonants land far closer to it than the English voice the synthesizer
+    /// would otherwise default to. Armenian gets no fallback — nothing Apple
+    /// ships sounds like it, and silence the UI can explain beats a wrong
+    /// language.
+    ///
+    /// This only ever affects `AVSpeechSynthesizer`. Atlas has a real Maltese
+    /// voice and keeps being asked in `mt-MT`.
+    public var voiceFallback: TikoSpeechLanguage? {
+        switch self {
+        case .mt: return .ar
+        case .ar, .de, .en, .es, .fr, .hy, .it, .ja, .ko, .nl, .pt, .zh: return nil
+        }
+    }
 
     /// The `TikoSpeechLanguage` an app language code belongs to, if Tiko ships
     /// it. `"pt"` and `"pt-BR"` both resolve to `.pt`.

@@ -35,6 +35,7 @@ extension TikoLocalTranslations {
         "globe.action.wholeEarth": "Whole Earth",
         "globe.action.countryList": "All countries",
         "globe.action.sayAgain": "Say it again",
+        "globe.action.exploreWorld": "Go there",
         "globe.action.zoomIn": "Zoom in",
         "globe.action.zoomOut": "Zoom out",
         "globe.action.zoomTo": "Show me",
