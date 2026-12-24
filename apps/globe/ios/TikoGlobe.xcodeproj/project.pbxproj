@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -25,15 +25,19 @@
 		571F95A46713C8BAE23F641F /* mode-countries.png in Resources */ = {isa = PBXBuildFile; fileRef = 98C8953DF39609607B929F38 /* mode-countries.png */; };
 		5D6EB2563E334055DEEE4E5E /* GlobeHitTesting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D04293C93969B8E06766BD6 /* GlobeHitTesting.swift */; };
 		5ED1B38DBC982DF8873AEF55 /* GlobeCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FCCC25347EF7D7EC0BFAD8C /* GlobeCamera.swift */; };
+		624D21AB6E1AC49348AED3B9 /* GlobeAnimalStage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27B5CDC7DC2E7B6C6F8C5B5E /* GlobeAnimalStage.swift */; };
 		6BA18B4C3A22708816D5EE3F /* GlobeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F665DA205640BE306B9C70 /* GlobeController.swift */; };
 		6DC59DCDFD924CA381C107B1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 17464052BCC73051B8D2900D /* Assets.xcassets */; };
 		70B39B72189002882FDF5A0D /* GlobeMarkerImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18977981E4A3D345CC3DB9FF /* GlobeMarkerImage.swift */; };
 		8399FAC0297D6ABFC4E3E0FD /* GlobeMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22188E2DD5E056F1040AA522 /* GlobeMathTests.swift */; };
+		8E248B86119856EBFA8BD176 /* GlobeAnimalModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE9787214D26B9A639A3F6BC /* GlobeAnimalModelTests.swift */; };
 		8F57146F5E4D8B19DFF03897 /* GlobeAppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43EE9F3970A722D07ED97B5C /* GlobeAppConfig.swift */; };
 		930F0C17494500DE855CE519 /* TikoGlobeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EA05844521B77D95653AEC3 /* TikoGlobeApp.swift */; };
 		B24A873AB3E0EE5AB027135B /* mode-landmarks.png in Resources */ = {isa = PBXBuildFile; fileRef = 5C678A15648BBE26561A2E70 /* mode-landmarks.png */; };
 		B3353E4A0BAAAADAC4C0D9B7 /* GlobeContentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92E19F1AF4BC369C8C0CF224 /* GlobeContentTests.swift */; };
 		B656E56930ED301B90A2D39A /* GlobeCameraTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC0B2A8D27BA99990E4D016 /* GlobeCameraTests.swift */; };
+		B8D27A6F724A16098D809A0F /* GlobeAnimalModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CAB9E602DF997218F9971F5 /* GlobeAnimalModel.swift */; };
+		BB8A687268A394B044B46A00 /* GlobeAnimalRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16A525B85CA45D1C4B1E1069 /* GlobeAnimalRenderer.swift */; };
 		BCFB5825328B93123492A674 /* GlobeContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 430A2D66EA2E11C77432EBFD /* GlobeContent.swift */; };
 		C687C56A38F935034F80CCB7 /* GlobeSubdivisions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF5B3757A89CB0232E1428A2 /* GlobeSubdivisions.swift */; };
 		D6A33B6270E413A5935D811A /* GlobeCountryList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 738B434CE752431B9D1DC059 /* GlobeCountryList.swift */; };
@@ -45,6 +49,7 @@
 		E6C2494BD43A6E010C57317E /* Geography in Resources */ = {isa = PBXBuildFile; fileRef = F3DD7D1C84834BD71805E0C3 /* Geography */; };
 		E9E84BFC67DAB8BEAA66857E /* GlobeAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99A5D2EC3B97CFEEBACCDA29 /* GlobeAppearance.swift */; };
 		EA10028A4E0824BCE372411C /* GlobeMiniMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = E18B513C64AD268F1F1BC951 /* GlobeMiniMap.swift */; };
+		F06F744476E4AA77634F7D6D /* AnimalModels in Resources */ = {isa = PBXBuildFile; fileRef = E3F8523642FB304419FD14EC /* AnimalModels */; };
 		F1A40637D0343131D5EB93A5 /* TikoGlobeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B87E9B8878B9CE10B46FD0D0 /* TikoGlobeUITests.swift */; };
 		FCEC4974902F1FFD4C9E3087 /* GlobeGeographyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6E6719B618F79E43089B8B /* GlobeGeographyTests.swift */; };
 /* End PBXBuildFile section */
@@ -70,12 +75,14 @@
 		0E348D4764D805D8C3AF5084 /* GeographyContent */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GeographyContent; path = ../../../packages/geography/content; sourceTree = SOURCE_ROOT; };
 		0EDA4289462845E736B7DBFF /* mode-capitals.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "mode-capitals.png"; sourceTree = "<group>"; };
 		10B48B8253D08F9048D3CD01 /* GlobeMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeMath.swift; sourceTree = "<group>"; };
+		16A525B85CA45D1C4B1E1069 /* GlobeAnimalRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeAnimalRenderer.swift; sourceTree = "<group>"; };
 		16C5C9FB73DB202871C255F8 /* GlobeCountryNaming.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeCountryNaming.swift; sourceTree = "<group>"; };
 		17464052BCC73051B8D2900D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		18977981E4A3D345CC3DB9FF /* GlobeMarkerImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeMarkerImage.swift; sourceTree = "<group>"; };
 		1EA05844521B77D95653AEC3 /* TikoGlobeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TikoGlobeApp.swift; sourceTree = "<group>"; };
 		20705001102714B73B9D6D0D /* GlobeSurfaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeSurfaceView.swift; sourceTree = "<group>"; };
 		22188E2DD5E056F1040AA522 /* GlobeMathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeMathTests.swift; sourceTree = "<group>"; };
+		27B5CDC7DC2E7B6C6F8C5B5E /* GlobeAnimalStage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeAnimalStage.swift; sourceTree = "<group>"; };
 		3D04293C93969B8E06766BD6 /* GlobeHitTesting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeHitTesting.swift; sourceTree = "<group>"; };
 		404C639172C12A5CC9251A0E /* GlobeWater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeWater.swift; sourceTree = "<group>"; };
 		430A2D66EA2E11C77432EBFD /* GlobeContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeContent.swift; sourceTree = "<group>"; };
@@ -97,9 +104,11 @@
 		945660D2CD0952940BD3BD98 /* GlobeFlagImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeFlagImage.swift; sourceTree = "<group>"; };
 		98C8953DF39609607B929F38 /* mode-countries.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "mode-countries.png"; sourceTree = "<group>"; };
 		99A5D2EC3B97CFEEBACCDA29 /* GlobeAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeAppearance.swift; sourceTree = "<group>"; };
+		9CAB9E602DF997218F9971F5 /* GlobeAnimalModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeAnimalModel.swift; sourceTree = "<group>"; };
 		A1444C44E2B828FD14560D86 /* GlobeMomentumTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeMomentumTests.swift; sourceTree = "<group>"; };
 		A9AA8AD6765C5936F0A9F9A8 /* tikokit-ios */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "tikokit-ios"; path = "../../../packages/tikokit-ios"; sourceTree = SOURCE_ROOT; };
 		AA47C70F6D97B312B36AA6E4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AE9787214D26B9A639A3F6BC /* GlobeAnimalModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeAnimalModelTests.swift; sourceTree = "<group>"; };
 		B87E9B8878B9CE10B46FD0D0 /* TikoGlobeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TikoGlobeUITests.swift; sourceTree = "<group>"; };
 		B9CFF8C7DD288CC33EF9BD94 /* GlobeNaming.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeNaming.swift; sourceTree = "<group>"; };
 		C49FEA29EDBDFA0BD92A7B54 /* TikoGlobe.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TikoGlobe.entitlements; sourceTree = "<group>"; };
@@ -107,6 +116,7 @@
 		DA2356E1D5A220503F5AA55E /* GlobeShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = GlobeShaders.metal; sourceTree = "<group>"; };
 		DED0582C9DF5715B44F20705 /* GlobeDetailPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeDetailPanel.swift; sourceTree = "<group>"; };
 		E18B513C64AD268F1F1BC951 /* GlobeMiniMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeMiniMap.swift; sourceTree = "<group>"; };
+		E3F8523642FB304419FD14EC /* AnimalModels */ = {isa = PBXFileReference; lastKnownFileType = folder; path = AnimalModels; sourceTree = SOURCE_ROOT; };
 		EB5817FE9CB206142E0E190A /* GlobeRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeRenderer.swift; sourceTree = "<group>"; };
 		F2F665DA205640BE306B9C70 /* GlobeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeController.swift; sourceTree = "<group>"; };
 		F3DD7D1C84834BD71805E0C3 /* Geography */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Geography; path = ../../../packages/geography/generated; sourceTree = SOURCE_ROOT; };
@@ -137,6 +147,9 @@
 			isa = PBXGroup;
 			children = (
 				17464052BCC73051B8D2900D /* Assets.xcassets */,
+				9CAB9E602DF997218F9971F5 /* GlobeAnimalModel.swift */,
+				16A525B85CA45D1C4B1E1069 /* GlobeAnimalRenderer.swift */,
+				27B5CDC7DC2E7B6C6F8C5B5E /* GlobeAnimalStage.swift */,
 				43EE9F3970A722D07ED97B5C /* GlobeAppConfig.swift */,
 				99A5D2EC3B97CFEEBACCDA29 /* GlobeAppearance.swift */,
 				8FCCC25347EF7D7EC0BFAD8C /* GlobeCamera.swift */,
@@ -181,6 +194,7 @@
 		998C5E7120073929A1174185 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				AE9787214D26B9A639A3F6BC /* GlobeAnimalModelTests.swift */,
 				5EC0B2A8D27BA99990E4D016 /* GlobeCameraTests.swift */,
 				92E19F1AF4BC369C8C0CF224 /* GlobeContentTests.swift */,
 				8B6E6719B618F79E43089B8B /* GlobeGeographyTests.swift */,
@@ -202,6 +216,7 @@
 		C041C24A0969A3FAB88E49D0 = {
 			isa = PBXGroup;
 			children = (
+				E3F8523642FB304419FD14EC /* AnimalModels */,
 				F3DD7D1C84834BD71805E0C3 /* Geography */,
 				0E348D4764D805D8C3AF5084 /* GeographyContent */,
 				73EBD20FFF556BE8687CDEE2 /* Media */,
@@ -316,7 +331,6 @@
 				};
 			};
 			buildConfigurationList = 4A165772E0824102A8820E7B /* Build configuration list for PBXProject "TikoGlobe" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -328,7 +342,8 @@
 			packageReferences = (
 				50B31AF48B87E82331D0E1D0 /* XCLocalSwiftPackageReference "../../../packages/tikokit-ios" */,
 			);
-			preferredProjectObjectVersion = 54;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F362890D10F55B7CEA696253 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -344,6 +359,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F06F744476E4AA77634F7D6D /* AnimalModels in Resources */,
 				6DC59DCDFD924CA381C107B1 /* Assets.xcassets in Resources */,
 				35194819D658C1CD18214E7D /* GeographyContent in Resources */,
 				E6C2494BD43A6E010C57317E /* Geography in Resources */,
@@ -411,6 +427,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B8D27A6F724A16098D809A0F /* GlobeAnimalModel.swift in Sources */,
+				BB8A687268A394B044B46A00 /* GlobeAnimalRenderer.swift in Sources */,
+				624D21AB6E1AC49348AED3B9 /* GlobeAnimalStage.swift in Sources */,
 				8F57146F5E4D8B19DFF03897 /* GlobeAppConfig.swift in Sources */,
 				E9E84BFC67DAB8BEAA66857E /* GlobeAppearance.swift in Sources */,
 				5ED1B38DBC982DF8873AEF55 /* GlobeCamera.swift in Sources */,
@@ -441,6 +460,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8E248B86119856EBFA8BD176 /* GlobeAnimalModelTests.swift in Sources */,
 				B656E56930ED301B90A2D39A /* GlobeCameraTests.swift in Sources */,
 				B3353E4A0BAAAADAC4C0D9B7 /* GlobeContentTests.swift in Sources */,
 				FCEC4974902F1FFD4C9E3087 /* GlobeGeographyTests.swift in Sources */,

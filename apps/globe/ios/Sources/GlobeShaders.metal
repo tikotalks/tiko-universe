@@ -293,3 +293,67 @@ fragment float4 border_fragment(LineInOut in [[stage_in]],
     // between it and the surface it came off.
     return in.selected > 0.5 ? uniforms.selectedBorderColor : uniforms.borderColor;
 }
+
+// MARK: - Living animals
+
+/// Mirrors `GlobeAnimalModel.Vertex`.
+struct AnimalVertex {
+    packed_float3 position;
+    packed_float3 normal;
+    packed_float2 uv;
+    packed_ushort4 joints;
+    packed_float4 weights;
+};
+
+/// One animal standing on the globe this frame: where it is, and its pose.
+struct AnimalInstance {
+    float4x4 model;
+    /// The spot it stands on. The whole animal is on the near side of the
+    /// planet or it is not: tested per fragment, the horizon would slice a
+    /// tall animal near the rim in half.
+    float4 ground;
+    float4x4 joints[32];
+};
+
+struct AnimalInOut {
+    float4 position [[position]];
+    /// Where it stands, for the horizon test: an animal on the far side must
+    /// not show through the limb any more than a country does.
+    float3 radial;
+    float3 facing;
+    float2 uv;
+};
+
+vertex AnimalInOut animal_vertex(uint vertexID [[vertex_id]],
+                                 const device AnimalVertex *vertices [[buffer(0)]],
+                                 constant Uniforms &uniforms [[buffer(1)]],
+                                 constant AnimalInstance &instance [[buffer(2)]]) {
+    AnimalVertex source = vertices[vertexID];
+    float4 weights = float4(source.weights);
+    ushort4 joints = ushort4(source.joints);
+    float4x4 skin = instance.joints[joints.x] * weights.x + instance.joints[joints.y] * weights.y
+                  + instance.joints[joints.z] * weights.z + instance.joints[joints.w] * weights.w;
+    float4 world = instance.model * (skin * float4(float3(source.position), 1.0));
+    float3 normal = (instance.model * (skin * float4(float3(source.normal), 0.0))).xyz;
+    AnimalInOut out;
+    out.position = uniforms.viewProjection * world;
+    out.radial = instance.ground.xyz;
+    out.facing = normal;
+    out.uv = float2(source.uv);
+    return out;
+}
+
+fragment float4 animal_fragment(AnimalInOut in [[stage_in]],
+                                constant Uniforms &uniforms [[buffer(1)]],
+                                texture2d<float> picture [[texture(0)]]) {
+    if (beyondTheHorizon(in.radial, uniforms)) discard_fragment();
+    constexpr sampler smooth(filter::linear, mip_filter::linear, address::repeat);
+    float3 colour = picture.sample(smooth, in.uv).rgb;
+    // Lit as the land is, but by the way the animal faces as well as by where
+    // on the planet it stands, so it has a top and a belly at any longitude.
+    float3 surface = normalize(in.radial);
+    float3 facing = normalize(in.facing);
+    float up = dot(facing, surface) * 0.5 + 0.5;
+    float3 lit = clay(colour, normalize(surface + facing * 0.9), mix(0.78, 1.06, up), uniforms, 10.0, 0.06);
+    return float4(lit, 1.0);
+}

@@ -58,6 +58,7 @@ struct GlobeView: View {
             controller.speaksNames = saysNames
             controller.reduceMotion = reduceMotion
             await controller.load()
+            controller.applyLaunchView(arguments: CommandLine.arguments)
         }
         .onChange(of: languageCode) { _, code in
             i18n.setLanguage(code)
@@ -252,7 +253,9 @@ struct GlobeView: View {
             let eased = 1 - pow(1 - t, 3)
             let size = fullSize * (0.4 + 0.6 * eased)
             context.opacity = min(1, t * 1.4)
-            if let image = GlobeMarkerImage.drawable(named: placed.entity.imageName, size: fullSize * 2) {
+            if controller.animatedMarkerIDs.contains(placed.id) {
+                // A living animal stands here, drawn by the globe itself.
+            } else if let image = GlobeMarkerImage.drawable(named: placed.entity.imageName, size: fullSize * 2) {
                 // A standing figure stands on the spot: its feet go where the
                 // marker is, rather than the point passing through its waist.
                 // Anything roughly as wide as it is tall — an animal, a tower —

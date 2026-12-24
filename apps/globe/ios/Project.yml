@@ -32,6 +32,12 @@ targets:
       # animals come from, so the buttons are made of the same stuff.
       - path: Media
         buildPhase: resources
+      # The living animals: skinned models and the index that says which animal
+      # each one plays. The models are not in this repository (see the README in
+      # that folder); without them the app builds and every animal keeps its picture.
+      - path: AnimalModels
+        buildPhase: resources
+        type: folder
     dependencies:
       - package: TikoKit
         product: TikoKit

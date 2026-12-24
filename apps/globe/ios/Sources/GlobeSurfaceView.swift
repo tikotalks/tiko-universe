@@ -33,6 +33,7 @@ struct GlobeSurfaceView: UIViewRepresentable {
                     renderer?.camera = controller.camera
                     renderer?.selectedCountryIndex = controller.selectedIndex
                     renderer?.selectionLift = Float(controller.selectionLift)
+                    if let animals = renderer?.animals { context.coordinator.stageAnimals(on: animals, elapsed: elapsed) }
                 }
             }
             context.coordinator.renderer = renderer
@@ -77,6 +78,32 @@ struct GlobeSurfaceView: UIViewRepresentable {
     final class Coordinator: NSObject, UIGestureRecognizerDelegate {
         let controller: GlobeController
         var renderer: GlobeRenderer?
+        private var animalStage = GlobeAnimalStage.bundled()
+        private var failedAnimalModels = Set<String>()
+
+        /// Puts a living animal where each animal marker with a model is, and
+        /// tells the controller which pictures they replace.
+        func stageAnimals(on animals: GlobeAnimalRenderer, elapsed: Double) {
+            animalStage.advance(by: elapsed)
+            let markers = controller.mode == .animals ? controller.markers : []
+            // One model a frame at most: reading one decodes its picture, and a
+            // row of them arriving together must not make the globe stutter.
+            if let next = animalStage.modelsWanted(by: markers).subtracting(animals.loadedModels).subtracting(failedAnimalModels).sorted().first {
+                if let url = GlobeAnimalStage.modelURL(next), let data = try? Data(contentsOf: url), animals.load(next, glb: data) {
+                } else {
+                    failedAnimalModels.insert(next)
+                }
+            }
+            let loaded = animals.loadedModels
+            animals.actors = animalStage.actors(
+                for: markers,
+                loaded: loaded,
+                markerSize: controller.markerSize,
+                degreesPerPoint: controller.camera.degreesPerPoint(viewSize: controller.viewSize)
+            )
+            let animated = animalStage.animatedEntities(in: markers, loaded: loaded)
+            if animated != controller.animatedMarkerIDs { controller.animatedMarkerIDs = animated }
+        }
         private var lastTranslation: CGPoint = .zero
         /// What was under the fingers when the pinch began, and whether one is
         /// in progress — a pinch owns the globe outright, so one finger landing

@@ -83,6 +83,9 @@ final class GlobeController: ObservableObject {
         }
     }
     @Published private(set) var markers: [GlobePlacedMarker] = []
+    /// Markers a living 3D animal stands in for this frame, by marker id: the
+    /// view leaves their picture out and the renderer draws the model there.
+    @Published var animatedMarkerIDs: Set<String> = []
     /// Marker artwork scale, smallest at the whole Earth and largest close in —
     /// a zoomed-in animal should feel like you have walked up to it.
     @Published private(set) var markerScale: Double = 1
@@ -161,6 +164,7 @@ final class GlobeController: ObservableObject {
         // distance still means "everything" on a screen it no longer draws
         // into, and the sides run off the edges.
         if first || wasWide { camera.distance = camera.earthDistance }
+        if first { applyLaunchLook() }
         if camera.distance > camera.maxDistance { camera.distance = camera.maxDistance }
         refreshCameraFlags()
     }
@@ -223,6 +227,32 @@ final class GlobeController: ObservableObject {
     private static let momentumFloor: Double = 4
 
     var countries: [GlobeCountry] { geography?.countries ?? [] }
+
+    /// Opens on a chosen mode and place, for screenshots and UI tests:
+    /// `--globe-mode animals --globe-look <lat> <lon> <degrees on screen>`.
+    /// Without those arguments it does nothing.
+    func applyLaunchView(arguments: [String]) {
+        if let index = arguments.firstIndex(of: "--globe-mode"), arguments.indices.contains(index + 1),
+           let chosen = GlobeMode(rawValue: arguments[index + 1]) {
+            mode = chosen
+        }
+        if let index = arguments.firstIndex(of: "--globe-look"), arguments.indices.contains(index + 3),
+           let lat = Double(arguments[index + 1]), let lon = Double(arguments[index + 2]),
+           let radius = Double(arguments[index + 3]) {
+            launchLook = (GeoPoint(lat: lat, lon: lon), radius)
+            applyLaunchLook()
+        }
+    }
+
+    /// Kept, because the first layout puts the camera back on the whole Earth
+    /// and may come after the arguments were read.
+    private var launchLook: (point: GeoPoint, radius: Double)?
+
+    private func applyLaunchLook() {
+        guard let launchLook else { return }
+        camera.focus(on: launchLook.point)
+        camera.setVisibleRadius(launchLook.radius)
+    }
 
     func load() async {
         guard case .loading = loadState else { return }

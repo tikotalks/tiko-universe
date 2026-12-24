@@ -594,6 +594,9 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     private var countryColors: MTLBuffer
     private let countryCount: Int
     private let climates: [GlobeClimate]
+    /// The living animals, drawn in this pass after the land. Nil when the
+    /// pipeline could not be built; the globe is still a globe without them.
+    let animals: GlobeAnimalRenderer?
 
     /// Set from the main thread between frames.
     var camera = GlobeCamera()
@@ -695,6 +698,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         countryColors = colors
         countryCount = climates.count
         self.climates = climates
+        animals = GlobeAnimalRenderer(device: device, library: library, sampleCount: GlobeRenderer.sampleCount)
 
         super.init()
         updateCountryColors()
@@ -861,6 +865,14 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
             type: .triangle, indexCount: landIndexCount, indexType: .uint32,
             indexBuffer: landIndices, indexBufferOffset: 0
         )
+
+        // Animals stand on the face of the land, so the land has to be in the
+        // depth buffer before them.
+        animals?.draw(
+            encoder: encoder, uniforms: &uniforms,
+            viewer: GlobeAnimalRenderer.Viewer(camera), surfaceRadius: GlobeMeshBuilder.landRadius
+        )
+        encoder.setCullMode(.none)
 
         // A hair towards the camera in depth, rather than in space: the border
         // stays exactly on the fill's surface and still wins the depth test.
